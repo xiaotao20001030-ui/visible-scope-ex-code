@@ -1,0 +1,31 @@
+{
+  "status": "FAIL",
+  "missing": [],
+  "added": [],
+  "changed": [
+    "derived/exact_dose_20261206/exact_dose_table.csv",
+    "derived/exact_dose_20261206/paired_scores.csv",
+    "derived/exact_dose_20261206/prompt_length_table.csv",
+    "experiments/01_BIRD_Core_Dose_GRAST/results/dose_curve.csv",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/click-8.5.0.dist-info/RECORD",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/cloudpickle-3.1.2.dist-info/RECORD",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/joblib-1.6.0.dist-info/RECORD",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/nltk-3.9.1.dist-info/RECORD",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/regex-2026.9.29.dist-info/RECORD",
+    "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/tqdm-4.70.1.dist-info/RECORD",
+    "experiments/02_Hard_Distractor/results/prompt_length_audit_20261206/per_question.csv",
+    "experiments/04_E3_Unified_Rerun/gen_06b.log",
+    "experiments/05_Multiseed_and_Llama_Replication/results/equivalence_summary.csv",
+    "experiments/09_Visible_Scope_Appendix/results/oracle_visible_scores.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/a_o_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/a_r5_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/evidence_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/extra_panels_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/flash_bird_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/flash_or_local_panels_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/flash_spider_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/new_missing_per_question.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/panel_summary.csv",
+    "experiments/10_Revision_20261222/results/scoring_output/spider_hard_per_question.csv"
+  ]
+}

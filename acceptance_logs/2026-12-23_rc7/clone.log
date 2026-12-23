@@ -1,0 +1,20 @@
+Cloning into 'acceptance_clone7'...
+warning: refs/tags/v0.1.0-rc7 dd2cf61151690a5be5a36d15525b0134ff6e2ef3 is not a commit!
+Note: switching to 'a0d82d3d156a65ba2e155471d7324ed0a6c8530d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  89% (1635/1836)Updating files:  90% (1653/1836)Updating files:  91% (1671/1836)Updating files:  92% (1690/1836)Updating files:  93% (1708/1836)Updating files:  94% (1726/1836)Updating files:  95% (1745/1836)Updating files:  96% (1763/1836)Updating files:  97% (1781/1836)Updating files:  98% (1800/1836)Updating files:  99% (1818/1836)Updating files: 100% (1836/1836)Updating files: 100% (1836/1836), done.
