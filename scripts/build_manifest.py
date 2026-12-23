@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "ARTIFACT_MANIFEST.json"
 SUMS = ROOT / "SHA256SUMS.txt"
 EXCLUDED = {"ARTIFACT_MANIFEST.json", "SHA256SUMS.txt", ".DS_Store"}
+IGNORED_PARTS = {".git", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache", ".ipynb_checkpoints"}
 
 
 def sha256(path: Path) -> str:
@@ -28,7 +29,7 @@ def sha256(path: Path) -> str:
 def records() -> list[dict]:
     output = []
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or path.name in EXCLUDED or "__pycache__" in path.parts:
+        if not path.is_file() or path.name in EXCLUDED or any(part in IGNORED_PARTS for part in path.parts):
             continue
         relative = path.relative_to(ROOT).as_posix()
         output.append({"path": relative, "size_bytes": path.stat().st_size, "sha256": sha256(path)})

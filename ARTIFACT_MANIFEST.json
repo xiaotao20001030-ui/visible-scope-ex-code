@@ -1,9 +1,9 @@
 {
   "artifact": "Asymmetric schema-selection error costs reproducibility package",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-23T15:20:58.313821+00:00",
+  "generated_at_utc": "2026-12-23T15:28:04.343802+00:00",
   "file_count": 1872,
-  "total_size_bytes": 513482234,
+  "total_size_bytes": 513482367,
   "files": [
     {
       "path": ".gitignore",
@@ -9277,8 +9277,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "size_bytes": 2788,
-      "sha256": "dffc3cd1f61ac55c073fadffe460d7bd1bc9c2db497062f982e9bfab38488039"
+      "size_bytes": 2921,
+      "sha256": "2bb18de8c575734b02c5e0cf8144c84d42248d7d6be421d79ad6b9b2e7ad19f6"
     },
     {
       "path": "scripts/export_exact_dose_scores.py",
