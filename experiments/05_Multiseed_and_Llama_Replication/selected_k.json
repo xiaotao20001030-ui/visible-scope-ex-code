@@ -1,0 +1,4 @@
+{
+  "llama3_2_3b": 32,
+  "selection_rule": "max A correct; tie smaller K"
+}

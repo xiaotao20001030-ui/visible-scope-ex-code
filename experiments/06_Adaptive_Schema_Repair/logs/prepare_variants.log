@@ -1,0 +1,68 @@
+{
+  "status": "prepared_before_second_pass_generation",
+  "models": [
+    "qwen3_0_6b",
+    "qwen2_5_coder_1_5b"
+  ],
+  "families_generated": [
+    "retry",
+    "expand",
+    "always_patch"
+  ],
+  "derived_family_after_scoring": "judge_gated",
+  "population": {
+    "n": 243,
+    "A": 118,
+    "B": 125
+  },
+  "threshold_grid": [
+    0.25,
+    0.4,
+    0.55,
+    0.7,
+    0.85,
+    1.01
+  ],
+  "schema_token_budget": 320,
+  "patch_width": 4,
+  "inputs": {
+    "labels_sha256": "db70bcdee93be0e9470eb1faace11fc716780ad43689121132c8250fd3ee2a6a",
+    "variants_sha256": "43ced10ea21b5024ff5ee3c525e5b2c64fda273de36e80e30103c3c3a9215027",
+    "rankings_sha256": "d7f9176be1935d8410f3e9f996521297fff6f5e29458d901ca1bc8d277f27d3c",
+    "tokenizer": "/root/fsas/home/xiaotao/xiaotao/models/GRAST-SQL-0.6B-BIRD-Reranker"
+  },
+  "outputs": {
+    "qwen3_0_6b": {
+      "rows": 729,
+      "questions": 243,
+      "families": {
+        "retry": 243,
+        "expand": 243,
+        "always_patch": 243
+      },
+      "structural_gate_questions": 29,
+      "mean_schema_tokens": {
+        "retry": 250.66666666666666,
+        "expand": 294.65432098765433,
+        "always_patch": 295.6296296296296
+      },
+      "sha256": "2e97bad0e856fcc8415ac6e27b711dbcbe2dd9b24918fbbee93e2c52234d5394"
+    },
+    "qwen2_5_coder_1_5b": {
+      "rows": 729,
+      "questions": 243,
+      "families": {
+        "retry": 243,
+        "expand": 243,
+        "always_patch": 243
+      },
+      "structural_gate_questions": 56,
+      "mean_schema_tokens": {
+        "retry": 250.66666666666666,
+        "expand": 294.65432098765433,
+        "always_patch": 296.16460905349794
+      },
+      "sha256": "26542600e7605feb57e473bc0db8fc92fe110df932a7b97377c33df0ee419325"
+    }
+  }
+}

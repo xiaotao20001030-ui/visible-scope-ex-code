@@ -1,0 +1,5 @@
+240 model-question pairs, 305 distinct scoring inputs
+Re-evaluated 200/305
+Re-evaluated 305/305
+Serially rechecking 2 changed or timed-out inputs
+Finished. 0 modified records. See /root/fsas/home/xiaotao/xiaotao/repair_20261124.8AEImYfk/experiments/07_Targeted_Repair_Followup/fresh_holdout_20261124/unified_recheck/audit.json

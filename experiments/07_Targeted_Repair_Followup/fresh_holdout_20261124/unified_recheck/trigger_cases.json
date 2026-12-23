@@ -1,0 +1,1768 @@
+{
+  "new_complete:B:harmed": [
+    {
+      "question_id": "206",
+      "question_index": 206,
+      "db_id": "toxicology",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "What elements are in the TR004_8_9 bond atoms?",
+      "evidence": "TR004_8_9 bond atoms refers to bond_id = 'TR004_8_9';",
+      "first_sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR004_8_9'",
+      "first_ex": 1,
+      "first_sf_ex": 1,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.034417706076055765,
+      "arms": {
+        "retry": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR004_8_9' AND T3.molecule_id = 'TR004_8_9'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 350,
+          "output_tokens": 79,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 5.0299568101763725e-06,
+          "shared_planning_seconds": 2.1270010620355606e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "expand": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR004_8_9' AND T3.molecule_id = 'TR004_8_9'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 350,
+          "output_tokens": 79,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.000329338014125824,
+          "shared_planning_seconds": 2.1270010620355606e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "always_patch": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR004_8_9' AND T3.molecule_id = 'TR004_8_9'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 350,
+          "output_tokens": 79,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.00030304910615086555,
+          "shared_planning_seconds": 2.1270010620355606e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "judge_gated_085": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR004_8_9' AND T3.molecule_id = 'TR004_8_9'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 350,
+          "output_tokens": 79,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 5.0299568101763725e-06,
+          "shared_planning_seconds": 2.1270010620355606e-05,
+          "source_arm": "retry",
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id"
+          ],
+          "rescore_status": "different_rows"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "match",
+      "trigger": {
+        "category": "no_column_signal",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    },
+    {
+      "question_id": "302",
+      "question_index": 302,
+      "db_id": "toxicology",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "Name the elements that comprise the atoms of bond TR001_2_4.",
+      "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+      "first_sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_2_4'",
+      "first_ex": 1,
+      "first_sf_ex": 1,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.00411147705744952,
+      "arms": {
+        "retry": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_2_4' AND T3.molecule_id = (SELECT molecule_id FROM molecule WHERE label = 'TR001_2_4')",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 461,
+          "output_tokens": 88,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 4.569999873638153e-06,
+          "shared_planning_seconds": 2.2119958885014057e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id",
+            "molecule.label",
+            "molecule.molecule_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "expand": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_2_4' AND T3.molecule_id = (SELECT molecule_id FROM molecule WHERE label = 'TR001_2_4')",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 461,
+          "output_tokens": 88,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.00031994807068258524,
+          "shared_planning_seconds": 2.2119958885014057e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id",
+            "molecule.label",
+            "molecule.molecule_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "always_patch": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_2_4' AND T3.molecule_id = (SELECT molecule_id FROM molecule WHERE label = 'TR001_2_4')",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 461,
+          "output_tokens": 88,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.00029350793920457363,
+          "shared_planning_seconds": 2.2119958885014057e-05,
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id",
+            "molecule.label",
+            "molecule.molecule_id"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "judge_gated_085": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_2_4' AND T3.molecule_id = (SELECT molecule_id FROM molecule WHERE label = 'TR001_2_4')",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {},
+          "schema_tokens": 123,
+          "input_tokens": 461,
+          "output_tokens": 88,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 4.569999873638153e-06,
+          "shared_planning_seconds": 2.2119958885014057e-05,
+          "source_arm": "retry",
+          "physical_reads": [
+            "atom.atom_id",
+            "atom.element",
+            "bond.bond_id",
+            "bond.molecule_id",
+            "connected.atom_id",
+            "connected.bond_id",
+            "molecule.label",
+            "molecule.molecule_id"
+          ],
+          "rescore_status": "different_rows"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "match",
+      "trigger": {
+        "category": "no_column_signal",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    },
+    {
+      "question_id": "854",
+      "question_index": 854,
+      "db_id": "formula_1",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "What is the coordinates location of the circuits for Australian grand prix?",
+      "evidence": "coordinate position/location refers to lat, lng; circuits for Australian grand prix refers to races.name = 'Australian Grand Prix'",
+      "first_sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix'",
+      "first_ex": 1,
+      "first_sf_ex": 1,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.02513754810206592,
+      "arms": {
+        "retry": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 256,
+          "input_tokens": 459,
+          "output_tokens": 42,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 4.909932613372803e-06,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name"
+          ],
+          "rescore_status": "match"
+        },
+        "expand": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "drivers.code",
+            "qualifying.qualifyId",
+            "results.constructorId",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "drivers.code",
+            "qualifying.qualifyId",
+            "results.position",
+            "results.constructorId"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 297,
+          "input_tokens": 500,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005164650967344642,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "always_patch": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "constructors.name",
+            "lapTimes.position",
+            "qualifying.position",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "constructors.name",
+            "results.position",
+            "qualifying.position",
+            "lapTimes.position"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 293,
+          "input_tokens": 496,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005126510979607701,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "judge_gated_085": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "constructors.name",
+            "lapTimes.position",
+            "qualifying.position",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "constructors.name",
+            "results.position",
+            "qualifying.position",
+            "lapTimes.position"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 293,
+          "input_tokens": 496,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005126510979607701,
+          "shared_planning_seconds": 0.004418795928359032,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "match",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "constructors.name",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "name"
+            ]
+          },
+          {
+            "column": "results.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          },
+          {
+            "column": "qualifying.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          },
+          {
+            "column": "lapTimes.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          }
+        ],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    }
+  ],
+  "new_complete:B:rescued": [
+    {
+      "question_id": "542",
+      "question_index": 542,
+      "db_id": "codebase_community",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "What is the total number of comments of all the posts owned by csgillespie?",
+      "evidence": "\"csgillespie\" is the DisplayName of user; total number of comments refers to Sum(CommentCount)",
+      "first_sql": "SELECT SUM(CommentCount) FROM posts WHERE OwnerDisplayName = 'csgillespie'",
+      "first_ex": 0,
+      "first_sf_ex": 0,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.49336140195373446,
+      "arms": {
+        "retry": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(CommentCount) FROM posts WHERE OwnerDisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 253,
+          "input_tokens": 435,
+          "output_tokens": 19,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 1.1740019544959068e-05,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerDisplayName"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "expand": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "comments.Score",
+            "postHistory.CreationDate",
+            "postHistory.RevisionGUID",
+            "postHistory.Text"
+          ],
+          "removed": [],
+          "candidates": [
+            "postHistory.Text",
+            "postHistory.RevisionGUID",
+            "comments.Score",
+            "postHistory.CreationDate"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 295,
+          "input_tokens": 477,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.0053728800266981125,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "always_patch": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "badges.Name",
+            "posts.AnswerCount",
+            "posts.LastEditorDisplayName",
+            "tags.Count"
+          ],
+          "removed": [],
+          "candidates": [
+            "tags.Count",
+            "badges.Name",
+            "posts.LastEditorDisplayName",
+            "posts.AnswerCount"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 292,
+          "input_tokens": 474,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004891552031040192,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "judge_gated_085": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "badges.Name",
+            "posts.AnswerCount",
+            "posts.LastEditorDisplayName",
+            "tags.Count"
+          ],
+          "removed": [],
+          "candidates": [
+            "tags.Count",
+            "badges.Name",
+            "posts.LastEditorDisplayName",
+            "posts.AnswerCount"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 292,
+          "input_tokens": 474,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004891552031040192,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "different_rows",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "tags.Count",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "count"
+            ]
+          },
+          {
+            "column": "badges.Name",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "name"
+            ]
+          },
+          {
+            "column": "posts.LastEditorDisplayName",
+            "question_column_score": 0.5,
+            "sql_column_score": 0.5,
+            "question_matching_words": [
+              "display",
+              "name"
+            ]
+          },
+          {
+            "column": "posts.AnswerCount",
+            "question_column_score": 0.5,
+            "sql_column_score": 0.5,
+            "question_matching_words": [
+              "count"
+            ]
+          }
+        ],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    },
+    {
+      "question_id": "557",
+      "question_index": 557,
+      "db_id": "codebase_community",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "Among the posts with a score of over 5, what is the percentage of them being owned by an elder user?",
+      "evidence": "score of over 5 refers to Score > 5; elder user refers to Age > 65; percentage = Divide (Count(Id where Age>65), Count(Id)) * 100",
+      "first_sql": "SELECT CAST(COUNT(CASE WHEN T1.Age > 65 THEN T1.Id ELSE NULL END) AS REAL) * 100 / COUNT(T1.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+      "first_ex": 0,
+      "first_sf_ex": 0,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": false,
+        "error": "OperationalError: no such column: T1.Age",
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.026272341958247125,
+      "arms": {
+        "retry": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT CAST(COUNT(CASE WHEN T2.Age > 65 THEN T2.Id ELSE NULL END) AS REAL) * 100 / COUNT(T2.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "postLinks.Id": "lexical_evidence",
+            "tags.Id": "lexical_evidence",
+            "badges.UserId": "lexical_evidence",
+            "tags.Count": "lexical_evidence"
+          },
+          "schema_tokens": 248,
+          "input_tokens": 500,
+          "output_tokens": 64,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 8.439994417130947e-06,
+          "shared_planning_seconds": 0.005154771031811833,
+          "physical_reads": [
+            "posts.OwnerUserId",
+            "posts.Score",
+            "users.Age",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "expand": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT CAST(COUNT(CASE WHEN T2.Age > 65 THEN T2.Id ELSE NULL END) AS REAL) * 100 / COUNT(T2.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+          "finish_reason": "stop",
+          "added": [
+            "comments.Text",
+            "posts.CommunityOwnedDate",
+            "posts.PostTypeId",
+            "users.Reputation"
+          ],
+          "removed": [],
+          "candidates": [
+            "posts.CommunityOwnedDate",
+            "comments.Text",
+            "posts.PostTypeId",
+            "users.Reputation"
+          ],
+          "reasons": {
+            "postLinks.Id": "lexical_evidence",
+            "tags.Id": "lexical_evidence",
+            "badges.UserId": "lexical_evidence",
+            "tags.Count": "lexical_evidence"
+          },
+          "schema_tokens": 288,
+          "input_tokens": 540,
+          "output_tokens": 64,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.00704955100081861,
+          "shared_planning_seconds": 0.005154771031811833,
+          "physical_reads": [
+            "posts.OwnerUserId",
+            "posts.Score",
+            "users.Age",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "always_patch": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT CAST(COUNT(CASE WHEN T2.Age > 65 THEN T2.Id ELSE NULL END) AS REAL) * 100 / COUNT(T2.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+          "finish_reason": "stop",
+          "added": [
+            "badges.UserId",
+            "postLinks.Id",
+            "tags.Count",
+            "tags.Id"
+          ],
+          "removed": [],
+          "candidates": [
+            "postLinks.Id",
+            "tags.Id",
+            "badges.UserId",
+            "tags.Count"
+          ],
+          "reasons": {
+            "postLinks.Id": "lexical_evidence",
+            "tags.Id": "lexical_evidence",
+            "badges.UserId": "lexical_evidence",
+            "tags.Count": "lexical_evidence"
+          },
+          "schema_tokens": 291,
+          "input_tokens": 543,
+          "output_tokens": 64,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.006857370957732201,
+          "shared_planning_seconds": 0.005154771031811833,
+          "physical_reads": [
+            "posts.OwnerUserId",
+            "posts.Score",
+            "users.Age",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "judge_gated_085": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT CAST(COUNT(CASE WHEN T2.Age > 65 THEN T2.Id ELSE NULL END) AS REAL) * 100 / COUNT(T2.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+          "finish_reason": "stop",
+          "added": [
+            "badges.UserId",
+            "postLinks.Id",
+            "tags.Count",
+            "tags.Id"
+          ],
+          "removed": [],
+          "candidates": [
+            "postLinks.Id",
+            "tags.Id",
+            "badges.UserId",
+            "tags.Count"
+          ],
+          "reasons": {
+            "postLinks.Id": "lexical_evidence",
+            "tags.Id": "lexical_evidence",
+            "badges.UserId": "lexical_evidence",
+            "tags.Count": "lexical_evidence"
+          },
+          "schema_tokens": 291,
+          "input_tokens": 543,
+          "output_tokens": 64,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.006857370957732201,
+          "shared_planning_seconds": 0.005154771031811833,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "posts.OwnerUserId",
+            "posts.Score",
+            "users.Age",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        }
+      },
+      "first_compile_ok": false,
+      "first_rescore_status": "prediction_error",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "postLinks.Id",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id"
+            ]
+          },
+          {
+            "column": "tags.Id",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id"
+            ]
+          },
+          {
+            "column": "badges.UserId",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id",
+              "user"
+            ]
+          },
+          {
+            "column": "tags.Count",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "count"
+            ]
+          }
+        ],
+        "first_compile_ok": false,
+        "first_probe_ok": false,
+        "first_probe_error": "OperationalError: no such column: T1.Age"
+      },
+      "patch_used_added_columns": []
+    },
+    {
+      "question_id": "613",
+      "question_index": 613,
+      "db_id": "codebase_community",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "List out the dates that users who are located in Rochester, NY obtained their badges?",
+      "evidence": "\"Rochester, NY\" is the Location of user; user refers to UserId",
+      "first_sql": "SELECT DISTINCT T1.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+      "first_ex": 0,
+      "first_sf_ex": 0,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": false,
+        "error": "OperationalError: no such column: T1.Date",
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.005010762019082904,
+      "arms": {
+        "retry": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T2.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "posts.Id": "lexical_evidence",
+            "comments.UserId": "lexical_evidence",
+            "postLinks.Id": "lexical_evidence",
+            "comments.Id": "lexical_evidence"
+          },
+          "schema_tokens": 253,
+          "input_tokens": 445,
+          "output_tokens": 37,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 4.740082658827305e-06,
+          "shared_planning_seconds": 0.0027234340086579323,
+          "physical_reads": [
+            "badges.Date",
+            "badges.UserId",
+            "users.Id",
+            "users.Location"
+          ],
+          "rescore_status": "match"
+        },
+        "expand": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T2.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+          "finish_reason": "stop",
+          "added": [
+            "postHistory.PostHistoryTypeId",
+            "posts.Id",
+            "posts.LasActivityDate",
+            "posts.ParentId"
+          ],
+          "removed": [],
+          "candidates": [
+            "postHistory.PostHistoryTypeId",
+            "posts.ParentId",
+            "posts.LasActivityDate",
+            "posts.Id"
+          ],
+          "reasons": {
+            "posts.Id": "lexical_evidence",
+            "comments.UserId": "lexical_evidence",
+            "postLinks.Id": "lexical_evidence",
+            "comments.Id": "lexical_evidence"
+          },
+          "schema_tokens": 299,
+          "input_tokens": 491,
+          "output_tokens": 37,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004917033016681671,
+          "shared_planning_seconds": 0.0027234340086579323,
+          "physical_reads": [
+            "badges.Date",
+            "badges.UserId",
+            "users.Id",
+            "users.Location"
+          ],
+          "rescore_status": "match"
+        },
+        "always_patch": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T2.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+          "finish_reason": "stop",
+          "added": [
+            "comments.Id",
+            "comments.UserId",
+            "postLinks.Id",
+            "posts.Id"
+          ],
+          "removed": [],
+          "candidates": [
+            "posts.Id",
+            "comments.UserId",
+            "postLinks.Id",
+            "comments.Id"
+          ],
+          "reasons": {
+            "posts.Id": "lexical_evidence",
+            "comments.UserId": "lexical_evidence",
+            "postLinks.Id": "lexical_evidence",
+            "comments.Id": "lexical_evidence"
+          },
+          "schema_tokens": 299,
+          "input_tokens": 491,
+          "output_tokens": 37,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004940422018989921,
+          "shared_planning_seconds": 0.0027234340086579323,
+          "physical_reads": [
+            "badges.Date",
+            "badges.UserId",
+            "users.Id",
+            "users.Location"
+          ],
+          "rescore_status": "match"
+        },
+        "judge_gated_085": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT DISTINCT T2.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+          "finish_reason": "stop",
+          "added": [
+            "comments.Id",
+            "comments.UserId",
+            "postLinks.Id",
+            "posts.Id"
+          ],
+          "removed": [],
+          "candidates": [
+            "posts.Id",
+            "comments.UserId",
+            "postLinks.Id",
+            "comments.Id"
+          ],
+          "reasons": {
+            "posts.Id": "lexical_evidence",
+            "comments.UserId": "lexical_evidence",
+            "postLinks.Id": "lexical_evidence",
+            "comments.Id": "lexical_evidence"
+          },
+          "schema_tokens": 299,
+          "input_tokens": 491,
+          "output_tokens": 37,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004940422018989921,
+          "shared_planning_seconds": 0.0027234340086579323,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "badges.Date",
+            "badges.UserId",
+            "users.Id",
+            "users.Location"
+          ],
+          "rescore_status": "match"
+        }
+      },
+      "first_compile_ok": false,
+      "first_rescore_status": "prediction_error",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "posts.Id",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id"
+            ]
+          },
+          {
+            "column": "comments.UserId",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id",
+              "user"
+            ]
+          },
+          {
+            "column": "postLinks.Id",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id"
+            ]
+          },
+          {
+            "column": "comments.Id",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "id"
+            ]
+          }
+        ],
+        "first_compile_ok": false,
+        "first_probe_ok": false,
+        "first_probe_error": "OperationalError: no such column: T1.Date"
+      },
+      "patch_used_added_columns": []
+    }
+  ],
+  "new_complete:B:paired_disagreement": [
+    {
+      "question_id": "542",
+      "question_index": 542,
+      "db_id": "codebase_community",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "What is the total number of comments of all the posts owned by csgillespie?",
+      "evidence": "\"csgillespie\" is the DisplayName of user; total number of comments refers to Sum(CommentCount)",
+      "first_sql": "SELECT SUM(CommentCount) FROM posts WHERE OwnerDisplayName = 'csgillespie'",
+      "first_ex": 0,
+      "first_sf_ex": 0,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.49336140195373446,
+      "arms": {
+        "retry": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(CommentCount) FROM posts WHERE OwnerDisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 253,
+          "input_tokens": 435,
+          "output_tokens": 19,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 1.1740019544959068e-05,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerDisplayName"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "expand": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "comments.Score",
+            "postHistory.CreationDate",
+            "postHistory.RevisionGUID",
+            "postHistory.Text"
+          ],
+          "removed": [],
+          "candidates": [
+            "postHistory.Text",
+            "postHistory.RevisionGUID",
+            "comments.Score",
+            "postHistory.CreationDate"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 295,
+          "input_tokens": 477,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.0053728800266981125,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "always_patch": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "badges.Name",
+            "posts.AnswerCount",
+            "posts.LastEditorDisplayName",
+            "tags.Count"
+          ],
+          "removed": [],
+          "candidates": [
+            "tags.Count",
+            "badges.Name",
+            "posts.LastEditorDisplayName",
+            "posts.AnswerCount"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 292,
+          "input_tokens": 474,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004891552031040192,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        },
+        "judge_gated_085": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+          "finish_reason": "stop",
+          "added": [
+            "badges.Name",
+            "posts.AnswerCount",
+            "posts.LastEditorDisplayName",
+            "tags.Count"
+          ],
+          "removed": [],
+          "candidates": [
+            "tags.Count",
+            "badges.Name",
+            "posts.LastEditorDisplayName",
+            "posts.AnswerCount"
+          ],
+          "reasons": {
+            "tags.Count": "lexical_evidence",
+            "badges.Name": "lexical_evidence",
+            "posts.LastEditorDisplayName": "lexical_evidence",
+            "posts.AnswerCount": "lexical_evidence"
+          },
+          "schema_tokens": 292,
+          "input_tokens": 474,
+          "output_tokens": 39,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 3.8539662329712883,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0029__qwen2_5_coder_1_5b__retry",
+          "reused_from": null,
+          "preparation_seconds": 0.004891552031040192,
+          "shared_planning_seconds": 0.0024968560319393873,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "posts.CommentCount",
+            "posts.OwnerUserId",
+            "users.DisplayName",
+            "users.Id"
+          ],
+          "rescore_status": "match"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "different_rows",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "tags.Count",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "count"
+            ]
+          },
+          {
+            "column": "badges.Name",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "name"
+            ]
+          },
+          {
+            "column": "posts.LastEditorDisplayName",
+            "question_column_score": 0.5,
+            "sql_column_score": 0.5,
+            "question_matching_words": [
+              "display",
+              "name"
+            ]
+          },
+          {
+            "column": "posts.AnswerCount",
+            "question_column_score": 0.5,
+            "sql_column_score": 0.5,
+            "question_matching_words": [
+              "count"
+            ]
+          }
+        ],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    },
+    {
+      "question_id": "854",
+      "question_index": 854,
+      "db_id": "formula_1",
+      "split": "B",
+      "cohort": "new_complete",
+      "missing_gold_columns": [],
+      "model_key": "qwen2_5_coder_1_5b",
+      "question": "What is the coordinates location of the circuits for Australian grand prix?",
+      "evidence": "coordinate position/location refers to lat, lng; circuits for Australian grand prix refers to races.name = 'Australian Grand Prix'",
+      "first_sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix'",
+      "first_ex": 1,
+      "first_sf_ex": 1,
+      "first_hidden": [],
+      "feedback": {
+        "execution_ok": true,
+        "error": null,
+        "denied_write_action": null,
+        "timeout_seconds": 2.0
+      },
+      "feedback_seconds": 0.02513754810206592,
+      "arms": {
+        "retry": {
+          "ex": 1,
+          "sf_ex": 1,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix'",
+          "finish_reason": "stop",
+          "added": [],
+          "removed": [],
+          "candidates": [],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 256,
+          "input_tokens": 459,
+          "output_tokens": 42,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 4.909932613372803e-06,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name"
+          ],
+          "rescore_status": "match"
+        },
+        "expand": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "drivers.code",
+            "qualifying.qualifyId",
+            "results.constructorId",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "drivers.code",
+            "qualifying.qualifyId",
+            "results.position",
+            "results.constructorId"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 297,
+          "input_tokens": 500,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005164650967344642,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "always_patch": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "constructors.name",
+            "lapTimes.position",
+            "qualifying.position",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "constructors.name",
+            "results.position",
+            "qualifying.position",
+            "lapTimes.position"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 293,
+          "input_tokens": 496,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005126510979607701,
+          "shared_planning_seconds": 0.004418795928359032,
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        },
+        "judge_gated_085": {
+          "ex": 0,
+          "sf_ex": 0,
+          "hidden": [],
+          "compile_ok": true,
+          "sql": "SELECT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2023",
+          "finish_reason": "stop",
+          "added": [
+            "constructors.name",
+            "lapTimes.position",
+            "qualifying.position",
+            "results.position"
+          ],
+          "removed": [],
+          "candidates": [
+            "constructors.name",
+            "results.position",
+            "qualifying.position",
+            "lapTimes.position"
+          ],
+          "reasons": {
+            "constructors.name": "lexical_evidence",
+            "results.position": "lexical_evidence",
+            "qualifying.position": "lexical_evidence",
+            "lapTimes.position": "lexical_evidence"
+          },
+          "schema_tokens": 293,
+          "input_tokens": 496,
+          "output_tokens": 52,
+          "output_tokens_retokenized": null,
+          "batch_seconds": 2.1371917159995064,
+          "batch_size": 128,
+          "batch_id": "qwen2_5_coder_1_5b:q0640__qwen2_5_coder_1_5b__always_patch",
+          "reused_from": null,
+          "preparation_seconds": 0.005126510979607701,
+          "shared_planning_seconds": 0.004418795928359032,
+          "source_arm": "always_patch",
+          "physical_reads": [
+            "circuits.circuitId",
+            "circuits.lat",
+            "circuits.lng",
+            "races.circuitId",
+            "races.name",
+            "races.year"
+          ],
+          "rescore_status": "different_rows"
+        }
+      },
+      "first_compile_ok": true,
+      "first_rescore_status": "match",
+      "trigger": {
+        "category": "lexical_only",
+        "hidden_reads": [],
+        "uniquely_resolved_columns": [],
+        "lexical_candidates": [
+          {
+            "column": "constructors.name",
+            "question_column_score": 1.0,
+            "sql_column_score": 1.0,
+            "question_matching_words": [
+              "name"
+            ]
+          },
+          {
+            "column": "results.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          },
+          {
+            "column": "qualifying.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          },
+          {
+            "column": "lapTimes.position",
+            "question_column_score": 1.0,
+            "sql_column_score": 0.0,
+            "question_matching_words": [
+              "position"
+            ]
+          }
+        ],
+        "first_compile_ok": true,
+        "first_probe_ok": true,
+        "first_probe_error": null
+      },
+      "patch_used_added_columns": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "question_id": 7,
+    "db_id": "california_schools",
+    "question": "What is the phone number of the school that has the highest number of test takers with an SAT score of over 1500?",
+    "evidence": "",
+    "SQL": "SELECT T2.Phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.NumGE1500 DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1,
+    "db_id": "california_schools",
+    "question": "Please list the lowest three eligible free rates for students aged 5-17 in continuation schools.",
+    "evidence": "Eligible free rates for students aged 5-17 = `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)`",
+    "SQL": "SELECT `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` FROM frpm WHERE `Educational Option Type` = 'Continuation School' AND `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` IS NOT NULL ORDER BY `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` ASC LIMIT 3",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 0,
+    "db_id": "california_schools",
+    "question": "For the school with the highest free meal rate in Alameda County, what are its characteristics including whether it's a charter school, what grades it serves, its SAT performance level, and how much its free meal rate deviates from the county average?",
+    "evidence": "Free meal rate = Free Meal Count (K-12) / Enrollment (K-12). SAT performance levels are categorized as: Below Average (total score < 1200), Average (1200-1500), Above Average (> 1500), or No SAT Data if unavailable.",
+    "SQL": "WITH CountyStats AS (\n    SELECT \n        f.`County Name`,\n        f.`School Name`,\n        f.`Free Meal Count (K-12)`,\n        f.`Enrollment (K-12)`,\n        CAST(f.`Free Meal Count (K-12)` AS REAL) / f.`Enrollment (K-12)` AS FreeRate,\n        s.sname,\n        s.AvgScrRead,\n        s.AvgScrMath,\n        s.AvgScrWrite,\n        (s.AvgScrRead + s.AvgScrMath + s.AvgScrWrite) AS TotalSATScore,\n        sc.Charter,\n        sc.GSserved,\n        RANK() OVER (PARTITION BY f.`County Name` ORDER BY CAST(f.`Free Meal Count (K-12)` AS REAL) / f.`Enrollment (K-12)` DESC) AS CountyRank\n    FROM frpm f\n    LEFT JOIN schools sc ON f.CDSCode = sc.CDSCode\n    LEFT JOIN satscores s ON f.CDSCode = s.cds\n    WHERE f.`Enrollment (K-12)` > 0 \n    AND f.`County Name` = 'Alameda'\n)\nSELECT \n    cs.`County Name` AS County,\n    cs.`School Name`,\n    cs.FreeRate AS HighestFreeRate,\n    cs.`Free Meal Count (K-12)` AS FreeMealCount,\n    cs.`Enrollment (K-12)` AS TotalEnrollment,\n    CASE \n        WHEN cs.Charter = 1 THEN 'Yes'\n        WHEN cs.Charter = 0 THEN 'No'\n        ELSE 'Unknown'\n    END AS IsCharterSchool,\n    cs.GSserved AS GradesServed,\n    CASE\n        WHEN cs.TotalSATScore IS NULL THEN 'No SAT Data'\n        WHEN cs.TotalSATScore < 1200 THEN 'Below Average'\n        WHEN cs.TotalSATScore BETWEEN 1200 AND 1500 THEN 'Average'\n        ELSE 'Above Average'\n    END AS SATPerformance,\n    (SELECT AVG(CAST(f2.`Free Meal Count (K-12)` AS REAL) / f2.`Enrollment (K-12)`)\n     FROM frpm f2\n     WHERE f2.`County Name` = 'Alameda' AND f2.`Enrollment (K-12)` > 0) AS CountyAverageFreeRate,\n    cs.FreeRate - (SELECT AVG(CAST(f2.`Free Meal Count (K-12)` AS REAL) / f2.`Enrollment (K-12)`)\n                  FROM frpm f2\n                  WHERE f2.`County Name` = 'Alameda' AND f2.`Enrollment (K-12)` > 0) AS DeviationFromCountyAverage\nFROM CountyStats cs\nWHERE cs.CountyRank = 1\nORDER BY cs.FreeRate DESC\nLIMIT 1;",
+    "difficulty": "challenging"
+  }
+]

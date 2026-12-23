@@ -1,0 +1,269 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\geometry{paper=a4paper,margin=24mm}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
+\settopmatter{printacmref=false,printfolios=true}
+\setcitestyle{numbers}
+\definecolor{deep}{HTML}{153645}
+\definecolor{soft}{HTML}{EBF3F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\newcommand{\EX}{\ensuremath{\mathrm{EX}}}
+\newcommand{\VEX}{\ensuremath{\mathrm{VEX}}}
+
+\begin{document}
+\onecolumn
+\pagestyle{plain}
+\thispagestyle{plain}
+\begin{center}
+{\color{deep}\LARGE\bfseries Evidence-Constrained Schema Repair\\[4pt] for Budgeted Text-to-SQL}\par
+\vspace{6pt}
+{\large Graduation thesis method chapter draft}
+\end{center}
+
+A small Text-to-SQL generator receives only a subset of a database schema. When
+its first query uses a column outside that subset, an evaluator running on the
+complete database may still award execution credit. A new generation can also
+alter an already-correct query. The proposed method uses SQLite's resolved
+physical reads and missing-column diagnostics to choose whether to retain the
+query, repair the visible schema while preserving the query, or request a
+single regeneration. A small prototype implements this decision and the
+budgeted schema edit. A BIRD replay demonstrates its behavior on four
+archived cases.
+
+\section{From measurement to method}
+
+The oracle experiments retain all reference columns and expose the model to
+controlled extra columns. Adding five high-ranked distractors caused more
+errors than adding five random distractors across the tested small models.
+The fixed-budget GRAST experiment instead replaces one reference column in
+each retrieved schema. Both swaps lowered ordinary execution accuracy, and the
+hard-versus-random differences were close to zero for the two Qwen models.
+The measurements motivate a method that addresses specific unresolved
+references and accounts for the cost of changing the query.
+
+The archived repair experiments also distinguish two outcomes. In the
+exploratory missing-reference cohort, the original targeted rule moved four
+model--question pairs from incorrect to correct under ordinary \EX. Another
+11 were already correct under ordinary \EX{} and became compliant under
+visible-column \VEX. In the subsequent 240-pair reference-complete holdout,
+feedback retry, ranked expansion, and targeted repair each scored 43 correct
+under both metrics. The targeted strategy improved three first-pass answers
+and degraded three. Case 668 illustrates one degradation. A
+correct badge-count query changed from a count to a sum when regenerated.
+
+These observations motivate two design choices. A compiled query with
+fully resolvable hidden reads can be kept byte for byte while those reads are
+made explicit in the recorded schema. A failed compilation can reserve a
+regeneration call when a database diagnostic identifies one absent physical
+column. Evidence based only on overlapping names is insufficient for a schema
+edit in the proposed policy. The resulting restraint reduces the opportunities
+for both useful and harmful rewrites and must therefore be evaluated on
+both kinds of cases.
+
+\section{Task and observables}
+
+Let $x$ be the question and any supplied evidence, $D$ a fixed SQLite
+snapshot, $S_0$ the visible schema, $r$ the catalog ranking, and $q_0$ the
+first-pass SQL. Let $T(S)$ be the number of tokens in the rendered schema
+under the archived GRAST tokenizer. The prototype uses an initial schema
+produced under 256 schema tokens and an upper limit $B=320$ for the
+documented repair schema. For retained first-pass queries, this upper limit
+concerns the schema recorded with the answer. For a generation request,
+it concerns the schema supplied in the proposed prompt. A complete system
+must also enforce the total model context limit.
+
+The planner receives $D,S_0,r,q_0$ and the tokenizer. It can also use the
+question and the original evidence to form a regeneration request. SQLite
+compiles $q_0$ with a read-only connection and an authorizer that records
+resolved physical reads. Let $R(q_0,D)$ be the observed physical columns.
+The hidden set is
+\[
+H = R(q_0,D) \setminus S_0.
+\]
+Table-only accesses, such as a compiled count over a table without a
+column read, additionally require that the table is represented in the given
+schema. The compiler probe records denied actions and physical names that
+cannot be resolved against the catalog. An unsupported read leaves the
+decision unresolved. A compile or execution success bit carries no
+answer-correctness label. The reference SQL and its scoring labels are
+used only in retrospective comparison.
+
+\section{Evidence-constrained decisions}
+\label{sec:decisions}
+
+Table~\ref{tab:decisions} defines the actions and their effects on the SQL
+string. The planner reads trusted, archived candidate SQL. Its implemented
+probe accepts a single \texttt{SELECT} or \texttt{WITH} statement and compiles
+it without executing its row-producing program. SQLite's authorizer rejects
+non-query operations and extension or file-access functions. This prototype
+targets static, cataloged tables and treats unresolved virtual or external
+access conservatively.
+
+\begin{table}[htbp]
+\caption{Actions from first-pass evidence. Regeneration is a requested action.}
+\label{tab:decisions}
+\begin{tabular}{@{}p{.18\linewidth}p{.34\linewidth}p{.41\linewidth}@{}}
+\toprule
+Action & Trigger & Output \\
+\midrule
+Retain & Query compiles, the reads are visible, and the initial schema fits & Existing schema and byte-identical SQL \\
+Reconcile & Query compiles and the complete hidden-read set can fit & Edited schema and byte-identical SQL \\
+Request retry & A failed compile uniquely identifies an absent catalog column and a complete edit fits & Edited schema and one reserved generation call \\
+Defer & Ambiguous or unsupported evidence, or no complete feasible edit & Reason and no accepted edit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protect dependencies during a budgeted edit}
+
+The candidate addition set $A$ contains all verified hidden reads for
+reconciliation or one uniquely identified missing column for retry. It is
+capped at four physical columns. Reportable first-pass reads, original primary
+keys, and proposed additions are protected. Original tables also retain at
+least one represented field. If $T(S_0\cup A)>B$, the planner removes
+the lowest-ranked eligible original field, again checks the exact token count,
+and continues while a legal removal is available. A fixed name tie-break
+makes the plan reproducible. The resulting schema $S_1=(S_0\setminus E)\cup A$
+must meet
+\[
+T(S_1)\le B,\qquad |A|\le 4,\qquad R(q_0,D)\cap S_0 \subseteq S_1 ,
+\]
+where $E$ is the eviction set. The last condition also protects any
+physical reads resolved before a missing-column error. The procedure accepts
+a complete edit. If no feasible schema is found, it leaves the input
+unchanged and reports the budget as the blocking reason. The greedy
+eviction rule certifies the feasibility of a returned plan, with possible
+false deferrals relative to an exhaustive search.
+
+\subsection{Retain query provenance}
+
+For reconciliation, $q_0$ and the database snapshot stay fixed. A
+deterministic query therefore returns the same answer. The schema displayed
+with the answer can account for its physical reads after reconciliation,
+while the recorded generation context still shows that the model first
+produced $q_0$ with $S_0$. The replay displays this provenance explicitly.
+A visible-column score audited against a later schema does not establish
+that a model could generate the original SQL using only that later schema.
+
+A future generation adapter receives the mapped column, $S_1$, the
+original question, and the SQLite feedback. It gets one attempt. The
+returned SQL must compile and read only the displayed physical columns and
+tables to satisfy the structural acceptance check. Answer correctness
+remains an offline measurement. If the returned query fails the structural
+check, the planned controller emits a failure status. The prototype
+demonstrates preparation of this request, while generation and this
+end-to-end controller integration remain evaluation work.
+
+\section{Relationship to prior methods}
+
+PICARD constrains token generation through incremental parsing
+\cite{picard}. Its check occurs inside decoding. Here, the database engine
+provides the resolved reads of a completed SQL candidate and supports a
+choice about which schema context and query to retain. DIN-SQL uses
+decomposition, schema linking, and self-correction with prompted language
+models \cite{din}. This system applies a more specific decision to
+budget-limited small models whose first SQL is already available. Its
+implementation contribution is the combination of a protected token
+budget, SQLite-grounded evidence, an explicit preserve-query action, and
+separate provenance for proposed retries.
+
+\section{Prototype and archived case replay}
+
+The offline demonstration shows the database question, the initial query
+and diagnostic, the proposed plan under the selected token budget, and
+the archived strategy outcomes for each case. The
+rebuild reads immutable database copies and checks their SHA-256 values
+against the unified scoring archive. It also verifies the GRAST tokenizer
+digest and the reconstructed initial schema and schema token count. The
+single-file browser display uses those precomputed plans and runs without
+a database server. Its proposed edits and historical scored sequences have
+independent labels and controls.
+
+\begin{table}[htbp]
+\caption{Selected prototype traces at 320 schema tokens. Archived scores are case evidence.}
+\label{tab:cases}
+\begin{tabular}{@{}rp{.16\linewidth}p{.33\linewidth}p{.35\linewidth}@{}}
+\toprule
+BIRD ID & Proposed action & Decision evidence & Archived outcome \\
+\midrule
+464 & Reconcile & Add \texttt{set\_translations.translation} and keep SQL.
+248 to 259 tokens. & Ranked expansion is ordinary \EX{} 1 and visible-column
+\VEX{} 0 after recheck. \\
+826 & Request retry & SQLite names \texttt{publisher\_name}.
+Add \texttt{publisher.publisher\_name}. 251 to 261 tokens. &
+The archived retry is ordinary \EX{} 1 and visible-column \VEX{} 0.
+The archived targeted repair scores 1 on both. \\
+668 & Retain & Already-visible physical reads.
+The query stays at 256 tokens. & The initial query is correct.
+The archived targeted regeneration gives an incorrect sum. \\
+367 & Retain & The query compiles without a hidden physical read.
+The query stays at 253 tokens. & The initial query is incorrect.
+The archived targeted regeneration recovers the answer. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In case 464, the historical 2-second probe reported an interruption,
+while read-only compilation resolved the relevant physical access.
+The unified 30-second evaluation awarded ordinary execution credit to the
+archived ranked expansion. The translation column was absent from that
+expansion, so visible-column credit remained zero. In the prototype, the
+same first query can be associated with a reconciled schema containing its
+actual column read. At the tighter 256-token setting, the prototype
+fits the addition by releasing eligible original fields. This provides an
+observable budget trade-off without altering the saved SQL.
+
+Case 668 shows how query preservation can avoid the specific archived
+rewrite. Case 367 shows the complementary cost of structural selectivity.
+A lexical strategy can discover relevant columns that leave no compiler
+diagnostic on an initially well-formed wrong query. These selected cases
+are a functional demonstration. Population-level effectiveness requires
+a separate paired evaluation.
+
+\section{Evaluation for the thesis}
+
+The primary comparison should evaluate the proposed policy, unchanged
+feedback retry, ranked expansion, and the frozen targeted rule on matched
+questions. Each strategy begins with the identical first pass. Enforce
+the same schema budget, the same total prompt-plus-output limit, and at
+most one additional generation call. The experimental design should
+reserve a fresh, disjoint evaluation set and record the split and rule
+before inspecting its results. Reference coverage can define retrospective
+subgroups, while first-pass SQLite evidence determines all live policy
+actions. Report the fraction of first queries that each policy retains,
+reconciles, regenerates, or defers, including the number of additional
+calls actually used.
+
+Report ordinary \EX{} over the common denominator. Also audit visible-column
+\VEX{} against the schema actually supplied during generation, and record
+post-reconciliation structural coverage separately for unchanged SQL.
+Report ordinary wrong-to-right and right-to-wrong transitions alongside
+visibility transitions for already-correct answers. A deferral must
+remain in the denominator and follow a documented convention for the
+deployed controller's final answer. The same policy applies to all
+strategies. Include prompt-token cost, actual calls, database-level paired
+intervals, and timeout counts. Evaluate the strongest remaining assumption
+through a removal comparison that disables the preserve-query action
+and a comparison that allows lexical triggers. The prototype and its
+four trace replays justify the policy's mechanics. Estimates of
+accuracy improvement and the value of the retry branch remain pending
+full, frozen evaluation.
+
+\begin{thebibliography}{9}
+\bibitem{picard}
+Torsten Scholak, Nathan Schucher, and Dzmitry Bahdanau.
+PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from
+Language Models.
+\emph{EMNLP}, 2021.
+\href{https://aclanthology.org/2021.emnlp-main.779/}{ACL Anthology}.
+\bibitem{din}
+Mohammadreza Pourreza and Davood Rafiei.
+DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction.
+\emph{NeurIPS}, 2023.
+\href{https://papers.nips.cc/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html}{Proceedings}.
+\end{thebibliography}
+
+\end{document}

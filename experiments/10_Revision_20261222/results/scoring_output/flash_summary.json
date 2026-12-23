@@ -1,0 +1,65 @@
+{
+  "model": "deepseek-v4-flash",
+  "model_version": "DeepSeek-V4.1-Flash-1214",
+  "BIRD": {
+    "oracle": {
+      "n": 761,
+      "ordinary": 510,
+      "visible": 509
+    },
+    "add5": {
+      "n": 761,
+      "ordinary": 482,
+      "visible": 480
+    },
+    "hardadd5": {
+      "n": 761,
+      "ordinary": 458,
+      "visible": 457
+    },
+    "drop1": {
+      "n": 761,
+      "ordinary": 367,
+      "visible": 43
+    },
+    "R5_minus_D1": {
+      "ordinary_pp": 15.111695137976348,
+      "visible_pp": 57.42444152431012
+    },
+    "H5_minus_D1": {
+      "ordinary_pp": 11.957950065703022,
+      "visible_pp": 54.402102496714846
+    }
+  },
+  "Spider": {
+    "oracle": {
+      "n": 958,
+      "original_ordinary": 486,
+      "original_visible": 486,
+      "unified_ordinary": 752,
+      "unified_visible": 752
+    },
+    "add5": {
+      "n": 958,
+      "original_ordinary": 479,
+      "original_visible": 478,
+      "unified_ordinary": 743,
+      "unified_visible": 741
+    },
+    "drop1": {
+      "n": 958,
+      "original_ordinary": 305,
+      "original_visible": 14,
+      "unified_ordinary": 492,
+      "unified_visible": 40
+    },
+    "R5_minus_D1_original": {
+      "ordinary_pp": 18.16283924843424,
+      "visible_pp": 48.43423799582464
+    },
+    "R5_minus_D1_unified": {
+      "ordinary_pp": 26.20041753653445,
+      "visible_pp": 73.17327766179541
+    }
+  }
+}

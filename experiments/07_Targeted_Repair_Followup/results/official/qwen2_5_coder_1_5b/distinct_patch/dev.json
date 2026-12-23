@@ -1,0 +1,1858 @@
+[
+  {
+    "question_id": 23,
+    "db_id": "california_schools",
+    "question": "List the names of schools with more than 30 difference in enrollements between K-12 and ages 5-17? Please also give the full street adress of the schools.",
+    "evidence": "Diffrence in enrollement = `Enrollment (K-12)` - `Enrollment (Ages 5-17)`",
+    "SQL": "SELECT T1.School, T1.Street\nFROM schools AS T1\nINNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode\nWHERE T2.`Enrollment (K-12)` - T2.`Enrollment (Ages 5-17)` > 30;",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 36,
+    "db_id": "california_schools",
+    "question": "Under whose administration is the school with the highest number of students scoring 1500 or more on the SAT? Indicate their full names.",
+    "evidence": "full name means first name, last name; There are at most 3 administrators for each school; SAT Scores are greater or equal to 1500 refers to NumGE1500",
+    "SQL": "SELECT T2.AdmFName1, T2.AdmLName1, T2.AdmFName2, T2.AdmLName2, T2.AdmFName3, T2.AdmLName3 FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.NumGE1500 DESC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 53,
+    "db_id": "california_schools",
+    "question": "How many test takers are there at the school/s whose mailing city address is in Fresno?",
+    "evidence": "",
+    "SQL": "SELECT SUM(T1.NumTstTakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.MailCity = 'Fresno'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 65,
+    "db_id": "california_schools",
+    "question": "What is the ratio in percentage of Santa Clara County charter schools that are locally funded compared to charter schools with all other types of funding?",
+    "evidence": "Ratio in percentage = (count(locally funded charter schools in Santa Clara) / count(non-locally funded charter schools in Santa Clara)) * 100%",
+    "SQL": "SELECT CAST(SUM(CASE WHEN FundingType = 'Locally funded' THEN 1 ELSE 0 END) AS REAL) * 100 / SUM(CASE WHEN FundingType != 'Locally funded' THEN 1 ELSE 0 END) FROM schools WHERE County = 'Santa Clara' AND Charter = 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 96,
+    "db_id": "financial",
+    "question": "What is the demographic breakdown and financial profile of account owners who receive weekly statements, segmented by gender, age group, and region?",
+    "evidence": "Weekly statements refers to frequency = 'POPLATEK TYDNE'; age groups are defined as Young (under 30), Middle-aged (30-50), and Senior (over 50); PRIJEM represents income transactions and VYDAJ represents expense transactions.",
+    "SQL": "WITH CustomerWeeklyStatements AS (\n    SELECT \n        T2.client_id,\n        T1.account_id,\n        T1.district_id,\n        T1.date AS account_open_date,\n        COUNT(DISTINCT T3.card_id) AS num_cards\n    FROM \n        account AS T1\n    INNER JOIN \n        disp AS T2 ON T1.account_id = T2.account_id\n    LEFT JOIN\n        card AS T3 ON T2.disp_id = T3.disp_id\n    WHERE \n        T2.type = 'OWNER' \n        AND T1.frequency = 'POPLATEK TYDNE'\n    GROUP BY\n        T2.client_id, T1.account_id, T1.district_id, T1.date\n),\nClientInfo AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        c.birth_date,\n        CASE\n            WHEN strftime('%Y', 'now') - strftime('%Y', c.birth_date) - (strftime('%m-%d', 'now') < strftime('%m-%d', c.birth_date)) < 30 THEN 'Young'\n            WHEN strftime('%Y', 'now') - strftime('%Y', c.birth_date) - (strftime('%m-%d', 'now') < strftime('%m-%d', c.birth_date)) BETWEEN 30 AND 50 THEN 'Middle-aged'\n            ELSE 'Senior'\n        END AS age_group,\n        d.A2 AS district_name,\n        d.A3 AS region\n    FROM \n        client c\n    JOIN \n        district d ON c.district_id = d.district_id\n),\nLoanAndTransactionData AS (\n    SELECT \n        cws.client_id,\n        COUNT(DISTINCT l.loan_id) AS num_loans,\n        COALESCE(SUM(l.amount), 0) AS total_loan_amount,\n        COALESCE(MAX(l.amount), 0) AS max_loan_amount,\n        COUNT(DISTINCT t.trans_id) AS num_transactions,\n        COALESCE(SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END), 0) AS total_income,\n        COALESCE(SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END), 0) AS total_expense\n    FROM \n        CustomerWeeklyStatements cws\n    LEFT JOIN \n        loan l ON cws.account_id = l.account_id\n    LEFT JOIN \n        trans t ON cws.account_id = t.account_id\n    GROUP BY \n        cws.client_id\n)\n\nSELECT \n    COUNT(DISTINCT cws.client_id) AS total_weekly_owners,\n    ci.gender,\n    ci.age_group,\n    ci.region,\n    ROUND(AVG(cws.num_cards), 2) AS avg_cards_per_customer,\n    ROUND(AVG(ltd.num_loans), 2) AS avg_loans_per_customer,\n    ROUND(AVG(ltd.total_loan_amount), 2) AS avg_loan_amount,\n    ROUND(AVG(ltd.num_transactions), 2) AS avg_transactions,\n    ROUND(AVG(ltd.total_income - ltd.total_expense), 2) AS avg_net_balance,\n    COUNT(DISTINCT CASE WHEN ltd.num_loans > 0 THEN cws.client_id END) AS customers_with_loans,\n    ROUND(COUNT(DISTINCT CASE WHEN ltd.num_loans > 0 THEN cws.client_id END) * 100.0 / COUNT(DISTINCT cws.client_id), 2) AS percent_with_loans\nFROM \n    CustomerWeeklyStatements cws\nJOIN \n    ClientInfo ci ON cws.client_id = ci.client_id\nJOIN \n    LoanAndTransactionData ltd ON cws.client_id = ltd.client_id\nGROUP BY \n    ci.gender, ci.age_group, ci.region\nORDER BY \n    total_weekly_owners DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 104,
+    "db_id": "financial",
+    "question": "For the transaction of 840 on October 14, 1998, provide detailed information about the account including when it was opened, how long it had been open, the account owner's gender and age at the time, the total number of transactions up to that date, how many cards were issued, and whether the account had a loan before this transaction.",
+    "evidence": "Transaction date is 1998-10-14 and transaction amount is 840. Account owner refers to disposition type = 'OWNER'.",
+    "SQL": "WITH TransactionDetails AS (\n    SELECT \n        t.account_id,\n        t.amount,\n        t.date AS transaction_date,\n        t.type,\n        t.operation,\n        t.balance,\n        t.k_symbol,\n        a.date AS account_opening_date,\n        a.frequency,\n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date) AS transaction_rank\n    FROM trans t\n    JOIN account a ON t.account_id = a.account_id\n    JOIN district d ON a.district_id = d.district_id\n    WHERE t.amount = 840 AND t.date = '1998-10-14'\n),\nAccountOwners AS (\n    SELECT \n        disp.account_id,\n        client.client_id,\n        client.gender,\n        client.birth_date,\n        CASE\n            WHEN client.gender = 'M' THEN 'Male'\n            WHEN client.gender = 'F' THEN 'Female'\n            ELSE 'Unknown'\n        END AS gender_full,\n        CAST(strftime('%Y', '1998-10-14') AS INTEGER) - CAST(strftime('%Y', client.birth_date) AS INTEGER) - \n            CASE \n                WHEN strftime('%m%d', '1998-10-14') < strftime('%m%d', client.birth_date) THEN 1 \n                ELSE 0 \n            END AS age_at_transaction,\n        disp.type AS disposition_type\n    FROM disp\n    JOIN client ON disp.client_id = client.client_id\n    WHERE disp.type = 'OWNER'\n)\n\nSELECT \n    td.account_id,\n    td.account_opening_date,\n    td.transaction_date,\n    CAST(julianday(td.transaction_date) - julianday(td.account_opening_date) AS INTEGER) AS days_account_open_before_transaction,\n    td.amount,\n    td.balance,\n    td.district_name,\n    td.region,\n    ao.client_id,\n    ao.gender_full,\n    ao.age_at_transaction,\n    (SELECT COUNT(*) FROM trans WHERE account_id = td.account_id AND date <= td.transaction_date) AS total_transactions_to_date,\n    (SELECT COUNT(*) FROM card c JOIN disp d ON c.disp_id = d.disp_id WHERE d.account_id = td.account_id) AS cards_issued,\n    CASE \n        WHEN EXISTS (SELECT 1 FROM loan WHERE account_id = td.account_id AND date <= td.transaction_date) THEN 'Yes'\n        ELSE 'No'\n    END AS has_loan_before_transaction\nFROM TransactionDetails td\nLEFT JOIN AccountOwners ao ON td.account_id = ao.account_id\nORDER BY td.account_opening_date;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 105,
+    "db_id": "financial",
+    "question": "For the loan approved on August 25, 1994, provide a comprehensive profile including: the district information (name, region, average salary rank, unemployment rank), how long the account was open before the loan, the demographics of clients in that district (total count, gender breakdown, average age), and the account's transaction history (number of transactions and total income) before the loan date.",
+    "evidence": "Income transactions refer to type = 'PRIJEM'. Average age is calculated as of the loan date 1994-08-25.",
+    "SQL": "WITH LoanAccounts AS (\n    SELECT \n        T2.account_id,\n        T2.date AS loan_date,\n        T1.district_id,\n        T1.date AS account_open_date,\n        JULIANDAY(T2.date) - JULIANDAY(T1.date) AS days_since_account_opened\n    FROM \n        account AS T1 \n    INNER JOIN \n        loan AS T2 ON T1.account_id = T2.account_id\n    WHERE \n        T2.date = '1994-08-25'\n),\nDistrictInfo AS (\n    SELECT \n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        d.A11 AS avg_salary,\n        d.A12 AS unemployment_rate_1995,\n        RANK() OVER (ORDER BY d.A11 DESC) AS salary_rank,\n        RANK() OVER (ORDER BY d.A12) AS unemployment_rank\n    FROM \n        district d\n    INNER JOIN \n        LoanAccounts la ON d.district_id = la.district_id\n),\nClientsInDistrict AS (\n    SELECT \n        d.district_id,\n        COUNT(DISTINCT c.client_id) AS num_clients,\n        SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS male_clients,\n        SUM(CASE WHEN c.gender = 'F' THEN 1 ELSE 0 END) AS female_clients,\n        AVG(JULIANDAY('1994-08-25') - JULIANDAY(c.birth_date))/365.25 AS avg_client_age\n    FROM \n        client c\n    INNER JOIN \n        district d ON c.district_id = d.district_id\n    GROUP BY \n        d.district_id\n)\nSELECT \n    la.district_id,\n    di.district_name,\n    di.region,\n    la.account_open_date,\n    la.days_since_account_opened AS days_account_open_before_loan,\n    di.avg_salary,\n    di.unemployment_rate_1995,\n    di.salary_rank,\n    di.unemployment_rank,\n    cid.num_clients,\n    cid.male_clients,\n    cid.female_clients,\n    cid.avg_client_age,\n    (SELECT COUNT(*) FROM trans t WHERE t.account_id = la.account_id AND t.date < '1994-08-25') AS transactions_before_loan,\n    (SELECT SUM(amount) FROM trans t WHERE t.account_id = la.account_id AND t.date < '1994-08-25' AND t.type = 'PRIJEM') AS total_income_before_loan\nFROM \n    LoanAccounts la\nLEFT JOIN \n    DistrictInfo di ON la.district_id = di.district_id\nLEFT JOIN \n    ClientsInDistrict cid ON la.district_id = cid.district_id\nORDER BY \n    la.district_id;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 119,
+    "db_id": "financial",
+    "question": "For accounts opened in 1993 with statements issued after transactions, provide a comprehensive analysis including district information, transaction activity, client demographics, loan details, and risk assessment.",
+    "evidence": "'POPLATEK PO OBRATU' means statement issued after transaction. District names are in A2, regions in A3, and A10 represents the ratio of urban inhabitants. Transaction types: 'PRIJEM' = income, 'VYDAJ' = expense. Loan status: 'A' = running contract, 'B' = finished contract, 'C' = defaulted loan.",
+    "SQL": "WITH AccountsIn1993 AS (\n    SELECT \n        T1.account_id, \n        T1.district_id,\n        T1.date AS account_open_date\n    FROM account AS T1 \n    WHERE T1.frequency = 'POPLATEK PO OBRATU' \n    AND STRFTIME('%Y', T1.date) = '1993'\n),\nAccountStats AS (\n    SELECT \n        a.account_id,\n        COUNT(DISTINCT t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance,\n        MIN(t.balance) AS min_balance\n    FROM AccountsIn1993 a\n    LEFT JOIN trans t ON a.account_id = t.account_id\n    GROUP BY a.account_id\n),\nClientDetails AS (\n    SELECT \n        a.account_id,\n        COUNT(DISTINCT c.client_id) AS client_count,\n        MAX(CASE WHEN d.type = 'OWNER' THEN c.gender ELSE NULL END) AS owner_gender,\n        AVG(JULIANDAY(a.account_open_date) - JULIANDAY(c.birth_date))/365.25 AS avg_client_age\n    FROM AccountsIn1993 a\n    JOIN disp d ON a.account_id = d.account_id\n    JOIN client c ON d.client_id = c.client_id\n    GROUP BY a.account_id\n),\nLoanInfo AS (\n    SELECT \n        a.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        SUM(l.amount) AS total_loan_amount,\n        AVG(l.duration) AS avg_loan_duration,\n        SUM(CASE WHEN l.status = 'A' THEN 1 ELSE 0 END) AS running_loans,\n        SUM(CASE WHEN l.status = 'B' THEN 1 ELSE 0 END) AS finished_loans,\n        SUM(CASE WHEN l.status = 'C' THEN 1 ELSE 0 END) AS defaulted_loans\n    FROM AccountsIn1993 a\n    LEFT JOIN loan l ON a.account_id = l.account_id\n    GROUP BY a.account_id\n)\nSELECT \n    a.account_id, \n    d.A2 AS district_name, \n    d.A3 AS district_region,\n    CASE \n        WHEN d.A10 > 75 THEN 'Highly Urban'\n        WHEN d.A10 > 50 THEN 'Moderately Urban'\n        ELSE 'Rural' \n    END AS urbanization_category,\n    s.transaction_count,\n    ROUND(s.total_income - s.total_expense, 2) AS net_cash_flow,\n    s.max_balance - s.min_balance AS balance_volatility,\n    c.client_count,\n    c.owner_gender,\n    ROUND(c.avg_client_age, 1) AS avg_client_age,\n    l.loan_count,\n    l.total_loan_amount,\n    ROUND(l.avg_loan_duration, 1) AS avg_loan_duration_months,\n    l.running_loans,\n    l.finished_loans,\n    l.defaulted_loans,\n    CASE WHEN l.defaulted_loans > 0 THEN 'High Risk' \n         WHEN l.loan_count > 0 AND l.defaulted_loans = 0 THEN 'Low Risk'\n         ELSE 'No Loans' \n    END AS risk_category\nFROM AccountsIn1993 a\nINNER JOIN district d ON a.district_id = d.district_id\nLEFT JOIN AccountStats s ON a.account_id = s.account_id\nLEFT JOIN ClientDetails c ON a.account_id = c.account_id\nLEFT JOIN LoanInfo l ON a.account_id = l.account_id\nORDER BY d.A3, d.A2, a.account_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 123,
+    "db_id": "financial",
+    "question": "For accounts with loans exceeding $300,000 in districts where the average salary is above the national average, show me the account details including district, region, loan statistics, account owner demographics, income classification, transaction activity, savings ratio, and how they rank within their region by maximum loan amount. Only include accounts with positive net income or no transaction history, and limit results to the top 100 by maximum loan amount.",
+    "evidence": "Average salary refers to A11 in the district table. Income categories are classified as High Income (total income > 1,000,000), Medium Income (total income > 500,000), or Low Income (otherwise). PRIJEM represents incoming transactions and VYDAJ represents outgoing transactions. Savings ratio is calculated as (total income - total expense) / total income.",
+    "SQL": "WITH LoanStatistics AS (\n    SELECT \n        account_id,\n        AVG(amount) AS avg_loan_amount,\n        MAX(amount) AS max_loan_amount,\n        COUNT(*) AS loan_count\n    FROM loan\n    GROUP BY account_id\n    HAVING MAX(amount) > 300000\n),\nClientDetails AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        CAST(strftime('%Y', 'now') AS INTEGER) - CAST(strftime('%Y', c.birth_date) AS INTEGER) AS age,\n        d.account_id,\n        d.type AS disposition_type\n    FROM client c\n    JOIN disp d ON c.client_id = d.client_id\n    WHERE d.type = 'OWNER'\n),\nTransactionSummary AS (\n    SELECT \n        account_id,\n        SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN type = 'VYDAJ' THEN amount ELSE 0 END) AS total_expense,\n        COUNT(*) AS transaction_count\n    FROM trans\n    GROUP BY account_id\n)\n\nSELECT \n    a.account_id,\n    d.A2 AS district_name,\n    d.A3 AS region_name,\n    ls.max_loan_amount,\n    ls.avg_loan_amount,\n    ls.loan_count,\n    cd.gender,\n    cd.age,\n    CASE \n        WHEN ts.total_income > 1000000 THEN 'High Income'\n        WHEN ts.total_income > 500000 THEN 'Medium Income'\n        ELSE 'Low Income'\n    END AS income_category,\n    ts.transaction_count,\n    ROUND((ts.total_income - ts.total_expense) * 1.0 / CASE WHEN ts.total_income = 0 THEN 1 ELSE ts.total_income END, 2) AS savings_ratio,\n    RANK() OVER (PARTITION BY d.A3 ORDER BY ls.max_loan_amount DESC) AS region_loan_rank\nFROM account a\nINNER JOIN district d ON a.district_id = d.district_id\nINNER JOIN LoanStatistics ls ON a.account_id = ls.account_id\nLEFT JOIN ClientDetails cd ON a.account_id = cd.account_id\nLEFT JOIN TransactionSummary ts ON a.account_id = ts.account_id\nWHERE d.A11 > (SELECT AVG(A11) FROM district)\n  AND (ts.total_income > ts.total_expense OR ts.total_income IS NULL)\nORDER BY ls.max_loan_amount DESC, region_name, district_name\nLIMIT 100;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 124,
+    "db_id": "financial",
+    "question": "For 60-month loans, show me the top 3 largest loans in each district, including the district's average salary, loan details, client demographics, transaction history, and calculated interest rate. Order the results by highest average salary and loan amount.",
+    "evidence": "A2 refers to district name; A11 refers to average salary; loan status: A = Finished - OK, B = Finished - Default, C = Running - OK, D = Running - Default; interest rate is calculated as (total payments - loan amount) / loan amount * 100",
+    "SQL": "WITH LoanStatistics AS (\n  SELECT \n    T3.loan_id,\n    T2.A2 AS district_name,\n    T2.A11 AS avg_salary,\n    T3.amount,\n    T3.duration,\n    T3.payments,\n    T3.status,\n    T3.account_id,\n    ROW_NUMBER() OVER (PARTITION BY T2.A2 ORDER BY T3.amount DESC) AS district_loan_rank\n  FROM account AS T1 \n  INNER JOIN district AS T2 ON T1.district_id = T2.district_id \n  INNER JOIN loan AS T3 ON T1.account_id = T3.account_id \n  WHERE T3.duration = 60\n),\nClientInfo AS (\n  SELECT \n    d.account_id,\n    COUNT(DISTINCT c.client_id) AS num_clients,\n    SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS male_clients,\n    SUM(CASE WHEN c.gender = 'F' THEN 1 ELSE 0 END) AS female_clients,\n    AVG(CAST(strftime('%Y', 'now') AS INTEGER) - CAST(strftime('%Y', c.birth_date) AS INTEGER)) AS avg_client_age\n  FROM disp d\n  JOIN client c ON d.client_id = c.client_id\n  GROUP BY d.account_id\n),\nTransactionSummary AS (\n  SELECT\n    account_id,\n    COUNT(*) AS total_transactions,\n    SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS total_incoming,\n    SUM(CASE WHEN type = 'VYDAJ' THEN amount ELSE 0 END) AS total_outgoing\n  FROM trans\n  GROUP BY account_id\n)\nSELECT \n  ls.loan_id,\n  ls.district_name,\n  ls.avg_salary,\n  ls.amount AS loan_amount,\n  ls.payments AS monthly_payment,\n  ls.status AS loan_status,\n  ls.district_loan_rank,\n  CASE \n    WHEN ls.status = 'A' THEN 'Finished - OK'\n    WHEN ls.status = 'B' THEN 'Finished - Default'\n    WHEN ls.status = 'C' THEN 'Running - OK'\n    WHEN ls.status = 'D' THEN 'Running - Default'\n    ELSE 'Unknown'\n  END AS status_description,\n  ci.num_clients,\n  ci.male_clients,\n  ci.female_clients,\n  ci.avg_client_age,\n  ts.total_transactions,\n  ts.total_incoming,\n  ts.total_outgoing,\n  (ts.total_incoming - ts.total_outgoing) AS account_balance,\n  ROUND((ls.payments * ls.duration * 1.0 - ls.amount) / ls.amount * 100, 2) AS interest_rate_percent\nFROM LoanStatistics ls\nLEFT JOIN ClientInfo ci ON ls.account_id = ci.account_id\nLEFT JOIN TransactionSummary ts ON ls.account_id = ts.account_id\nWHERE ls.district_loan_rank <= 3\nORDER BY ls.avg_salary DESC, ls.amount DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 135,
+    "db_id": "financial",
+    "question": "For accounts with monthly issuance that went into negative balance after a credit card withdrawal, what are the statistics including average negative balance, maximum withdrawal amount, average number of cards per account, total gold cards, average owner age, and gender distribution of account owners?",
+    "evidence": "Negative balance means balance < 0; credit card withdrawal refers to operation = 'VYBER KARTOU'; monthly issuance refers to frequency = 'POPLATEK MESICNE'; owner age is calculated as of January 1, 2000",
+    "SQL": "WITH AccountWithNegativeBalance AS (\n    SELECT \n        t.account_id,\n        t.date AS transaction_date,\n        t.balance,\n        t.operation,\n        t.amount,\n        a.frequency,\n        ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date DESC) AS rn\n    FROM \n        trans t\n    INNER JOIN \n        account a ON t.account_id = a.account_id\n    WHERE \n        t.balance < 0 \n        AND t.operation = 'VYBER KARTOU' \n        AND a.frequency = 'POPLATEK MESICNE'\n),\nCardUsageStats AS (\n    SELECT \n        d.account_id,\n        COUNT(c.card_id) AS num_cards,\n        MIN(c.issued) AS first_card_issued,\n        MAX(c.issued) AS latest_card_issued,\n        SUM(CASE WHEN c.type = 'gold' THEN 1 ELSE 0 END) AS gold_cards,\n        SUM(CASE WHEN c.type = 'classic' THEN 1 ELSE 0 END) AS classic_cards\n    FROM \n        card c\n    INNER JOIN \n        disp d ON c.disp_id = d.disp_id\n    GROUP BY \n        d.account_id\n),\nAccountOwnerInfo AS (\n    SELECT \n        d.account_id,\n        COUNT(DISTINCT cl.client_id) AS num_owners,\n        AVG(julianday('2000-01-01') - julianday(cl.birth_date))/365.25 AS avg_owner_age,\n        SUM(CASE WHEN cl.gender = 'M' THEN 1 ELSE 0 END) AS male_owners,\n        SUM(CASE WHEN cl.gender = 'F' THEN 1 ELSE 0 END) AS female_owners\n    FROM \n        disp d\n    INNER JOIN \n        client cl ON d.client_id = cl.client_id\n    WHERE \n        d.type = 'OWNER'\n    GROUP BY \n        d.account_id\n)\nSELECT \n    COUNT(DISTINCT a.account_id) AS total_accounts_with_negative_balance,\n    AVG(a.balance) AS avg_negative_balance,\n    MAX(a.amount) AS max_withdrawal_amount,\n    AVG(COALESCE(c.num_cards, 0)) AS avg_cards_per_account,\n    SUM(COALESCE(c.gold_cards, 0)) AS total_gold_cards,\n    AVG(COALESCE(o.avg_owner_age, 0)) AS avg_account_owner_age,\n    SUM(CASE WHEN o.male_owners > o.female_owners THEN 1 ELSE 0 END) AS accounts_with_more_male_owners,\n    SUM(CASE WHEN o.female_owners > o.male_owners THEN 1 ELSE 0 END) AS accounts_with_more_female_owners,\n    SUM(CASE WHEN o.female_owners = o.male_owners AND o.num_owners > 0 THEN 1 ELSE 0 END) AS accounts_with_equal_gender_distribution\nFROM \n    AccountWithNegativeBalance a\nLEFT JOIN \n    CardUsageStats c ON a.account_id = c.account_id\nLEFT JOIN \n    AccountOwnerInfo o ON a.account_id = o.account_id\nWHERE \n    a.rn = 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 137,
+    "db_id": "financial",
+    "question": "What are the demographics and financial statistics of account owners with running loan contracts in district 1, including their average remaining debt, gender distribution, age, card ownership, transaction activity, and account balances?",
+    "evidence": "Running loan contracts include status 'C' (running contract, OK so far) and status 'D' (running contract, client in debt). Remaining debt is calculated as loan amount minus total payments made (payments * duration).",
+    "SQL": "WITH AccountsWithRunningLoans AS (\n    SELECT \n        a.account_id,\n        a.district_id,\n        l.status,\n        l.amount,\n        l.duration,\n        l.payments,\n        (l.amount - (l.payments * l.duration)) AS remaining_debt\n    FROM account AS a\n    INNER JOIN loan AS l ON a.account_id = l.account_id\n    WHERE a.district_id = 1 AND (l.status = 'C' OR l.status = 'D')\n),\nClientDetails AS (\n    SELECT \n        d.account_id,\n        c.client_id,\n        c.gender,\n        strftime('%Y', 'now') - strftime('%Y', c.birth_date) AS client_age,\n        COUNT(card.card_id) AS num_cards\n    FROM disp AS d\n    INNER JOIN client AS c ON d.client_id = c.client_id\n    LEFT JOIN card ON d.disp_id = card.disp_id\n    WHERE d.type = 'OWNER'\n    GROUP BY d.account_id, c.client_id, c.gender, c.birth_date\n),\nTransactionStats AS (\n    SELECT \n        account_id,\n        COUNT(*) AS transaction_count,\n        SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN type = 'VYDAJ' THEN amount ELSE 0 END) AS total_expense,\n        MAX(balance) AS max_balance\n    FROM trans\n    GROUP BY account_id\n)\nSELECT \n    COUNT(DISTINCT arl.account_id) AS total_accounts_with_running_contracts,\n    ROUND(AVG(arl.remaining_debt), 2) AS avg_remaining_debt,\n    SUM(CASE WHEN cd.gender = 'M' THEN 1 ELSE 0 END) AS male_account_owners,\n    SUM(CASE WHEN cd.gender = 'F' THEN 1 ELSE 0 END) AS female_account_owners,\n    ROUND(AVG(cd.client_age), 0) AS avg_client_age,\n    ROUND(AVG(cd.num_cards), 1) AS avg_cards_per_account,\n    ROUND(AVG(CASE WHEN ts.transaction_count IS NOT NULL THEN ts.transaction_count ELSE 0 END), 0) AS avg_transactions_per_account,\n    ROUND(AVG(CASE WHEN ts.max_balance IS NOT NULL THEN ts.max_balance ELSE 0 END), 2) AS avg_max_balance,\n    d.A2 AS district_name,\n    d.A3 AS region,\n    d.A11 AS avg_salary_in_district\nFROM AccountsWithRunningLoans AS arl\nLEFT JOIN ClientDetails AS cd ON arl.account_id = cd.account_id\nLEFT JOIN TransactionStats AS ts ON arl.account_id = ts.account_id\nJOIN district AS d ON arl.district_id = d.district_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 139,
+    "db_id": "financial",
+    "question": "What is the demographic and financial profile of gold credit card owners with account balances averaging over 1,000, broken down by gender?",
+    "evidence": "Gold credit card owners refer to cards with type = 'gold' and disposition type = 'OWNER'. High balance accounts refer to accounts where avg_balance > 1000.",
+    "SQL": "WITH gold_owner_cards AS (\n    SELECT \n        c.card_id,\n        c.disp_id,\n        c.type AS card_type,\n        c.issued,\n        d.account_id,\n        d.client_id,\n        d.type AS disp_type\n    FROM card AS c\n    INNER JOIN disp AS d ON c.disp_id = d.disp_id\n    WHERE c.type = 'gold' AND d.type = 'OWNER'\n),\nclient_demographics AS (\n    SELECT \n        cl.client_id,\n        cl.gender,\n        strftime('%Y', 'now') - strftime('%Y', cl.birth_date) - \n            (strftime('%m-%d', 'now') < strftime('%m-%d', cl.birth_date)) AS age,\n        di.A2 AS district_name,\n        di.A3 AS region,\n        di.A10 AS urban_ratio,\n        di.A11 AS avg_salary\n    FROM client AS cl\n    JOIN district AS di ON cl.district_id = di.district_id\n),\naccount_activity AS (\n    SELECT \n        a.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance,\n        AVG(t.balance) AS avg_balance,\n        COUNT(DISTINCT l.loan_id) AS loan_count,\n        SUM(l.amount) AS total_loan_amount\n    FROM account AS a\n    LEFT JOIN trans AS t ON a.account_id = t.account_id\n    LEFT JOIN loan AS l ON a.account_id = l.account_id\n    GROUP BY a.account_id\n)\n\nSELECT \n    COUNT(goc.card_id) AS total_gold_owner_cards,\n    AVG(cd.age) AS avg_cardholder_age,\n    SUM(CASE WHEN cd.gender = 'M' THEN 1 ELSE 0 END) AS male_cardholders,\n    SUM(CASE WHEN cd.gender = 'F' THEN 1 ELSE 0 END) AS female_cardholders,\n    AVG(cd.avg_salary) AS avg_district_salary,\n    AVG(aa.transaction_count) AS avg_transactions_per_account,\n    AVG(aa.total_income) AS avg_income_per_account,\n    AVG(aa.total_expense) AS avg_expense_per_account,\n    SUM(CASE WHEN aa.loan_count > 0 THEN 1 ELSE 0 END) AS accounts_with_loans,\n    COUNT(DISTINCT cd.region) AS distinct_regions,\n    (SELECT COUNT(*) FROM card WHERE type = 'gold') AS total_gold_cards,\n    ROUND(COUNT(goc.card_id) * 100.0 / (SELECT COUNT(*) FROM card WHERE type = 'gold'), 2) AS gold_owner_percentage\nFROM gold_owner_cards AS goc\nJOIN client_demographics AS cd ON goc.client_id = cd.client_id\nJOIN account_activity AS aa ON goc.account_id = aa.account_id\nWHERE aa.avg_balance > 1000\nGROUP BY cd.gender\nORDER BY avg_cardholder_age DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 142,
+    "db_id": "financial",
+    "question": "Which accounts placed orders for household payment in Pisek?",
+    "evidence": "k_symbol = 'SIPO' refers to household payment",
+    "SQL": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.k_symbol = 'SIPO' AND T3.A2 = 'Pisek'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 143,
+    "db_id": "financial",
+    "question": "For each account with gold credit cards, provide a comprehensive financial profile including the number of gold cards, location details, transaction history, balance statistics, loan information, and rank the accounts by their average balance.",
+    "evidence": "Transaction income refers to type = 'PRIJEM'; transaction expense refers to type = 'VYDAJ'; good loans refers to status = 'A'; bad loans refers to status = 'B'.",
+    "SQL": "WITH GoldCardAccounts AS (\n    SELECT \n        T2.account_id,\n        COUNT(T1.card_id) AS gold_card_count\n    FROM disp AS T2  \n    INNER JOIN card AS T1 ON T1.disp_id = T2.disp_id  \n    WHERE T1.type = 'gold'\n    GROUP BY T2.account_id\n),\nAccountDetails AS (\n    SELECT \n        a.account_id,\n        a.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        a.frequency,\n        a.date AS account_opening_date,\n        JULIANDAY('now') - JULIANDAY(a.date) AS account_age_days\n    FROM account a\n    JOIN district d ON a.district_id = d.district_id\n),\nAccountTransactions AS (\n    SELECT \n        t.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance,\n        AVG(t.balance) AS avg_balance\n    FROM trans t\n    GROUP BY t.account_id\n),\nAccountLoans AS (\n    SELECT \n        l.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        SUM(l.amount) AS total_loan_amount,\n        SUM(CASE WHEN l.status = 'A' THEN l.amount ELSE 0 END) AS good_loans,\n        SUM(CASE WHEN l.status = 'B' THEN l.amount ELSE 0 END) AS bad_loans\n    FROM loan l\n    GROUP BY l.account_id\n)\nSELECT \n    gca.account_id,\n    gca.gold_card_count,\n    ad.district_name,\n    ad.region,\n    ad.frequency,\n    ad.account_opening_date,\n    ROUND(ad.account_age_days/365.25, 2) AS account_age_years,\n    COALESCE(at.transaction_count, 0) AS transaction_count,\n    COALESCE(at.total_income, 0) AS total_income,\n    COALESCE(at.total_expense, 0) AS total_expense,\n    COALESCE(at.total_income, 0) - COALESCE(at.total_expense, 0) AS net_flow,\n    COALESCE(at.max_balance, 0) AS max_balance,\n    COALESCE(at.avg_balance, 0) AS avg_balance,\n    COALESCE(al.loan_count, 0) AS loan_count,\n    COALESCE(al.total_loan_amount, 0) AS total_loan_amount,\n    COALESCE(al.good_loans, 0) AS good_loans,\n    COALESCE(al.bad_loans, 0) AS bad_loans,\n    CASE \n        WHEN COALESCE(al.loan_count, 0) = 0 THEN 'No Loans'\n        WHEN COALESCE(al.bad_loans, 0) > 0 THEN 'Has Bad Loans'\n        ELSE 'Good Standing'\n    END AS loan_status,\n    DENSE_RANK() OVER (ORDER BY COALESCE(at.avg_balance, 0) DESC) AS balance_rank\nFROM GoldCardAccounts gca\nLEFT JOIN AccountDetails ad ON gca.account_id = ad.account_id\nLEFT JOIN AccountTransactions at ON gca.account_id = at.account_id\nLEFT JOIN AccountLoans al ON gca.account_id = al.account_id\nORDER BY balance_rank, gca.account_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 144,
+    "db_id": "financial",
+    "question": "What is the breakdown of credit card transaction patterns in 1998 by region, district, gender, and card type, including average transaction amounts, total spending, and how these amounts compare to district average salaries?",
+    "evidence": "Credit card transactions refer to operation = 'VYBER KARTOU'. Only account owners with credit cards are considered.",
+    "SQL": "WITH CardHolders AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        d.disp_id,\n        d.account_id,\n        a.district_id,\n        cd.type AS card_type,\n        cd.issued AS card_issue_date\n    FROM client c\n    JOIN disp d ON c.client_id = d.client_id\n    JOIN card cd ON d.disp_id = cd.disp_id\n    JOIN account a ON d.account_id = a.account_id\n    WHERE d.type = 'OWNER'\n),\nTransactionStats AS (\n    SELECT \n        t.account_id,\n        ch.client_id,\n        ch.gender,\n        ch.card_type,\n        STRFTIME('%Y', t.date) AS trans_year,\n        STRFTIME('%m', t.date) AS trans_month,\n        t.amount,\n        t.operation,\n        t.balance,\n        t.k_symbol,\n        t.bank,\n        ROW_NUMBER() OVER (PARTITION BY t.account_id ORDER BY t.date) AS transaction_sequence,\n        AVG(t.amount) OVER (PARTITION BY t.account_id) AS avg_transaction_amount,\n        SUM(t.amount) OVER (PARTITION BY t.account_id) AS total_spent,\n        COUNT(*) OVER (PARTITION BY t.account_id) AS transaction_count\n    FROM trans t\n    JOIN CardHolders ch ON t.account_id = ch.account_id\n    WHERE t.operation = 'VYBER KARTOU'\n    AND STRFTIME('%Y', t.date) = '1998'\n),\nDistrictInfo AS (\n    SELECT \n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        CAST(d.A11 AS INTEGER) AS avg_salary,\n        CAST(d.A10 AS REAL) AS urban_ratio\n    FROM district d\n)\n\nSELECT \n    di.region,\n    di.district_name,\n    ts.gender,\n    ts.card_type,\n    COUNT(DISTINCT ts.client_id) AS num_clients,\n    COUNT(DISTINCT ts.account_id) AS num_accounts,\n    ROUND(AVG(ts.amount), 2) AS avg_transaction_amount,\n    ROUND(SUM(ts.amount), 2) AS total_amount,\n    ROUND(MAX(ts.amount), 2) AS max_transaction,\n    ROUND(MIN(ts.amount), 2) AS min_transaction,\n    AVG(ts.transaction_count) AS avg_transactions_per_account,\n    ROUND(AVG(CASE WHEN ts.gender = 'M' THEN ts.amount ELSE NULL END), 2) AS male_avg_amount,\n    ROUND(AVG(CASE WHEN ts.gender = 'F' THEN ts.amount ELSE NULL END), 2) AS female_avg_amount,\n    ROUND(AVG(di.avg_salary), 2) AS district_avg_salary,\n    ROUND(AVG(ts.amount) / AVG(di.avg_salary) * 100, 2) AS pct_of_avg_salary\nFROM TransactionStats ts\nJOIN CardHolders ch ON ts.account_id = ch.account_id\nJOIN DistrictInfo di ON ch.district_id = di.district_id\nGROUP BY di.region, di.district_name, ts.gender, ts.card_type\nHAVING COUNT(ts.amount) > 0\nORDER BY avg_transaction_amount DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 146,
+    "db_id": "financial",
+    "question": "What are the top 100 female account owners with credit cards and loans, ranked by their total loan amounts, showing their financial profile including card details, loan status, transaction statistics, savings rate, and regional loan ranking?",
+    "evidence": "Female refers to gender = 'F'; OWNER refers to type = 'OWNER'; loan status 'A' means 'Good Standing' and 'B' means 'Default'; savings rate is calculated as (total income - total expense) / total income * 100%; only adult clients (age >= 18) are included",
+    "SQL": "WITH AccountOwners AS (\n    SELECT \n        T1.client_id,\n        T1.gender,\n        T1.birth_date,\n        T2.account_id,\n        T2.disp_id,\n        T5.district_id,\n        T5.frequency\n    FROM client AS T1\n    INNER JOIN disp AS T2 ON T1.client_id = T2.client_id\n    INNER JOIN account AS T5 ON T2.account_id = T5.account_id\n    WHERE T1.gender = 'F' AND T2.type = 'OWNER'\n),\nCardHolders AS (\n    SELECT \n        AO.client_id,\n        AO.account_id,\n        COUNT(T4.card_id) AS card_count,\n        MAX(T4.issued) AS latest_card_issued,\n        MIN(T4.issued) AS first_card_issued,\n        GROUP_CONCAT(T4.type, ', ') AS card_types\n    FROM AccountOwners AS AO\n    INNER JOIN card AS T4 ON AO.disp_id = T4.disp_id\n    GROUP BY AO.client_id, AO.account_id\n),\nLoanDetails AS (\n    SELECT \n        AO.client_id,\n        AO.account_id,\n        COUNT(T3.loan_id) AS loan_count,\n        SUM(T3.amount) AS total_loan_amount,\n        AVG(T3.payments) AS avg_monthly_payment,\n        MAX(CASE WHEN T3.status = 'A' THEN 'Good Standing' \n                 WHEN T3.status = 'B' THEN 'Default' \n                 ELSE T3.status END) AS loan_status\n    FROM AccountOwners AS AO\n    INNER JOIN loan AS T3 ON AO.account_id = T3.account_id\n    GROUP BY AO.client_id, AO.account_id\n),\nTransactionStats AS (\n    SELECT\n        AO.client_id,\n        AO.account_id,\n        COUNT(TR.trans_id) AS transaction_count,\n        SUM(CASE WHEN TR.type = 'PRIJEM' THEN TR.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN TR.type = 'VYDAJ' THEN TR.amount ELSE 0 END) AS total_expense,\n        MAX(TR.balance) AS max_balance\n    FROM AccountOwners AS AO\n    INNER JOIN trans AS TR ON AO.account_id = TR.account_id\n    GROUP BY AO.client_id, AO.account_id\n),\nDistrictInfo AS (\n    SELECT\n        D.district_id,\n        D.A2 AS district_name,\n        D.A3 AS region,\n        D.A11 AS avg_salary,\n        D.A12 AS unemployment_rate_95,\n        D.A14 AS entrepreneurs_per_1000\n    FROM district AS D\n)\n\nSELECT \n    AO.client_id,\n    'Client #' || AO.client_id || ' (Born: ' || strftime('%Y-%m-%d', AO.birth_date) || ')' AS client_description,\n    DI.district_name,\n    DI.region,\n    CH.card_count,\n    CH.card_types,\n    LD.loan_count,\n    LD.total_loan_amount,\n    LD.avg_monthly_payment,\n    LD.loan_status,\n    TS.transaction_count,\n    TS.total_income,\n    TS.total_expense,\n    TS.total_income - TS.total_expense AS net_cash_flow,\n    ROUND((TS.total_income - TS.total_expense) * 100.0 / CASE WHEN TS.total_income = 0 THEN 1 ELSE TS.total_income END, 2) || '%' AS savings_rate,\n    CASE \n        WHEN LD.total_loan_amount > 100000 THEN 'High Loan'\n        WHEN LD.total_loan_amount > 50000 THEN 'Medium Loan'\n        ELSE 'Low Loan'\n    END AS loan_category,\n    DENSE_RANK() OVER (PARTITION BY DI.region ORDER BY LD.total_loan_amount DESC) AS loan_rank_in_region\nFROM AccountOwners AS AO\nINNER JOIN CardHolders AS CH ON AO.client_id = CH.client_id AND AO.account_id = CH.account_id\nINNER JOIN LoanDetails AS LD ON AO.client_id = LD.client_id AND AO.account_id = LD.account_id\nINNER JOIN TransactionStats AS TS ON AO.client_id = TS.client_id AND AO.account_id = TS.account_id\nINNER JOIN DistrictInfo AS DI ON AO.district_id = DI.district_id\nWHERE (julianday('now') - julianday(AO.birth_date))/365.25 >= 18\nORDER BY LD.total_loan_amount DESC, CH.card_count DESC\nLIMIT 100;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 147,
+    "db_id": "financial",
+    "question": "What is the demographic and financial profile of female account owners in south Bohemia, broken down by district and age group, including their average transaction activity, net balance, loan amounts, and active loan rates?",
+    "evidence": "Female refers to gender = 'F'; south Bohemia refers to region A3 = 'south Bohemia'; age categories are Young (born after 1980), Middle-aged (born 1960-1980), and Senior (born before 1960); net balance = total income - total expense; active loans refer to loan status = 'A'",
+    "SQL": "WITH ClientAccounts AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        a.account_id,\n        d.A3 AS region,\n        d.A2 AS district_name,\n        CASE \n            WHEN c.birth_date > '1980-01-01' THEN 'Young'\n            WHEN c.birth_date BETWEEN '1960-01-01' AND '1980-01-01' THEN 'Middle-aged'\n            ELSE 'Senior'\n        END AS age_category,\n        a.frequency\n    FROM client c\n    JOIN district d ON c.district_id = d.district_id\n    JOIN disp dp ON c.client_id = dp.client_id\n    JOIN account a ON dp.account_id = a.account_id\n    WHERE c.gender = 'F' AND d.A3 = 'south Bohemia' AND dp.type = 'OWNER'\n),\nAccountTransactions AS (\n    SELECT \n        ca.client_id,\n        ca.account_id,\n        ca.district_name,\n        ca.age_category,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance\n    FROM ClientAccounts ca\n    LEFT JOIN trans t ON ca.account_id = t.account_id\n    GROUP BY ca.client_id, ca.account_id, ca.district_name, ca.age_category\n),\nLoanStatus AS (\n    SELECT\n        ca.client_id,\n        ca.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        SUM(l.amount) AS total_loan_amount,\n        SUM(CASE WHEN l.status = 'A' THEN 1 ELSE 0 END) AS active_loans\n    FROM ClientAccounts ca\n    LEFT JOIN loan l ON ca.account_id = l.account_id\n    GROUP BY ca.client_id, ca.account_id\n)\nSELECT \n    at.district_name,\n    at.age_category,\n    COUNT(DISTINCT at.client_id) AS client_count,\n    COUNT(DISTINCT at.account_id) AS account_count,\n    ROUND(AVG(at.transaction_count), 2) AS avg_transactions_per_account,\n    ROUND(AVG(at.total_income - at.total_expense), 2) AS avg_net_balance,\n    ROUND(AVG(CASE WHEN ls.loan_count > 0 THEN ls.total_loan_amount / ls.loan_count ELSE 0 END), 2) AS avg_loan_amount,\n    SUM(ls.active_loans) AS total_active_loans,\n    ROUND(SUM(ls.active_loans) * 100.0 / COUNT(DISTINCT at.client_id), 2) AS active_loans_per_100_clients\nFROM AccountTransactions at\nLEFT JOIN LoanStatus ls ON at.client_id = ls.client_id AND at.account_id = ls.account_id\nGROUP BY at.district_name, at.age_category\nORDER BY at.district_name, \n    CASE \n        WHEN at.age_category = 'Young' THEN 1\n        WHEN at.age_category = 'Middle-aged' THEN 2\n        ELSE 3\n    END;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 148,
+    "db_id": "financial",
+    "question": "For account owners in the Tabor district, provide a comprehensive customer profile including their demographics, transaction history, loan history, credit status, and customer priority ranking based on average balance.",
+    "evidence": "District refers to A2; account owners are those with type = 'OWNER'; credit status is determined by loan repayment history where status 'A' indicates good loans and 'B' indicates bad loans; customer priority is based on age and average balance thresholds.",
+    "SQL": "WITH EligibleAccounts AS (\n    SELECT \n        T2.account_id,\n        T2.district_id,\n        T2.date AS account_open_date,\n        T1.A2 AS district_name,\n        T3.client_id\n    FROM district AS T1 \n    INNER JOIN account AS T2 ON T1.district_id = T2.district_id \n    INNER JOIN disp AS T3 ON T2.account_id = T3.account_id \n    WHERE T3.type = 'OWNER' AND T1.A2 = 'Tabor'\n),\nAccountTransactionStats AS (\n    SELECT \n        t.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance,\n        AVG(t.balance) AS avg_balance\n    FROM trans t\n    GROUP BY t.account_id\n),\nClientInfo AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        CAST(strftime('%Y', 'now') AS INTEGER) - CAST(strftime('%Y', c.birth_date) AS INTEGER) AS age,\n        COUNT(card.card_id) AS card_count,\n        GROUP_CONCAT(DISTINCT card.type) AS card_types\n    FROM client c\n    LEFT JOIN disp d ON c.client_id = d.client_id\n    LEFT JOIN card ON d.disp_id = card.disp_id\n    GROUP BY c.client_id, c.gender, c.birth_date\n),\nLoanHistory AS (\n    SELECT \n        l.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        SUM(CASE WHEN l.status = 'A' THEN 1 ELSE 0 END) AS good_loans,\n        SUM(CASE WHEN l.status = 'B' THEN 1 ELSE 0 END) AS bad_loans,\n        AVG(l.amount) AS avg_loan_amount\n    FROM loan l\n    GROUP BY l.account_id\n)\nSELECT \n    ea.account_id,\n    ea.district_name,\n    ea.account_open_date,\n    ci.gender,\n    ci.age,\n    ci.card_count,\n    ci.card_types,\n    COALESCE(ats.transaction_count, 0) AS transaction_count,\n    COALESCE(ats.total_income, 0) AS total_income,\n    COALESCE(ats.total_expense, 0) AS total_expense,\n    COALESCE(ats.max_balance, 0) AS max_balance,\n    COALESCE(ats.avg_balance, 0) AS avg_balance,\n    COALESCE(lh.loan_count, 0) AS previous_loan_count,\n    COALESCE(lh.good_loans, 0) AS good_loans,\n    COALESCE(lh.bad_loans, 0) AS bad_loans,\n    CASE \n        WHEN COALESCE(lh.loan_count, 0) = 0 THEN 'No Loan History'\n        WHEN lh.good_loans > lh.bad_loans THEN 'Good Credit History'\n        ELSE 'Poor Credit History'\n    END AS credit_status,\n    CASE\n        WHEN ci.age >= 50 AND COALESCE(ats.avg_balance, 0) > 50000 THEN 'High Priority'\n        WHEN ci.age BETWEEN 30 AND 49 AND COALESCE(ats.avg_balance, 0) > 30000 THEN 'Medium Priority'\n        ELSE 'Standard Priority'\n    END AS customer_priority,\n    RANK() OVER (ORDER BY COALESCE(ats.avg_balance, 0) DESC) AS balance_rank\nFROM EligibleAccounts ea\nLEFT JOIN AccountTransactionStats ats ON ea.account_id = ats.account_id\nLEFT JOIN ClientInfo ci ON ea.client_id = ci.client_id\nLEFT JOIN LoanHistory lh ON ea.account_id = lh.account_id\nORDER BY balance_rank, ea.account_id;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 149,
+    "db_id": "financial",
+    "question": "Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000.",
+    "evidence": "A11 represents the average salary; Salary and income share the similar meanings; when the account type = 'OWNER', it's eligible for loans",
+    "SQL": "SELECT DISTINCT T3.type FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id WHERE T3.type != 'OWNER' AND T1.A11 BETWEEN 8000 AND 9000",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 151,
+    "db_id": "financial",
+    "question": "For each district with withdrawal transactions, provide a comprehensive analysis including the total number and amount of withdrawals, demographic information, withdrawal per capita, and rank the districts by total withdrawal amount. Also categorize each district by unemployment level.",
+    "evidence": "Withdrawal transactions refer to type = 'VYDAJ'. District name refers to A2. Unemployment category is based on 1995 unemployment rate: High (>2.0), Medium (1.0-2.0), Low (<1.0).",
+    "SQL": "WITH district_withdrawal_counts AS (\n    SELECT \n        T1.district_id,\n        T1.A2 AS district_name,\n        COUNT(DISTINCT T3.trans_id) AS withdrawal_count,\n        SUM(T3.amount) AS total_withdrawal_amount,\n        AVG(T3.amount) AS avg_withdrawal_amount\n    FROM district AS T1 \n    INNER JOIN account AS T2 ON T1.district_id = T2.district_id \n    INNER JOIN trans AS T3 ON T2.account_id = T3.account_id \n    WHERE T3.type = 'VYDAJ'\n    GROUP BY T1.district_id, T1.A2\n),\ndistrict_demographics AS (\n    SELECT\n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        CAST(d.A4 AS INTEGER) AS population,\n        d.A10 AS urban_ratio,\n        d.A11 AS avg_salary,\n        d.A12 AS unemployment_rate_95,\n        COUNT(DISTINCT c.client_id) AS client_count,\n        SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS male_clients,\n        SUM(CASE WHEN c.gender = 'F' THEN 1 ELSE 0 END) AS female_clients\n    FROM district d\n    LEFT JOIN client c ON d.district_id = c.district_id\n    GROUP BY d.district_id, d.A2, d.A3, d.A4, d.A10, d.A11, d.A12\n)\nSELECT \n    dw.district_name,\n    dw.withdrawal_count,\n    dw.total_withdrawal_amount,\n    dw.avg_withdrawal_amount,\n    dd.region,\n    dd.population,\n    dd.urban_ratio,\n    dd.avg_salary,\n    dd.unemployment_rate_95,\n    dd.client_count,\n    dd.male_clients,\n    dd.female_clients,\n    ROUND(dw.total_withdrawal_amount / CAST(dd.population AS REAL), 2) AS withdrawal_per_capita,\n    RANK() OVER (ORDER BY dw.total_withdrawal_amount DESC) AS district_rank_by_withdrawal,\n    CASE \n        WHEN dd.unemployment_rate_95 > 2.0 THEN 'High Unemployment'\n        WHEN dd.unemployment_rate_95 BETWEEN 1.0 AND 2.0 THEN 'Medium Unemployment'\n        ELSE 'Low Unemployment'\n    END AS unemployment_category\nFROM district_withdrawal_counts dw\nJOIN district_demographics dd ON dw.district_id = dd.district_id\nORDER BY dw.total_withdrawal_amount DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 155,
+    "db_id": "financial",
+    "question": "What percentage of gold credit cards were issued before 1998, both overall and broken down by region?",
+    "evidence": "Percentage of gold cards issued before 1998 = count(gold cards issued before 1998) / count(all gold cards) * 100. Region refers to A3 in district table.",
+    "SQL": "WITH GoldCardStats AS (\n    SELECT \n        c.card_id,\n        STRFTIME('%Y', c.issued) AS issue_year,\n        d.account_id,\n        CASE WHEN STRFTIME('%Y', c.issued) < '1998' THEN 1 ELSE 0 END AS is_pre_1998\n    FROM card c\n    JOIN disp d ON c.disp_id = d.disp_id\n    WHERE c.type = 'gold'\n),\nAccountDetails AS (\n    SELECT \n        a.account_id,\n        a.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region\n    FROM account a\n    JOIN district d ON a.district_id = d.district_id\n),\nRegionalStats AS (\n    SELECT \n        ad.region,\n        COUNT(gcs.card_id) AS total_gold_cards,\n        SUM(gcs.is_pre_1998) AS pre_1998_gold_cards,\n        CAST(SUM(gcs.is_pre_1998) AS REAL) * 100.0 / NULLIF(COUNT(gcs.card_id), 0) AS percent_pre_1998\n    FROM GoldCardStats gcs\n    JOIN AccountDetails ad ON gcs.account_id = ad.account_id\n    GROUP BY ad.region\n)\nSELECT \n    'Overall' AS category,\n    COUNT(card_id) AS total_gold_cards,\n    SUM(is_pre_1998) AS pre_1998_gold_cards,\n    CAST(SUM(is_pre_1998) AS REAL) * 100.0 / NULLIF(COUNT(card_id), 0) AS percent_pre_1998\nFROM GoldCardStats\nUNION ALL\nSELECT \n    'By Region: ' || region AS category,\n    total_gold_cards,\n    pre_1998_gold_cards,\n    percent_pre_1998\nFROM RegionalStats\nORDER BY percent_pre_1998 DESC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 156,
+    "db_id": "financial",
+    "question": "What are the demographic, financial, and transaction details of the account owner who has the largest loan amount, including their age category, savings rate, and the economic status of their district?",
+    "evidence": "Savings rate is calculated as (total income - total expense) / total income * 100. Age categories are: Young (under 30), Middle-aged (30-50), Senior (over 50). High unemployment area refers to districts with unemployment rate above 1.0%.",
+    "SQL": "WITH LoanRanking AS (\n    SELECT \n        l.account_id,\n        l.amount,\n        l.loan_id,\n        RANK() OVER (ORDER BY l.amount DESC) as loan_rank\n    FROM loan l\n),\nAccountOwners AS (\n    SELECT \n        d.client_id,\n        d.account_id,\n        c.gender,\n        c.birth_date,\n        CAST(strftime('%Y', 'now') - strftime('%Y', c.birth_date) AS INTEGER) - \n            CASE WHEN strftime('%m-%d', 'now') < strftime('%m-%d', c.birth_date) THEN 1 ELSE 0 END AS age\n    FROM disp d\n    JOIN client c ON d.client_id = c.client_id\n    WHERE d.type = 'OWNER'\n),\nTransactionSummary AS (\n    SELECT \n        account_id,\n        COUNT(*) AS transaction_count,\n        SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN type = 'VYDAJ' THEN amount ELSE 0 END) AS total_expense\n    FROM trans\n    GROUP BY account_id\n),\nDistrictInfo AS (\n    SELECT \n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        d.A11 AS avg_salary,\n        d.A12 AS unemployment_rate\n    FROM district d\n)\nSELECT \n    ao.client_id,\n    c.gender,\n    ao.age,\n    di.district_name,\n    di.region,\n    lr.amount AS loan_amount,\n    lr.loan_id,\n    ts.transaction_count,\n    ts.total_income,\n    ts.total_expense,\n    ROUND((ts.total_income - ts.total_expense) * 1.0 / CASE WHEN ts.total_income = 0 THEN 1 ELSE ts.total_income END * 100, 2) AS savings_rate_pct,\n    CASE \n        WHEN ao.age < 30 THEN 'Young'\n        WHEN ao.age BETWEEN 30 AND 50 THEN 'Middle-aged'\n        ELSE 'Senior'\n    END AS age_category,\n    CASE \n        WHEN di.unemployment_rate > 1.0 THEN 'High unemployment area'\n        ELSE 'Low unemployment area'\n    END AS area_status\nFROM LoanRanking lr\nJOIN AccountOwners ao ON lr.account_id = ao.account_id\nJOIN client c ON ao.client_id = c.client_id\nJOIN DistrictInfo di ON c.district_id = di.district_id\nLEFT JOIN TransactionSummary ts ON ao.account_id = ts.account_id\nWHERE lr.loan_rank = 1\nORDER BY lr.amount DESC, ao.client_id ASC\nLIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 157,
+    "db_id": "financial",
+    "question": "For account 532, what is the crime trend and ranking of its district, including the percentage change in crimes between 1995 and 1996, how many loans and transactions the account has, and how it compares to the average crime rate across all districts?",
+    "evidence": "A15 refers to number of committed crimes in 1995; A16 refers to number of committed crimes in 1996; status = 'B' means bad loan",
+    "SQL": "WITH CrimesByDistrict AS (\n    SELECT \n        d.district_id,\n        d.A2 AS district_name,\n        d.A15 AS crimes_1995,\n        d.A16 AS crimes_1996,\n        CASE \n            WHEN d.A16 > d.A15 THEN 'Increased'\n            WHEN d.A16 < d.A15 THEN 'Decreased'\n            ELSE 'Unchanged'\n        END AS crime_trend,\n        ROUND((d.A16 - d.A15) * 100.0 / d.A15, 2) AS percentage_change,\n        RANK() OVER (ORDER BY d.A15 DESC) AS crime_rank_1995,\n        RANK() OVER (ORDER BY d.A16 DESC) AS crime_rank_1996\n    FROM district d\n),\nAccountInfo AS (\n    SELECT \n        a.account_id,\n        a.district_id,\n        a.frequency,\n        COUNT(DISTINCT l.loan_id) AS loan_count,\n        COUNT(DISTINCT t.trans_id) AS transaction_count,\n        SUM(CASE WHEN l.status = 'B' THEN 1 ELSE 0 END) AS bad_loans,\n        COUNT(DISTINCT c.client_id) AS client_count\n    FROM account a\n    LEFT JOIN loan l ON a.account_id = l.account_id\n    LEFT JOIN trans t ON a.account_id = t.account_id\n    LEFT JOIN disp d ON a.account_id = d.account_id\n    LEFT JOIN client c ON d.client_id = c.client_id\n    WHERE a.account_id = 532\n    GROUP BY a.account_id, a.district_id, a.frequency\n)\nSELECT \n    cd.district_name,\n    cd.crimes_1995,\n    cd.crimes_1996,\n    cd.crime_trend,\n    cd.percentage_change,\n    cd.crime_rank_1995,\n    cd.crime_rank_1996,\n    ai.loan_count,\n    ai.transaction_count,\n    ai.bad_loans,\n    ai.client_count,\n    (SELECT AVG(d2.A15) FROM district d2) AS avg_crimes_across_districts,\n    (SELECT COUNT(*) FROM district WHERE A15 > cd.crimes_1995) AS districts_with_more_crimes\nFROM CrimesByDistrict cd\nJOIN AccountInfo ai ON cd.district_id = ai.district_id\nWHERE EXISTS (\n    SELECT 1 \n    FROM account a \n    WHERE a.account_id = 532 \n    AND a.district_id = cd.district_id\n)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 164,
+    "db_id": "financial",
+    "question": "For order 32423, provide a comprehensive profile of the account owner including their demographics, order details, loan status, transaction history, and number of credit cards.",
+    "evidence": "Account owner refers to disp.type = 'OWNER'; transaction history includes total income (type = 'PRIJEM'), total expense (type = 'VYDAJ'), and net balance.",
+    "SQL": "WITH client_info AS (\n  SELECT \n    c.client_id,\n    c.gender,\n    CAST(strftime('%Y', 'now') - strftime('%Y', c.birth_date) AS INTEGER) AS age,\n    d.A2 AS district_name,\n    d.A3 AS region\n  FROM client c\n  JOIN district d ON c.district_id = d.district_id\n),\norder_details AS (\n  SELECT \n    o.order_id,\n    o.account_id,\n    o.amount,\n    o.k_symbol,\n    a.district_id,\n    a.frequency,\n    RANK() OVER (PARTITION BY o.account_id ORDER BY o.amount DESC) AS amount_rank\n  FROM `order` o\n  JOIN account a ON o.account_id = a.account_id\n  WHERE o.order_id = 32423\n),\naccount_transactions AS (\n  SELECT \n    t.account_id,\n    COUNT(t.trans_id) AS transaction_count,\n    SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n    SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n    MAX(t.date) AS last_transaction_date\n  FROM trans t\n  JOIN order_details od ON t.account_id = od.account_id\n  GROUP BY t.account_id\n)\n\nSELECT \n  ci.client_id,\n  ci.gender,\n  ci.age,\n  ci.district_name,\n  ci.region,\n  od.amount AS order_amount,\n  od.k_symbol AS order_type,\n  CASE \n    WHEN l.loan_id IS NOT NULL THEN 'Yes'\n    ELSE 'No'\n  END AS has_loan,\n  COALESCE(l.amount, 0) AS loan_amount,\n  COALESCE(l.status, 'N/A') AS loan_status,\n  at.transaction_count,\n  at.total_income,\n  at.total_expense,\n  at.total_income - at.total_expense AS net_balance,\n  at.last_transaction_date,\n  (SELECT COUNT(card_id) FROM card c JOIN disp d ON c.disp_id = d.disp_id WHERE d.client_id = ci.client_id) AS card_count\nFROM order_details od\nJOIN disp d ON od.account_id = d.account_id\nJOIN client_info ci ON d.client_id = ci.client_id\nJOIN account_transactions at ON od.account_id = at.account_id\nLEFT JOIN loan l ON od.account_id = l.account_id\nWHERE d.type = 'OWNER'\nORDER BY ci.client_id;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 165,
+    "db_id": "financial",
+    "question": "Please list all the transactions made by accounts from district 5.",
+    "evidence": "",
+    "SQL": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 5",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 173,
+    "db_id": "financial",
+    "question": "How often does account number 3 request an account statement to be released? What was the aim of debiting 3539 in total?",
+    "evidence": "k_symbol refers to the purpose of payments",
+    "SQL": "SELECT T1.frequency, T2.k_symbol FROM account AS T1 INNER JOIN (SELECT account_id, k_symbol, SUM(amount) AS total_amount FROM `order` GROUP BY account_id, k_symbol) AS T2 ON T1.account_id = T2.account_id WHERE T1.account_id = 3 AND T2.total_amount = 3539",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 175,
+    "db_id": "financial",
+    "question": "For accounts with owner disposition that request statements after each transaction, what are the regional and district-level statistics including the number of accounts, average district salary, loan adoption rate, average loan amount, transaction activity, and account balances?",
+    "evidence": "Statements after transaction refers to frequency = 'POPLATEK PO OBRATU'; owner disposition refers to type = 'OWNER' in disp table",
+    "SQL": "WITH owner_accounts AS (\n    SELECT DISTINCT a.account_id, a.district_id, a.frequency, a.date\n    FROM account a\n    JOIN disp d ON a.account_id = d.account_id\n    WHERE d.type = 'OWNER' AND a.frequency = 'POPLATEK PO OBRATU'\n),\ndistrict_stats AS (\n    SELECT \n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        CAST(d.A4 AS INTEGER) AS population,\n        CAST(d.A11 AS INTEGER) AS avg_salary,\n        COUNT(DISTINCT oa.account_id) AS statement_accounts_count,\n        AVG(CAST(STRFTIME('%Y', 'now') - STRFTIME('%Y', oa.date) AS INTEGER)) AS avg_account_age\n    FROM district d\n    LEFT JOIN owner_accounts oa ON d.district_id = oa.district_id\n    GROUP BY d.district_id, d.A2, d.A3\n),\nloan_stats AS (\n    SELECT \n        oa.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        COALESCE(SUM(l.amount), 0) AS total_loan_amount,\n        CASE \n            WHEN MAX(l.status) = 'A' THEN 'Running'\n            WHEN MAX(l.status) = 'B' THEN 'Finished'\n            WHEN MAX(l.status) = 'C' THEN 'Consolidated'\n            WHEN MAX(l.status) = 'D' THEN 'Problem'\n            ELSE 'No Loan'\n        END AS loan_status\n    FROM owner_accounts oa\n    LEFT JOIN loan l ON oa.account_id = l.account_id\n    GROUP BY oa.account_id\n),\ntransaction_stats AS (\n    SELECT \n        oa.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        COALESCE(SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END), 0) AS total_credits,\n        COALESCE(SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END), 0) AS total_debits,\n        COALESCE(MAX(t.balance), 0) AS last_balance\n    FROM owner_accounts oa\n    LEFT JOIN trans t ON oa.account_id = t.account_id\n    GROUP BY oa.account_id\n)\nSELECT \n    COUNT(oa.account_id) AS total_accounts,\n    ds.region,\n    ds.district_name,\n    ROUND(AVG(ds.avg_salary), 2) AS average_district_salary,\n    COUNT(DISTINCT CASE WHEN ls.loan_count > 0 THEN oa.account_id END) AS accounts_with_loans,\n    ROUND(AVG(ls.total_loan_amount), 2) AS avg_loan_amount,\n    ROUND(AVG(ts.transaction_count), 2) AS avg_transaction_count,\n    ROUND(AVG(ts.total_credits - ts.total_debits), 2) AS avg_net_flow,\n    ROUND(AVG(ts.last_balance), 2) AS avg_balance\nFROM owner_accounts oa\nJOIN district_stats ds ON oa.district_id = ds.district_id\nJOIN loan_stats ls ON oa.account_id = ls.account_id\nJOIN transaction_stats ts ON oa.account_id = ts.account_id\nGROUP BY ds.region, ds.district_name\nHAVING COUNT(oa.account_id) > 0\nORDER BY total_accounts DESC, avg_loan_amount DESC",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 183,
+    "db_id": "financial",
+    "question": "For accounts opened in Beroun after 1996, what are the yearly statistics including account owner demographics, transaction volumes, loan performance, and credit card distribution?",
+    "evidence": "Account owner demographics include gender distribution and average age. Transaction volumes include total income and expenses. Loan performance includes success rate calculated as successful loans divided by total loans. Statistics should be grouped by the year the account was opened.",
+    "SQL": "WITH AccountsInBeroun AS (\n    SELECT \n        a.account_id,\n        a.date,\n        d.A2 AS district_name,\n        STRFTIME('%Y', a.date) AS opening_year,\n        a.frequency\n    FROM \n        account AS a\n    INNER JOIN \n        district AS d ON a.district_id = d.district_id\n    WHERE \n        d.A2 = 'Beroun' AND STRFTIME('%Y', a.date) > '1996'\n),\nClientsWithAccounts AS (\n    SELECT \n        c.client_id,\n        c.gender,\n        c.birth_date,\n        STRFTIME('%Y', 'now') - STRFTIME('%Y', c.birth_date) AS client_age,\n        aib.account_id,\n        aib.opening_year\n    FROM \n        client AS c\n    INNER JOIN \n        disp AS dp ON c.client_id = dp.client_id\n    INNER JOIN \n        AccountsInBeroun AS aib ON dp.account_id = aib.account_id\n    WHERE \n        dp.type = 'OWNER'\n),\nTransactionStats AS (\n    SELECT \n        aib.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance\n    FROM \n        AccountsInBeroun AS aib\n    LEFT JOIN \n        trans AS t ON aib.account_id = t.account_id\n    GROUP BY \n        aib.account_id\n),\nLoanInfo AS (\n    SELECT \n        aib.account_id,\n        COUNT(l.loan_id) AS loan_count,\n        SUM(l.amount) AS total_loan_amount,\n        AVG(l.duration) AS avg_loan_duration,\n        SUM(CASE WHEN l.status = 'A' THEN 1 ELSE 0 END) AS successful_loans,\n        SUM(CASE WHEN l.status = 'B' THEN 1 ELSE 0 END) AS running_loans,\n        SUM(CASE WHEN l.status = 'C' THEN 1 ELSE 0 END) AS defaulted_loans\n    FROM \n        AccountsInBeroun AS aib\n    LEFT JOIN \n        loan AS l ON aib.account_id = l.account_id\n    GROUP BY \n        aib.account_id\n)\nSELECT \n    COUNT(DISTINCT aib.account_id) AS total_accounts,\n    aib.opening_year,\n    AVG(CASE WHEN cwa.gender = 'M' THEN 1 ELSE 0 END) * 100 AS male_percentage,\n    AVG(CASE WHEN cwa.gender = 'F' THEN 1 ELSE 0 END) * 100 AS female_percentage,\n    AVG(cwa.client_age) AS avg_client_age,\n    SUM(ts.transaction_count) AS total_transactions,\n    SUM(ts.total_income) AS total_income,\n    SUM(ts.total_expense) AS total_expense,\n    SUM(ts.total_income) - SUM(ts.total_expense) AS net_balance,\n    SUM(li.loan_count) AS total_loans,\n    SUM(li.total_loan_amount) AS total_loan_amount,\n    SUM(li.successful_loans) AS successful_loans,\n    SUM(li.defaulted_loans) AS defaulted_loans,\n    CASE \n        WHEN SUM(li.loan_count) > 0 THEN ROUND((SUM(li.successful_loans) * 100.0 / SUM(li.loan_count)), 2)\n        ELSE 0 \n    END AS loan_success_rate,\n    COUNT(DISTINCT CASE WHEN c.type = 'gold' THEN c.card_id END) AS gold_cards,\n    COUNT(DISTINCT CASE WHEN c.type = 'classic' THEN c.card_id END) AS classic_cards\nFROM \n    AccountsInBeroun AS aib\nLEFT JOIN \n    ClientsWithAccounts AS cwa ON aib.account_id = cwa.account_id\nLEFT JOIN \n    TransactionStats AS ts ON aib.account_id = ts.account_id\nLEFT JOIN \n    LoanInfo AS li ON aib.account_id = li.account_id\nLEFT JOIN \n    disp AS d ON aib.account_id = d.account_id\nLEFT JOIN \n    card AS c ON d.disp_id = c.disp_id\nGROUP BY \n    aib.opening_year\nORDER BY \n    aib.opening_year;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 187,
+    "db_id": "financial",
+    "question": "What are the key statistics for account owners with weekly statement issuance, including how many owners there are, their average number of transactions, how many have credit cards, how many are high-volume clients with over 10,000 in total transactions, the number of districts they're located in, and their average account balance?",
+    "evidence": "Weekly statement issuance refers to frequency = 'POPLATEK TYDNE'; high-volume clients are those with total transaction amount > 10000",
+    "SQL": "WITH ClientTransactionStats AS (\n    SELECT \n        T2.client_id,\n        COUNT(DISTINCT T3.trans_id) AS transaction_count,\n        SUM(T3.amount) AS total_transaction_amount,\n        AVG(T3.balance) AS avg_balance\n    FROM account AS T1\n    JOIN disp AS T2 ON T2.account_id = T1.account_id\n    JOIN trans AS T3 ON T3.account_id = T1.account_id\n    WHERE T1.frequency = 'POPLATEK TYDNE'\n      AND T2.type = 'OWNER'\n    GROUP BY T2.client_id\n),\nClientCards AS (\n    SELECT \n        T2.client_id,\n        COUNT(DISTINCT C.card_id) AS card_count,\n        GROUP_CONCAT(DISTINCT C.type) AS card_types\n    FROM account AS T1\n    JOIN disp AS T2 ON T2.account_id = T1.account_id\n    JOIN disp AS D ON D.client_id = T2.client_id\n    LEFT JOIN card AS C ON C.disp_id = D.disp_id\n    WHERE T1.frequency = 'POPLATEK TYDNE'\n      AND T2.type = 'OWNER'\n    GROUP BY T2.client_id\n)\nSELECT \n    COUNT(DISTINCT CTS.client_id) AS total_weekly_statement_owners,\n    AVG(CTS.transaction_count) AS avg_transactions_per_client,\n    SUM(CASE WHEN CC.card_count > 0 THEN 1 ELSE 0 END) AS clients_with_cards,\n    SUM(CASE WHEN CTS.total_transaction_amount > 10000 THEN 1 ELSE 0 END) AS high_volume_clients,\n    (SELECT COUNT(DISTINCT CL.district_id) \n     FROM client CL\n     JOIN disp D ON D.client_id = CL.client_id\n     JOIN account A ON A.account_id = D.account_id\n     WHERE A.frequency = 'POPLATEK TYDNE' AND D.type = 'OWNER') AS districts_count,\n    ROUND(AVG(CTS.avg_balance), 2) AS average_client_balance\nFROM ClientTransactionStats CTS\nLEFT JOIN ClientCards CC ON CC.client_id = CTS.client_id\nWHERE CTS.transaction_count > 0\n  OR CC.card_count > 0;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 188,
+    "db_id": "financial",
+    "question": "For accounts with loans exceeding 24 months duration that were opened before 1997, provide comprehensive details about the account(s) with the smallest loan amount, including transaction history, card information, client demographics, and order activity.",
+    "evidence": "Before 1997 does not include year 1997. PRIJEM means income transactions and VYDAJ means expense transactions.",
+    "SQL": "WITH AccountsWithLongLoans AS (\n    SELECT \n        l.account_id,\n        l.amount,\n        l.duration,\n        a.date AS account_opening_date,\n        STRFTIME('%Y', a.date) AS opening_year,\n        d.district_id,\n        d.A2 AS district_name,\n        d.A3 AS region\n    FROM \n        loan AS l\n    INNER JOIN \n        account AS a ON l.account_id = a.account_id\n    INNER JOIN \n        district AS d ON a.district_id = d.district_id\n    WHERE \n        l.duration > 24 \n        AND STRFTIME('%Y', a.date) < '1997'\n),\nAccountTransactionStats AS (\n    SELECT \n        a.account_id,\n        COUNT(t.trans_id) AS transaction_count,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expense,\n        MAX(t.balance) AS max_balance\n    FROM \n        AccountsWithLongLoans AS a\n    LEFT JOIN \n        trans AS t ON a.account_id = t.account_id\n    GROUP BY \n        a.account_id\n),\nAccountWithCards AS (\n    SELECT \n        a.account_id,\n        COUNT(c.card_id) AS card_count,\n        GROUP_CONCAT(DISTINCT c.type) AS card_types\n    FROM \n        AccountsWithLongLoans AS a\n    INNER JOIN \n        disp AS d ON a.account_id = d.account_id\n    LEFT JOIN \n        card AS c ON d.disp_id = c.disp_id\n    GROUP BY \n        a.account_id\n),\nClientInfo AS (\n    SELECT \n        a.account_id,\n        COUNT(DISTINCT c.client_id) AS client_count,\n        SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS male_count,\n        SUM(CASE WHEN c.gender = 'F' THEN 1 ELSE 0 END) AS female_count,\n        AVG(CAST(STRFTIME('%Y', 'now') AS INTEGER) - CAST(STRFTIME('%Y', c.birth_date) AS INTEGER)) AS avg_age\n    FROM \n        AccountsWithLongLoans AS a\n    INNER JOIN \n        disp AS d ON a.account_id = d.account_id\n    INNER JOIN \n        client AS c ON d.client_id = c.client_id\n    GROUP BY \n        a.account_id\n),\nMinimumLoanAmount AS (\n    SELECT \n        MIN(amount) AS min_amount\n    FROM \n        AccountsWithLongLoans\n),\nRankedAccounts AS (\n    SELECT \n        a.*,\n        ts.transaction_count,\n        ts.total_income,\n        ts.total_expense,\n        ts.max_balance,\n        c.card_count,\n        c.card_types,\n        ci.client_count,\n        ci.male_count,\n        ci.female_count,\n        ci.avg_age,\n        RANK() OVER (ORDER BY a.amount ASC) AS amount_rank\n    FROM \n        AccountsWithLongLoans AS a\n    LEFT JOIN \n        AccountTransactionStats AS ts ON a.account_id = ts.account_id\n    LEFT JOIN \n        AccountWithCards AS c ON a.account_id = c.account_id\n    LEFT JOIN \n        ClientInfo AS ci ON a.account_id = ci.account_id\n    WHERE \n        a.amount = (SELECT min_amount FROM MinimumLoanAmount)\n)\n\nSELECT \n    r.account_id,\n    r.amount AS loan_amount,\n    r.duration AS loan_duration_months,\n    r.account_opening_date,\n    r.district_name,\n    r.region,\n    CASE \n        WHEN r.transaction_count IS NULL THEN 0 \n        ELSE r.transaction_count \n    END AS num_transactions,\n    COALESCE(r.total_income, 0) AS total_income,\n    COALESCE(r.total_expense, 0) AS total_expense,\n    COALESCE(r.total_income, 0) - COALESCE(r.total_expense, 0) AS net_cash_flow,\n    COALESCE(r.max_balance, 0) AS max_balance,\n    COALESCE(r.card_count, 0) AS num_cards,\n    COALESCE(r.card_types, 'None') AS card_types,\n    COALESCE(r.client_count, 0) AS num_clients,\n    COALESCE(r.male_count, 0) AS male_clients,\n    COALESCE(r.female_count, 0) AS female_clients,\n    COALESCE(r.avg_age, 0) AS average_client_age,\n    (SELECT COUNT(*) FROM `order` o WHERE o.account_id = r.account_id) AS order_count\nFROM \n    RankedAccounts r\nWHERE \n    r.amount_rank = 1\nORDER BY \n    r.account_id ASC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 190,
+    "db_id": "financial",
+    "question": "What are the comprehensive statistics for clients born in 1920 who live in east Bohemia, including their account activity, loan information, transaction patterns, gender distribution, and most common district?",
+    "evidence": "East Bohemia refers to region A3 = 'east Bohemia'. PRIJEM transactions represent income while VYDAJ transactions represent expenses.",
+    "SQL": "WITH ClientsInEastBohemia AS (\n    SELECT \n        c.client_id,\n        c.birth_date,\n        c.gender,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        STRFTIME('%Y', c.birth_date) AS birth_year,\n        COUNT(DISTINCT a.account_id) AS num_accounts,\n        COUNT(DISTINCT l.loan_id) AS num_loans\n    FROM \n        client AS c\n    INNER JOIN \n        district AS d ON c.district_id = d.district_id\n    LEFT JOIN \n        disp AS dp ON c.client_id = dp.client_id\n    LEFT JOIN \n        account AS a ON dp.account_id = a.account_id\n    LEFT JOIN \n        loan AS l ON a.account_id = l.account_id\n    WHERE \n        STRFTIME('%Y', c.birth_date) = '1920' \n        AND d.A3 = 'east Bohemia'\n    GROUP BY \n        c.client_id, c.birth_date, c.gender, d.A2, d.A3\n),\nTransactionStats AS (\n    SELECT \n        dp.client_id,\n        COUNT(t.trans_id) AS total_transactions,\n        SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount ELSE 0 END) AS total_income,\n        SUM(CASE WHEN t.type = 'VYDAJ' THEN t.amount ELSE 0 END) AS total_expenses,\n        AVG(t.amount) AS avg_transaction_amount\n    FROM \n        disp AS dp\n    INNER JOIN \n        account AS a ON dp.account_id = a.account_id\n    LEFT JOIN \n        trans AS t ON a.account_id = t.account_id\n    WHERE \n        dp.client_id IN (SELECT client_id FROM ClientsInEastBohemia)\n    GROUP BY \n        dp.client_id\n)\nSELECT \n    COUNT(c.client_id) AS total_clients_born_1920_in_east_bohemia,\n    AVG(c.num_accounts) AS avg_accounts_per_client,\n    AVG(c.num_loans) AS avg_loans_per_client,\n    SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS male_clients,\n    SUM(CASE WHEN c.gender = 'F' THEN 1 ELSE 0 END) AS female_clients,\n    AVG(COALESCE(ts.total_transactions, 0)) AS avg_transactions_per_client,\n    AVG(COALESCE(ts.total_income, 0)) AS avg_income_per_client,\n    AVG(COALESCE(ts.total_expenses, 0)) AS avg_expenses_per_client,\n    (SELECT district_name FROM ClientsInEastBohemia \n     GROUP BY district_name \n     ORDER BY COUNT(*) DESC LIMIT 1) AS most_common_district\nFROM \n    ClientsInEastBohemia c\nLEFT JOIN \n    TransactionStats ts ON c.client_id = ts.client_id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 191,
+    "db_id": "financial",
+    "question": "What are the statistics for the top 50 highest loan amounts among 24-month loans with weekly statement issuance that have an owner, including total count, average loan amount, payment details, interest rates, loan status distribution, and district economic indicators?",
+    "evidence": "Weekly statement issuance refers to frequency = 'POPLATEK TYDNE'. Loan status: A = contract finished no problems, B = contract finished loan not paid, C = running contract OK so far, D = running contract client in debt.",
+    "SQL": "WITH LoanAccountStats AS (\n    SELECT \n        a.account_id,\n        a.district_id,\n        a.frequency,\n        l.duration,\n        l.amount,\n        l.payments,\n        l.status,\n        d.A2 AS district_name,\n        d.A3 AS region,\n        d.A11 AS avg_salary,\n        d.A12 AS unemployment_rate_1995,\n        ROUND(l.amount / l.duration, 2) AS monthly_principal,\n        ROUND(l.payments - (l.amount / l.duration), 2) AS monthly_interest,\n        ROUND(((l.payments * l.duration) - l.amount) / l.amount * 100, 2) AS interest_rate_percent,\n        ROW_NUMBER() OVER (PARTITION BY l.duration ORDER BY l.amount DESC) AS amount_rank\n    FROM \n        account AS a\n        INNER JOIN loan AS l ON a.account_id = l.account_id\n        INNER JOIN district AS d ON a.district_id = d.district_id\n    WHERE \n        l.duration = 24 \n        AND a.frequency = 'POPLATEK TYDNE'\n)\nSELECT \n    COUNT(las.account_id) AS total_count,\n    AVG(las.amount) AS avg_loan_amount,\n    MAX(las.amount) AS max_loan_amount,\n    MIN(las.amount) AS min_loan_amount,\n    AVG(las.payments) AS avg_monthly_payment,\n    AVG(las.monthly_interest) AS avg_monthly_interest,\n    AVG(las.interest_rate_percent) AS avg_interest_rate,\n    SUM(CASE WHEN las.status = 'A' THEN 1 ELSE 0 END) AS status_a_count,\n    SUM(CASE WHEN las.status = 'B' THEN 1 ELSE 0 END) AS status_b_count,\n    SUM(CASE WHEN las.status = 'C' THEN 1 ELSE 0 END) AS status_c_count,\n    SUM(CASE WHEN las.status = 'D' THEN 1 ELSE 0 END) AS status_d_count,\n    AVG(las.avg_salary) AS avg_district_salary,\n    AVG(las.unemployment_rate_1995) AS avg_unemployment_rate,\n    COUNT(DISTINCT las.district_id) AS unique_districts,\n    COUNT(DISTINCT las.region) AS unique_regions,\n    (SELECT region FROM LoanAccountStats GROUP BY region ORDER BY COUNT(*) DESC LIMIT 1) AS top_region\nFROM \n    LoanAccountStats AS las\nWHERE \n    las.amount_rank <= 50\n    AND EXISTS (\n        SELECT 1 \n        FROM disp AS d\n        JOIN client AS c ON d.client_id = c.client_id\n        WHERE d.account_id = las.account_id AND d.type = 'OWNER'\n    );",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 194,
+    "db_id": "financial",
+    "question": "Provide the IDs and age of the client with high level credit card, which is eligible for loans.",
+    "evidence": "the credit card is high-level refers to card.type = 'gold'; eligible for loans refers to disp.type = 'OWNER'",
+    "SQL": "SELECT T1.client_id, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T3.birth_date) FROM disp AS T1 INNER JOIN card AS T2 ON T2.disp_id = T1.disp_id INNER JOIN client AS T3 ON T1.client_id = T3.client_id WHERE T2.type = 'gold' AND T1.type = 'OWNER'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 224,
+    "db_id": "toxicology",
+    "question": "For all bonds connected to atom TR000_2, what are the bond details including the connected atoms, their elements, bond types, bond classifications, and the molecule's atom and bond counts?",
+    "evidence": "TR000_2 refers to atom_id2; bond classification includes 'Contains Chlorine' for bonds with chlorine atoms, 'Carbon-Carbon Bond' for bonds between two carbon atoms, and 'Other Bond Type' for remaining bonds",
+    "SQL": "WITH MoleculeInfo AS (\n    SELECT \n        m.molecule_id,\n        m.label,\n        COUNT(DISTINCT a.atom_id) AS atom_count,\n        COUNT(DISTINCT b.bond_id) AS bond_count\n    FROM \n        molecule m\n    LEFT JOIN \n        atom a ON m.molecule_id = a.molecule_id\n    LEFT JOIN \n        bond b ON m.molecule_id = b.molecule_id\n    GROUP BY \n        m.molecule_id, m.label\n),\nAtomConnections AS (\n    SELECT \n        c.bond_id,\n        c.atom_id,\n        c.atom_id2,\n        a1.element AS element1,\n        a2.element AS element2,\n        b.bond_type,\n        b.molecule_id,\n        ROW_NUMBER() OVER (PARTITION BY b.molecule_id ORDER BY c.bond_id) AS connection_rank\n    FROM \n        connected c\n    JOIN \n        atom a1 ON c.atom_id = a1.atom_id\n    JOIN \n        atom a2 ON c.atom_id2 = a2.atom_id\n    JOIN \n        bond b ON c.bond_id = b.bond_id\n    WHERE \n        c.atom_id2 = 'TR000_2'\n)\nSELECT \n    ac.bond_id,\n    ac.atom_id AS connected_from,\n    ac.atom_id2 AS connected_to,\n    ac.element1 || '-' || ac.element2 AS connection_elements,\n    ac.bond_type,\n    mi.label AS molecule_label,\n    CASE \n        WHEN ac.element1 = 'cl' OR ac.element2 = 'cl' THEN 'Contains Chlorine'\n        WHEN ac.element1 = 'c' AND ac.element2 = 'c' THEN 'Carbon-Carbon Bond'\n        ELSE 'Other Bond Type'\n    END AS bond_classification,\n    mi.atom_count,\n    mi.bond_count,\n    ac.connection_rank\nFROM \n    AtomConnections ac\nJOIN \n    MoleculeInfo mi ON ac.molecule_id = mi.molecule_id\nORDER BY \n    ac.molecule_id, ac.connection_rank;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 233,
+    "db_id": "toxicology",
+    "question": "Please list top two bonds that happened with the molecule TR006 in alphabetical order.",
+    "evidence": "TR006 is the molecule id",
+    "SQL": "SELECT DISTINCT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.molecule_id = 'TR006' ORDER BY T2.bond_id LIMIT 2",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 235,
+    "db_id": "toxicology",
+    "question": "How many molecules are carcinogenic and have the bromine element?",
+    "evidence": "label = '+' mean molecules are carcinogenic; have bromine element refers to element = 'br'",
+    "SQL": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'br'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 236,
+    "db_id": "toxicology",
+    "question": "What are the bond type and the atoms of the bond ID of TR001_6_9?",
+    "evidence": "atoms refer to atom_id or atom_id2",
+    "SQL": "SELECT T1.bond_type, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.bond_id = 'TR001_6_9'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 247,
+    "db_id": "toxicology",
+    "question": "List all the elements of atoms that can not bond with any other atoms.",
+    "evidence": "atoms cannot bond with other atoms means atom_id NOT in connected table;",
+    "SQL": "SELECT DISTINCT T.element FROM atom AS T WHERE T.element NOT IN ( SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id )",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 249,
+    "db_id": "toxicology",
+    "question": "What are the elements of the atoms of TR144_8_19?",
+    "evidence": "TR144_8_19 is the bond id; ",
+    "SQL": "SELECT DISTINCT T2.element \nFROM connected AS T1 \nINNER JOIN atom AS T2 ON T2.atom_id IN (T1.atom_id, T1.atom_id2)\nWHERE T1.bond_id = 'TR144_8_19'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 252,
+    "db_id": "toxicology",
+    "question": "What are the atoms that can bond with the atom that has the element lead?",
+    "evidence": "atom that has the element lead refers to atom_id where element = 'pb'",
+    "SQL": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'pb'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 253,
+    "db_id": "toxicology",
+    "question": "List the elements of all the triple bonds.",
+    "evidence": "triple bond refers to bond_type = '#';",
+    "SQL": "SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id = T3.atom_id WHERE T1.bond_type = '#' UNION SELECT DISTINCT T3.element FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id INNER JOIN atom AS T3 ON T2.atom_id2 = T3.atom_id WHERE T1.bond_type = '#'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 282,
+    "db_id": "toxicology",
+    "question": "What is the ratio of Hydrogen elements in molecule ID TR006? List the ratio with its label.",
+    "evidence": "hydrogen refers to element = 'h'; ratio = DIVIDE(SUM(element = 'h'), count(element)) where molecule_id = 'TR006' ; label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic",
+    "SQL": "SELECT \n    CAST(COUNT(CASE WHEN element = 'h' THEN 1 ELSE NULL END) AS REAL) / COUNT(*) AS ratio,\n    label\nFROM atom\nINNER JOIN molecule ON atom.molecule_id = molecule.molecule_id\nWHERE atom.molecule_id = 'TR006'\nGROUP BY label",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 285,
+    "db_id": "toxicology",
+    "question": "Name chemical elements that form a bond TR001_10_11.",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen; element = 's' means Sulfur; element = 'n' means Nitrogen; element = 'p' means Phosphorus; element = 'na' means Sodium; element = 'br' means Bromine; element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "SQL": "SELECT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id INNER JOIN bond AS T3 ON T2.bond_id = T3.bond_id WHERE T3.bond_id = 'TR001_10_11'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 291,
+    "db_id": "toxicology",
+    "question": "How many chemical compounds in the database are identified as carcinogenic.",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.label = '+'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 292,
+    "db_id": "toxicology",
+    "question": "Identify the atoms belong to the molecule with ID between TR010 to TR050 that contain the element carbon.",
+    "evidence": "carbon refers to element = 'c'; between TR010 to TR050 refers to substr(molecule_id, 3, 3)>=10 AND substr(molecule_id, 3, 3) <= 50",
+    "SQL": "SELECT T.atom_id FROM atom AS T WHERE T.molecule_id BETWEEN 'TR010' AND 'TR050' AND T.element = 'c'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 293,
+    "db_id": "toxicology",
+    "question": "How many atoms belong to the molecule labeled with carcinogenic compounds?",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "SQL": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 316,
+    "db_id": "toxicology",
+    "question": "Among the molecules which contain \"c\" element, which of them are not carcinogenic?",
+    "evidence": "label = '-' means molecules are non-carcinogenic",
+    "SQL": "SELECT DISTINCT T1.molecule_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'c' AND T2.label = '-'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 324,
+    "db_id": "toxicology",
+    "question": "Find the percentage of atoms with single bond.",
+    "evidence": "single bond refers to bond_type = '-'; percentage is calculated as (single bonds / total bonds) × 100",
+    "SQL": "SELECT CAST(COUNT(CASE WHEN T.bond_type = '-' THEN T.bond_id ELSE NULL END) AS REAL) * 100 / COUNT(T.bond_id) FROM bond t",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 341,
+    "db_id": "card_games",
+    "question": "What are the borderless cards available without powerful foils?",
+    "evidence": "borderless' refers to borderColor; poweful foils refers to cardKingdomFoilId paired with cardKingdomId AND cardKingdomId is not null",
+    "SQL": "SELECT id FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 347,
+    "db_id": "card_games",
+    "question": "Find all cards illustrated by Stephen Daniel and describe the text of the ruling of these cards. State if these cards have missing or degraded properties and values.",
+    "evidence": "cards have missing or degraded properties and value refers to hasContentWarning = 1; 'Stephen Daniele' is artist; Find all cards refers to return card id",
+    "SQL": "SELECT T1.id, T2.text, T1.hasContentWarning FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.artist = 'Stephen Daniele'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 349,
+    "db_id": "card_games",
+    "question": "Name the card and artist with the most ruling information. Also state if the card is a promotional printing.",
+    "evidence": "with the most ruling information refers to Max(count(rulings.uuid)); the card is the promotional printing refers to isPromo = 1;",
+    "SQL": "SELECT\n  T1.name,\n  T1.artist,\n  CASE WHEN T1.isPromo = 1 THEN 'yes' ELSE 'no' END AS isPromo\nFROM cards AS T1\nJOIN rulings AS T2 ON T2.uuid = T1.uuid\nGROUP BY T1.uuid, T1.name, T1.artist, T1.isPromo\nORDER BY COUNT(T2.uuid) DESC, T1.uuid ASC\nLIMIT 1;",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 358,
+    "db_id": "card_games",
+    "question": "What is the border color of card \"Ancestor's Chosen\"?",
+    "evidence": "name of card  = 'Ancestor''s Chosen' ;",
+    "SQL": "SELECT DISTINCT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 361,
+    "db_id": "card_games",
+    "question": "How many cards of legalities whose status is restricted have text boxes?",
+    "evidence": "restricted refers to status = 'restricted'; have text boxes refers to isTextless = 0;",
+    "SQL": "SELECT COUNT(DISTINCT T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.status = 'Restricted' AND T1.isTextless = 0",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 364,
+    "db_id": "card_games",
+    "question": "What is the status of card \"Cloudchaser Eagle\"?",
+    "evidence": "Cloudchaser Eagle is the name of card;",
+    "SQL": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Cloudchaser Eagle'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 367,
+    "db_id": "card_games",
+    "question": "Please provide the names of the artists who illustrated the card art in Phyrexian.",
+    "evidence": "Phyrexian' is the language; name of artists refers to artist;",
+    "SQL": "SELECT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.language = 'Phyrexian'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 378,
+    "db_id": "card_games",
+    "question": "What are the foiled cards that are incredibly powerful when paired with non foiled cards? List the IDs.",
+    "evidence": "Incredibly powerful refers to both cardKingdomFoilId and cardKingdomId IS NOT Null;",
+    "SQL": "SELECT id FROM cards WHERE cardKingdomId IS NOT NULL AND cardKingdomFoilId IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 384,
+    "db_id": "card_games",
+    "question": "List down the uuid for legacy cards and the foreign language of these cards.",
+    "evidence": "legacy card refers to format = 'legacy'; foreign language refers to language in foreign_data",
+    "SQL": "SELECT T1.uuid, T3.language FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid INNER JOIN foreign_data AS T3 ON T1.uuid = T3.uuid WHERE T2.format = 'legacy'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 391,
+    "db_id": "card_games",
+    "question": "Among the Artifact cards, which are black color and comes with foreign languague translation?",
+    "evidence": "Artifact card refers to originalType = 'Artifact'; black color refers to colors = 'B'; foreign language refers to language in foreign_data",
+    "SQL": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.originalType = 'Artifact' AND T1.colors = 'B'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 393,
+    "db_id": "card_games",
+    "question": "On how many cards designed by John Avon is its foil non-powerful?",
+    "evidence": "John Avon refer to artist; foil poweful foils refers to cardKingdomId and cardKingdomFoildId is NOT NULL \n",
+    "SQL": "SELECT COUNT(id) FROM cards WHERE (cardKingdomId IS NULL OR cardKingdomFoilId IS NULL) AND artist = 'John Avon'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 395,
+    "db_id": "card_games",
+    "question": "How many cards designed by UDON and available in mtgo print type has a starting maximum hand size of -1?",
+    "evidence": "UDON refer to artist; availabe in mtgo refers to availability = 'mtgo'; starting maximum hand size of -1 refers to hand = -1",
+    "SQL": "SELECT COUNT(id) FROM cards WHERE hAND = '-1' AND artist = 'UDON' AND Availability = 'mtgo'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 408,
+    "db_id": "card_games",
+    "question": "How many unknown power cards contain info about the triggered ability",
+    "evidence": "unknown power cards refers to power is null or power = '*';contain info about the triggered ability refers to text contains 'triggered ability'",
+    "SQL": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power = '*') AND T2.text LIKE '%triggered ability%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 415,
+    "db_id": "card_games",
+    "question": "What percentage of cards with format commander and legal status do not have a content warning?",
+    "evidence": "do not have a content warning refers to hasContentWarning = 0; percentage = (cards without content warning / total cards) × 100",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T1.hasContentWarning = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T2.format = 'commander' AND T2.status = 'Legal'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 430,
+    "db_id": "card_games",
+    "question": "Please list top two sets of cards with their IDs that have Italian-language cards and are located in the Shadowmoor block in alphabetical order.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T1.name, T1.id FROM sets AS T1 JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.block = 'Shadowmoor' AND T2.language = 'Italian' ORDER BY T1.name ASC LIMIT 2;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 431,
+    "db_id": "card_games",
+    "question": "Which set is not available outside of the United States and has foil cards with Japanese writing on them? Please include the set ID in your response.",
+    "evidence": "not available outside of the United States refers to isForeignOnly = 0; has foil cards refers to isFoilOnly = 1; with Japanese writing on them refers to language = 'Japanese'",
+    "SQL": "SELECT T1.name, T1.id FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.language = 'Japanese' AND T1.isFoilOnly = 1 AND T1.isForeignOnly = 0",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 438,
+    "db_id": "card_games",
+    "question": "Point out the language of set id \"174\"?",
+    "evidence": "",
+    "SQL": "SELECT language FROM set_translations WHERE id = 174",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 439,
+    "db_id": "card_games",
+    "question": "List out the set name of the set code \"ALL\".",
+    "evidence": "",
+    "SQL": "SELECT name FROM sets WHERE code = 'ALL'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 444,
+    "db_id": "card_games",
+    "question": "Name the foreign name of the card that has boros watermark? List out the type of this card.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T2.name AS foreign_card_name, T1.type AS card_type\nFROM cards AS T1\nINNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid\nWHERE T1.watermark = 'boros';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 470,
+    "db_id": "card_games",
+    "question": "When was the set of cards with \"Ancestor's Chosen\" released?",
+    "evidence": "card set \"Ancestor's Chosen\" refers to name = 'Ancestor''s Chosen'; when released refers to releaseDate",
+    "SQL": "SELECT DISTINCT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Ancestor''s Chosen'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 482,
+    "db_id": "card_games",
+    "question": "What's the German type of the card \"Ancestor's Chosen\"?",
+    "evidence": "German refers to language = 'German'; \"Ancestor's Chosen\" refers to name = 'Ancestor''s Chosen'",
+    "SQL": "SELECT DISTINCT T1.type FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'German'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 499,
+    "db_id": "card_games",
+    "question": "How many translations of the name of the set \"Tenth Edition\"?",
+    "evidence": "set \"Tenth Edition\" refers to name = 'Tenth Edition'",
+    "SQL": "SELECT COUNT(DISTINCT T2.translation) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.code WHERE T1.name = 'Tenth Edition'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 505,
+    "db_id": "card_games",
+    "question": "Show the Simplified Chinese translation of the name of the set \"Mirrodin\"?",
+    "evidence": "Simplified Chinese translation refers to language = 'Chinese Simplified'; name of the set \"Mirrodin\" refers to name = 'Mirrodin'",
+    "SQL": "SELECT translation FROM set_translations WHERE setCode IN ( SELECT code FROM sets WHERE name = 'Mirrodin' ) AND language = 'Chinese Simplified'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 517,
+    "db_id": "card_games",
+    "question": "How many distinct rare enchantment Abundance cards have at least one legal play format?",
+    "evidence": "rare refers to rarity = 'rare'; enchantment card refers to types = 'Enchantment'; Abundance cards refers to name = 'Abundance'; at least one legal format refers to status = 'Legal'",
+    "SQL": "SELECT COUNT(DISTINCT T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.rarity = 'rare' AND T1.types = 'Enchantment' AND T1.name = 'Abundance' AND T2.status = 'Legal'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 523,
+    "db_id": "card_games",
+    "question": "What is the annual average number of sets that were released between 1/1/2012 to 12/31/2015? Indicate the common langugage of the card.",
+    "evidence": "AVG(id); releaseDate BETWEEN 1/1/2012 AND 12/31/2015; the common language refers to MAX(COUNT(language))",
+    "SQL": "SELECT (CAST(SUM(T1.id) AS REAL) / COUNT(T1.id)) / 4, T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.id = T2.id WHERE T1.releaseDate BETWEEN '2012-01-01' AND '2015-12-31' GROUP BY T1.releaseDate ORDER BY COUNT(T2.language) DESC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 527,
+    "db_id": "card_games",
+    "question": "What are the rulings for the card named and designed by Kev Walker? List them in descending order of dates.",
+    "evidence": "rulings refers to text; card named and designed by Kev Walker refers to artist = 'Kev Walker'; descending order of dates refers to ORDER BY date DESC",
+    "SQL": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T2.uuid = T1.uuid WHERE T1.artist = 'Kev Walker' ORDER BY T2.date DESC",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 540,
+    "db_id": "codebase_community",
+    "question": "What is the title of the post that is owned by csgillespie and has the highest popularity?",
+    "evidence": "\"csgillespie\" is the DisplayName of user; highest popularity refers to Max(ViewCount)",
+    "SQL": "SELECT T1.Title FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie' ORDER BY T1.ViewCount DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 544,
+    "db_id": "codebase_community",
+    "question": "What is the display name of the user who last edited the post \"Examples for teaching: Correlation does not mean causation\"?",
+    "evidence": "\"Examples for teaching: Correlation does not mean causation\" is the Title of post; user who last edited refers to LastEditorUserId",
+    "SQL": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T1.Title = 'Examples for teaching: Correlation does not mean causation'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 545,
+    "db_id": "codebase_community",
+    "question": "Among the posts owned by csgillespie, how many of them are root posts?",
+    "evidence": "'csgillespie' is the DisplayName of user; root post refers to ParentId IS Null",
+    "SQL": "SELECT COUNT(T1.Id)\nFROM posts AS T1\nINNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id\nWHERE T2.DisplayName = 'csgillespie' AND T1.ParentId IS NULL;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 563,
+    "db_id": "codebase_community",
+    "question": "User No.3025 gave a comment at 20:29:39 on 2014/4/23 to a post, how many favorite counts did that post get?",
+    "evidence": "user no. 3025 refers to UserId = '3025'; comment at 20:29:39 on 2014/4/23 refers to CreationDate = '2014/4/23 20:29:39.0'",
+    "SQL": "SELECT T1.FavoriteCount FROM posts AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.PostId WHERE T2.CreationDate = '2014-04-23 20:29:39.0' AND T2.UserId = 3025",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 564,
+    "db_id": "codebase_community",
+    "question": "Give the comment text of the post with only one comment and parent id 107829.",
+    "evidence": "one comment refers to CommentCount = '1'",
+    "SQL": "SELECT T2.Text FROM posts AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.PostId WHERE T1.ParentId = 107829 AND T1.CommentCount = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 565,
+    "db_id": "codebase_community",
+    "question": "User No.23853 gave a comment to a post at 9:08:18 on 2013/7/12, was that post well-finished?",
+    "evidence": "user no. 23853 refers to UserId = '23853'; at 9:08:18 on 2013/7/12 refers to CreationDate = '2013-07-12 09:08:18.0'; not well-finished refers to ClosedDate IS NULL and vice versa",
+    "SQL": "SELECT IIF(T2.ClosedDate IS NULL, 'NOT well-finished', 'well-finished') AS resylt\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T1.UserId = 23853 AND T1.CreationDate = '2013-07-12 09:08:18.0';",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 577,
+    "db_id": "codebase_community",
+    "question": "Write all comments made by user 'A Lion.'",
+    "evidence": "\"A Lion\" is the DisplayName of user; comment refers to Text",
+    "SQL": "SELECT T2.Text FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'A Lion'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 579,
+    "db_id": "codebase_community",
+    "question": "Write all comments made on the post titled 'How does gentle boosting differ from AdaBoost?'",
+    "evidence": "\"How does gentle boosting differ from AdaBoost?\" is the Title of post; comments refers to Text",
+    "SQL": "SELECT T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'How does gentle boosting differ from AdaBoost?'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 580,
+    "db_id": "codebase_community",
+    "question": "Name 10 users with the badge name 'Necromancer.'",
+    "evidence": "'Necromancer' is the Name of badge; users refers to DisplayName",
+    "SQL": "SELECT DISTINCT T1.DisplayName\nFROM users AS T1\nINNER JOIN badges AS T2 ON T1.Id = T2.UserId\nWHERE T2.Name = 'Necromancer'\nORDER BY T1.Id ASC\nLIMIT 10;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 586,
+    "db_id": "codebase_community",
+    "question": "Which user added a bounty amount of 50 to the post title mentioning variance?",
+    "evidence": "bounty amount of 50 refers to BountyAmount = 50; user refers to DisplayName; title mentioning variance refers to Title include 'variance'",
+    "SQL": "SELECT T3.DisplayName, T1.Title FROM posts AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.PostId INNER JOIN users AS T3 ON T3.Id = T2.UserId WHERE T2.BountyAmount = 50 AND T1.Title LIKE '%variance%'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 596,
+    "db_id": "codebase_community",
+    "question": "Which user has posted the most comments? List out all the user's badge.",
+    "evidence": "user with the most comments refers to UserId where Max(Count(Id)",
+    "SQL": "WITH TopComment AS (SELECT UserId FROM comments GROUP BY UserId ORDER BY COUNT(*) DESC LIMIT 1) SELECT B.Name FROM badges B JOIN TopComment TC ON B.UserId = TC.UserId;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 602,
+    "db_id": "codebase_community",
+    "question": "List out all post ID with score more than 60 and list out all the user ID that created these post.",
+    "evidence": "score more than 60 refers to Score > 60",
+    "SQL": "SELECT PostId, UserId FROM postHistory WHERE PostId IN ( SELECT Id FROM posts WHERE Score > 60 )",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 603,
+    "db_id": "codebase_community",
+    "question": "What is the sum of favourite count gained by user ID 686 in 2011?",
+    "evidence": "in 2011 refers to year (CreatinDate) = 2011",
+    "SQL": "SELECT SUM(DISTINCT FavoriteCount)\nFROM posts\nWHERE Id IN (\n  SELECT PostId\n  FROM postHistory\n  WHERE UserId = 686 AND STRFTIME('%Y', CreationDate) = '2011'\n);",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 633,
+    "db_id": "codebase_community",
+    "question": "Which post by slashnick has the most answers count? State the post ID.",
+    "evidence": "most answers count refers to MAX(AnswerCount); post by slashnick refers to DisplayName = 'slashnick';",
+    "SQL": "SELECT T3.Id \nFROM users AS T1 \nINNER JOIN posts AS T3 ON T1.Id = T3.OwnerUserId \nWHERE T1.DisplayName = 'slashnick' \nORDER BY T3.AnswerCount DESC \nLIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 636,
+    "db_id": "codebase_community",
+    "question": "How many negative comments did Neil McGuigan get in his posts?",
+    "evidence": "Negative comment refers to score < 60; DisplayName = 'Neil McGuigan';",
+    "SQL": "SELECT COUNT(T3.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId INNER JOIN comments AS T3 ON T2.Id = T3.PostId WHERE T1.DisplayName = 'Neil McGuigan' AND T3.Score < 60",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 639,
+    "db_id": "codebase_community",
+    "question": "Based on posts posted by Community, calculate the percentage of posts that use the R language.",
+    "evidence": "Community refers to DisplayName = 'Community'; R language posts are those with tag 'r'; percentage is calculated as posts with R tag divided by total posts by Community",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T1.Tags LIKE '%<r>%' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'Community'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 650,
+    "db_id": "codebase_community",
+    "question": "Describe the last accessed date and location of the users who received the outliers badge.",
+    "evidence": "Outliers is the name of the badge;",
+    "SQL": "SELECT T1.LastAccessDate, T1.Location FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T2.Name = 'outliers'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 653,
+    "db_id": "codebase_community",
+    "question": "What is the owner's display name of the most popular post?",
+    "evidence": "Higher view count means the post has higher popularity; the most popular post refers to MAX(ViewCount);",
+    "SQL": "SELECT DisplayName FROM users WHERE Id = ( SELECT OwnerUserId FROM posts ORDER BY ViewCount DESC LIMIT 1 )",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 657,
+    "db_id": "codebase_community",
+    "question": "Under the vote type of 8, provide the display names and websites URLs of the user who got the highest bounty amount.",
+    "evidence": "vote type of 8 refers to VoteTypeId = 8; the highest bounty amount refers to MAX(BountyAmount);",
+    "SQL": "SELECT DisplayName, WebsiteUrl FROM users WHERE Id = ( SELECT UserId FROM votes WHERE VoteTypeId = 8 ORDER BY BountyAmount DESC LIMIT 1 )",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 668,
+    "db_id": "codebase_community",
+    "question": "What is the display name of the user who acquired the highest amount of badges?",
+    "evidence": "highest amount of badges refers to counting all badges received by each user and finding the maximum count",
+    "SQL": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(T2.Id) DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 669,
+    "db_id": "codebase_community",
+    "question": "When did 'chl' cast its first vote in a post?",
+    "evidence": "DisplayName = 'chl'; cast its first vote refers to MIN(CreationDate);",
+    "SQL": "SELECT T2.CreationDate FROM users AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'chl' ORDER BY T2.CreationDate LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 677,
+    "db_id": "codebase_community",
+    "question": "How many posts did Jay Stevens have in 2010?",
+    "evidence": "DisplayName = 'Jay Stevens'; in 2010 refers to YEAR(CreationDate) = 2010;",
+    "SQL": "SELECT COUNT(T1.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2010' AND T1.DisplayName = 'Jay Stevens'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 679,
+    "db_id": "codebase_community",
+    "question": "Which post has the highest score? Please give its id and title's name.",
+    "evidence": "the highest score refers to MAX(Score); owner's name refers to DisplayName;",
+    "SQL": "SELECT T1.Id, T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId ORDER BY T2.Score DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 681,
+    "db_id": "codebase_community",
+    "question": "Please list the users' display names whose posts had over 20000 views in 2011.",
+    "evidence": "had over 20000 views in 2011 refers to ViewCount > 20000 where YEAR(CreationDate) = 2011;",
+    "SQL": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2011' AND T2.ViewCount > 20000",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 682,
+    "db_id": "codebase_community",
+    "question": "Which is the most valuable post in 2010? Please give its id and the owner's display name.",
+    "evidence": "the most valuable post in 2010 refers to MAX(FavoriteCount) where year(CreationDate) = 2010;",
+    "SQL": "SELECT T2.OwnerUserId, T1.DisplayName FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2010' ORDER BY T2.FavoriteCount DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 686,
+    "db_id": "codebase_community",
+    "question": "Identify the total number of posts with views above average.",
+    "evidence": "views above average refer to ViewCount > AVG(ViewCount);",
+    "SQL": "SELECT COUNT(*) \nFROM posts \nWHERE ViewCount > (SELECT AVG(ViewCount) FROM posts)",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 691,
+    "db_id": "codebase_community",
+    "question": "Identify the number of adult users who have cast over 5000 upvotes.",
+    "evidence": "adult users refer to Age BETWEEN 19 and 65; over 5000 upvotes refer to UpVotes > 5000;",
+    "SQL": "SELECT COUNT(Id) FROM users WHERE Age BETWEEN 19 AND 65 AND UpVotes > 5000",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 700,
+    "db_id": "codebase_community",
+    "question": "Identify the number of posts that offer a bounty amount over 30.",
+    "evidence": "bounty amount over 30 refers to BountyAmount > = 30;",
+    "SQL": "SELECT COUNT(id) FROM votes WHERE BountyAmount >= 30;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 704,
+    "db_id": "codebase_community",
+    "question": "What is the excerpt post ID and wiki post ID of the tag named sample?",
+    "evidence": "tag named sample refers to TagName = 'sample';",
+    "SQL": "SELECT ExcerptPostId, WikiPostId FROM tags WHERE TagName = 'sample'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 719,
+    "db_id": "superhero",
+    "question": "Among the superheroes with the super power of \"Super Strength\", how many of them have a height of over 200cm?",
+    "evidence": "'Super Strength' refers to power_name",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 722,
+    "db_id": "superhero",
+    "question": "What is the colour of Apocalypse's skin?",
+    "evidence": "Apocalypse refers to superhero_name = 'Apocalypse'; colour of skin refers to colour where skin_colour_id = colour.id",
+    "SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id WHERE T1.superhero_name = 'Apocalypse'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 731,
+    "db_id": "superhero",
+    "question": "How many superheroes did DC Comics publish?",
+    "evidence": "superheroes that DC Comics published refers to publisher_name = 'DC Comics'",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 754,
+    "db_id": "superhero",
+    "question": "What is the superpower of hero ID 56?",
+    "evidence": " ",
+    "SQL": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T1.hero_id = 56",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 760,
+    "db_id": "superhero",
+    "question": "In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics?",
+    "evidence": "heroes published by Marvel Comics refers to publisher_name = 'Marvel Comics'; percentage is calculated as (Marvel Comics heroes / total heroes) * 100",
+    "SQL": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.height_cm BETWEEN 150 AND 180",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 799,
+    "db_id": "superhero",
+    "question": "How many superheroes didn't have any publisher?",
+    "evidence": "didn't have any publisher refers to publisher.id = 1;",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.id = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 800,
+    "db_id": "superhero",
+    "question": "Calculate the percentage of superheroes with blue eyes.",
+    "evidence": "percentage = MULTIPLY(DIVIDE(SUM(superhero_name WHERE color = 'Blue'), COUNT(superhero_name)), 100.0);",
+    "SQL": "SELECT CAST(COUNT(CASE WHEN T2.colour = 'Blue' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 812,
+    "db_id": "superhero",
+    "question": "List down at least five full names of superheroes with blue eyes.",
+    "evidence": "blue eyes refers to colour.colour = 'Blue' WHERE eye_colour_id = colour.id; Name of superheroes refers to superhero_name;",
+    "SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T2.colour = 'Blue' LIMIT 5",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 815,
+    "db_id": "superhero",
+    "question": "Count the good female superheroes.",
+    "evidence": "good refers to alignment.id = 1; female refers to gender.id = 2;",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.alignment = 'Good' AND T3.gender = 'Female'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 816,
+    "db_id": "superhero",
+    "question": "Provide the names of superheroes with attribute value between 75 to 80.",
+    "evidence": "names of superheroes refers to superhero_name; attribute value between 75 to 80 refers to attribute_value BETWEEN 75 AND 80;",
+    "SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 833,
+    "db_id": "superhero",
+    "question": "Name the superhero, otherwise known as Charles Chandler.",
+    "evidence": "name the superhero refers to superhero_name; Charles Chandler is the full name of superhero;",
+    "SQL": "SELECT superhero_name FROM superhero WHERE full_name = 'Charles Chandler'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 841,
+    "db_id": "superhero",
+    "question": "Provide the weight and race of the superhero with superhero ID 40.",
+    "evidence": "weight refers to weight_kg; superhero ID 40 refers to superhero.id = 40;",
+    "SQL": "SELECT T1.weight_kg, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.id = 40",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 846,
+    "db_id": "formula_1",
+    "question": "Please list the reference names of the drivers who are eliminated in the first period in race number 20.",
+    "evidence": "race number refers to raceId; driver reference name refers to driverRef; The five drivers with the highest q1 times are eliminated in the first qualifying period.",
+    "SQL": "SELECT T2.driverRef FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 20 ORDER BY T1.q1 DESC LIMIT 5",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 851,
+    "db_id": "formula_1",
+    "question": "What positions did constructor Renault achieve in the standings?",
+    "evidence": "Renault is a name of constructor.",
+    "SQL": "SELECT DISTINCT T1.position FROM constructorStandings AS T1 INNER JOIN constructors AS T2 ON T2.constructorId = T1.constructorId WHERE T2.name = 'Renault'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 858,
+    "db_id": "formula_1",
+    "question": "Which country is the constructor which got 1 point in the race No. 24 from?",
+    "evidence": "race number refers to raceId;",
+    "SQL": "SELECT T2.nationality FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T2.constructorId = T1.constructorId WHERE T1.raceId = 24 AND T1.points = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 860,
+    "db_id": "formula_1",
+    "question": "For the driver who had the Q2 time as 0:01:40 in the qualifying race No. 355, what is his nationality?",
+    "evidence": "race number refers to raceId;",
+    "SQL": "SELECT DISTINCT T2.nationality FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 355 AND T1.q2 LIKE '1:40%'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 862,
+    "db_id": "formula_1",
+    "question": "For the Bahrain Grand Prix in 2007, how many drivers not finished the game?",
+    "evidence": "Bahrain Grand Prix refers to the name of the race;\nDrivers who finished the race refers to time is not empty (i.e. time IS NOT NULL);",
+    "SQL": "SELECT COUNT(T2.driverId) FROM races  AS T1 JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.year = 2007 AND T1.name = 'Bahrain Grand Prix' AND T2.time IS NULL;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 864,
+    "db_id": "formula_1",
+    "question": "For the race happened on 2015/11/29, how many drivers finished the game?",
+    "evidence": "game and race are synonyms; drivers who finished the race should have record in time;",
+    "SQL": "SELECT COUNT(T2.driverId) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.date = '2015-11-29' AND T2.time IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 866,
+    "db_id": "formula_1",
+    "question": "Who was the player that got the lap time of 0:01:27 in the race No. 161? Show his introduction website.",
+    "evidence": "player and driver are synonyms; the lap time of 0:0M:SS refers to lapTime.time LIKE 'M:SS%';race number refers to raceId; introduction website of the drivers refers to url;",
+    "SQL": "SELECT DISTINCT T2.forename, T2.surname, T2.url\nFROM lapTimes AS T1\nINNER JOIN drivers AS T2 ON T2.driverId = T1.driverId\nWHERE T1.raceId = 161 AND T1.time LIKE '1:27%';",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 869,
+    "db_id": "formula_1",
+    "question": "For the constructor which got the highest point in the race No. 9 , what is its introduction website?",
+    "evidence": "race number refers to raceId; constructor which got the highest point refers to MAX(constructorResults.points); introduction website of the constructor refers to url;",
+    "SQL": "SELECT T2.url FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T2.constructorId = T1.constructorId WHERE T1.raceId = 9 ORDER BY T1.points DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 874,
+    "db_id": "formula_1",
+    "question": "Who finished second in the San Marino Grand Prix in 2006?",
+    "evidence": "finished second refers to position = 2;",
+    "SQL": "SELECT T3.forename, T3.surname FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T1.year = 2006 AND T1.name = 'San Marino Grand Prix' AND T2.position = 2",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 876,
+    "db_id": "formula_1",
+    "question": "For the race happened in 2015/11/29, how many drivers did not finish the race?",
+    "evidence": "Drivers who did not finish the race have NULL values in the time field.",
+    "SQL": "SELECT COUNT(T2.driverId) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.date = '2015-11-29' AND T2.time IS NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 877,
+    "db_id": "formula_1",
+    "question": "For all the drivers who finished the game in race No. 872, who is the youngest?",
+    "evidence": "race number refers to raceId; drivers who finished the race refers to drivers with a recorded completion time; youngest refers to the driver born most recently",
+    "SQL": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE T2.raceId = 872 AND T2.time IS NOT NULL ORDER BY T1.dob DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 888,
+    "db_id": "formula_1",
+    "question": "In which country was the first European Grand Prix hosted? Name the circuit and location.",
+    "evidence": "the first refers to min(year);",
+    "SQL": "SELECT T1.country, T1.location FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'European Grand Prix' ORDER BY T2.year ASC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 889,
+    "db_id": "formula_1",
+    "question": "When was the last f1 season whereby Brands Hatch hosted the British Grand Prix?",
+    "evidence": "the last refers to max(year);",
+    "SQL": "SELECT T2.date FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Brands Hatch' AND T2.name = 'British Grand Prix' ORDER BY T2.year DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 892,
+    "db_id": "formula_1",
+    "question": "State the driver with the most points scored. Find his full name with that points.",
+    "evidence": "the most points scored refers to max(points); Full name of the driver refers to drivers.forename and drivers.surname;",
+    "SQL": "SELECT T3.forename, T3.surname, T2.points FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId ORDER BY T2.points DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 894,
+    "db_id": "formula_1",
+    "question": "What is the best lap time recorded? List the driver and race with such recorded lap time.",
+    "evidence": "the best lap time refers to min(milliseconds); List the driver refers to drivers.forename and drivers.surname; List the race refers to races.name",
+    "SQL": "SELECT T2.milliseconds, T1.forename, T1.surname, T3.name FROM drivers AS T1 INNER JOIN lapTimes AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T2.raceId = T3.raceId ORDER BY T2.milliseconds ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 895,
+    "db_id": "formula_1",
+    "question": "What is the average lap time for Lewis Hamilton in the 2009 Malaysian Grand Prix?",
+    "evidence": "average lap time = AVG(milliseconds); 'Lewis Hamilton' refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname; 'Malaysian Grand Prix' refers to races.name = 'Malaysian Grand Prix'",
+    "SQL": "SELECT AVG(T2.milliseconds) FROM races AS T1 INNER JOIN lapTimes AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' AND T1.year = 2009 AND T1.name = 'Malaysian Grand Prix'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 902,
+    "db_id": "formula_1",
+    "question": "Which race was Alex Yoong in when he was in track number less than 20?",
+    "evidence": "Alex Yoong refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;track number less than 10 refers to position < 20",
+    "SQL": "SELECT T1.name FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Alex' AND T3.surname = 'Yoong' AND T2.position < 20",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 903,
+    "db_id": "formula_1",
+    "question": "How many times did Michael Schumacher won from races hosted in Sepang International Circuit?",
+    "evidence": "win from races refers to max(points)",
+    "SQL": "SELECT SUM(T2.wins) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T2.driverId = T1.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId INNER JOIN circuits AS T4 ON T4.circuitId = T3.circuitId WHERE T1.forename = 'Michael' AND T1.surname = 'Schumacher' AND T4.name = 'Sepang International Circuit'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 904,
+    "db_id": "formula_1",
+    "question": "State the race and year of race in which Michael Schumacher had his fastest lap.",
+    "evidence": "fastest lap refers to min(milliseconds); Michael Schumacher refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+    "SQL": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN lapTimes AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Michael' AND T3.surname = 'Schumacher' ORDER BY T2.milliseconds ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 905,
+    "db_id": "formula_1",
+    "question": "What is Eddie Irvine's average points scored in year 2000?",
+    "evidence": "average points = AVG(points where year = 2000)",
+    "SQL": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T2.driverId = T1.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE T1.forename = 'Eddie' AND T1.surname = 'Irvine' AND T3.year = 2000",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 906,
+    "db_id": "formula_1",
+    "question": "Which was Lewis Hamilton first race? What was his points recorded for his first race event?",
+    "evidence": "first race refers to min(Year); Lewis Hamiltonrefers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+    "SQL": "SELECT T1.name, T2.points FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' ORDER BY T1.year ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 919,
+    "db_id": "formula_1",
+    "question": "Which circuit did the 2009 Spanish Grand Prix use?",
+    "evidence": "",
+    "SQL": "SELECT T1.name FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.year = 2009 AND T2.name = 'Spanish Grand Prix'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 923,
+    "db_id": "formula_1",
+    "question": "How many Formula_1 races took place on the circuits in Italy?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(T2.circuitId) FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.country = 'Italy'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 928,
+    "db_id": "formula_1",
+    "question": "Which driver ranked the first in the Canadian Grand Prix in 2007? Please give his reference name.",
+    "evidence": "reference name refers to driverRef; Canadian Grand Prix refers to races.name = 'Canadian Grand Prix';",
+    "SQL": "SELECT T3.driverRef FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T1.name = 'Canadian Grand Prix' AND T2.position = 1 AND T1.year = 2007",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 930,
+    "db_id": "formula_1",
+    "question": "In which Formula_1 race did Lewis Hamilton rank the highest?",
+    "evidence": "rank the highest refers to min(rank); Lewis Hamilton refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+    "SQL": "SELECT name FROM races WHERE raceId IN ( SELECT raceId FROM results WHERE rank = 1 AND driverId = ( SELECT driverId FROM drivers WHERE forename = 'Lewis' AND surname = 'Hamilton' ) )",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 931,
+    "db_id": "formula_1",
+    "question": "What was the fastest lap speed among all drivers in the 2009 Spanish Grand Prix?",
+    "evidence": "the fastest lap speed among all refers to max(fastestLapSpeed); Spanish Grand Prix refers to races.name = 'Spanish Grand Prix';",
+    "SQL": "SELECT T2.fastestLapSpeed FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.name = 'Spanish Grand Prix' AND T1.year = 2009 AND T2.fastestLapSpeed IS NOT NULL ORDER BY T2.fastestLapSpeed DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 933,
+    "db_id": "formula_1",
+    "question": "What was Lewis Hamilton's final rank in the 2008 Chinese Grand Prix?",
+    "evidence": "Lewis Hamilton refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname; final rank refers to positionOrder; Chinese Grand Prix refers to races.name = 'Chinese Grand Prix';",
+    "SQL": "SELECT T2.positionOrder FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' AND T1.name = 'Chinese Grand Prix' AND T1.year = 2008",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 934,
+    "db_id": "formula_1",
+    "question": "Which driver was in the no. 4 grid formation when starting the race in 1989's Australian Grand Prix? Please give his forename and surname.",
+    "evidence": "the no. 4 grid formation refers to grid = 4",
+    "SQL": "SELECT T3.forename, T3.surname FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T2.grid = 4 AND T1.name = 'Australian Grand Prix' AND T1.year = 1989",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 935,
+    "db_id": "formula_1",
+    "question": "How many drivers managed to finish the race in the 2008 Australian Grand Prix?",
+    "evidence": "managed to finish the race refers to time is not null",
+    "SQL": "SELECT COUNT(T2.driverId) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.name = 'Australian Grand Prix' AND T1.year = 2008 AND T2.time IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 937,
+    "db_id": "formula_1",
+    "question": "What's the finish time for the driver who ranked second in 2008's AustChineseralian Grand Prix?",
+    "evidence": "finish time refers to time; Chinese Grand Prix refers to races.name = 'Chinese Grand Prix';",
+    "SQL": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank = 2 AND T2.name = 'Chinese Grand Prix' AND T2.year = 2008",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 938,
+    "db_id": "formula_1",
+    "question": "Who was the champion of 2008's Australian Grand Prix and where can I know more about him?",
+    "evidence": "only champion's finished time is represented by 'HH:MM:SS.mmm'; where can I know more refers to url",
+    "SQL": "SELECT T1.forename, T1.surname, T1.url FROM drivers AS T1 INNER JOIN results AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE T3.name = 'Australian Grand Prix' AND T2.time LIKE '_:%:__.___' AND T3.year = 2008",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 940,
+    "db_id": "formula_1",
+    "question": "How many drivers finished the race in the 2008 Chinese Grand Prix?",
+    "evidence": "COUNT(raceID) > 0 reveals that this driver participated in races;",
+    "SQL": "SELECT COUNT(*) FROM ( SELECT T1.driverId FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.name = 'Chinese Grand Prix' AND T2.year = 2008 AND T1.time IS NOT NULL GROUP BY T1.driverId )",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 943,
+    "db_id": "formula_1",
+    "question": "What is the rate of drivers completing all the laps in the 2008 Australian Grand Prix?",
+    "evidence": "completing all the laps refers to time is not null; rate = divide(COUNT(raceID where time is not null), COUNT(raceID))",
+    "SQL": "SELECT CAST(SUM(IIF(T1.time IS NOT NULL, 1, 0)) AS REAL) * 100 / COUNT(T1.resultId) FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2008",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 944,
+    "db_id": "formula_1",
+    "question": "How much faster in percentage is the champion than the driver who finished the race last in the 2008 Australian Grand Prix?",
+    "evidence": "how much faster in percentage = divide(subtract(incremental time, champion time), last_driver time) * 100; last driver finished time = incremental time + champion time; only champion's finished time is represented by 'HH:MM:SS.mmm'; finished the game refers to time is not null",
+    "SQL": "WITH time_in_seconds AS (\n  SELECT T1.positionOrder,\n         CASE WHEN T1.positionOrder = 1\n              THEN (CAST(SUBSTR(T1.time, 1, 1) AS REAL) * 3600) + (CAST(SUBSTR(T1.time, 3, 2) AS REAL) * 60) + CAST(SUBSTR(T1.time, 6) AS REAL)\n              ELSE CAST(SUBSTR(T1.time, 2) AS REAL)\n         END AS time_seconds\n  FROM results AS T1\n  INNER JOIN races AS T2 ON T1.raceId = T2.raceId\n  WHERE T2.name = 'Australian Grand Prix' AND T1.time IS NOT NULL AND T2.year = 2008\n),\nchampion_time AS (\n  SELECT time_seconds FROM time_in_seconds WHERE positionOrder = 1\n),\nlast_driver_incremental AS (\n  SELECT time_seconds FROM time_in_seconds WHERE positionOrder = (SELECT MAX(positionOrder) FROM time_in_seconds)\n)\nSELECT (CAST((SELECT time_seconds FROM last_driver_incremental) AS REAL) * 100) /\n       (SELECT time_seconds + (SELECT time_seconds FROM last_driver_incremental) FROM champion_time);",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 952,
+    "db_id": "formula_1",
+    "question": "Which constructors have been ranked 1?",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T2.name FROM results AS T1 INNER JOIN constructors AS T2 on T1.constructorId = T2.constructorId WHERE T1.rank = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 953,
+    "db_id": "formula_1",
+    "question": "How many French constructors have a lap number of over 50?",
+    "evidence": "lap numbers of over 50 refers to laps > 50;",
+    "SQL": "SELECT COUNT(DISTINCT T2.constructorId) FROM results AS T1 INNER JOIN constructors AS T2 on T1.constructorId = T2.constructorId WHERE T1.laps > 50 AND T2.nationality = 'French'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 954,
+    "db_id": "formula_1",
+    "question": "Please calculate the race completion percentage of Japanese drivers from 2007 to 2009.",
+    "evidence": "from 2007 to 2009 refers to year between 2007 and 2009; race completion refers to time is not null; percentage = Divide(COUNT(DriverID where time is not null and year between 2007 and 2009),Count (DriverID where year between 2007 and 2009))*100; ",
+    "SQL": "SELECT CAST(SUM(IIF(T1.time IS NOT NULL, 1, 0)) AS REAL) * 100 / COUNT(T1.raceId) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN drivers AS T3 on T1.driverId = T3.driverId WHERE T3.nationality = 'Japanese' AND T2.year BETWEEN 2007 AND 2009",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 955,
+    "db_id": "formula_1",
+    "question": "What is the average time in seconds of champion for each year, before year 1975?",
+    "evidence": "only champion's finished time is represented by 'HH:MM:SS.mmm'; finished the game refers to time is not null; before year 1975 refers to year < 1975;",
+    "SQL": "WITH champion_times AS ( SELECT T2.year, CASE WHEN INSTR(T1.time, ':') = 2 THEN CAST(SUBSTR(T1.time, 1, 1) AS REAL) * 3600 + CAST(SUBSTR(T1.time, 3, 2) AS REAL) * 60 + CAST(SUBSTR(T1.time, 6, 2) AS REAL) + CAST(SUBSTR(T1.time, 9) AS REAL) / 1000 WHEN INSTR(T1.time, ':') = 3 THEN CAST(SUBSTR(T1.time, 1, 2) AS REAL) * 3600 + CAST(SUBSTR(T1.time, 4, 2) AS REAL) * 60 + CAST(SUBSTR(T1.time, 7, 2) AS REAL) + CAST(SUBSTR(T1.time, 10) AS REAL) / 1000 END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.positionOrder = 1 AND T1.time IS NOT NULL AND T2.year < 1975 ) SELECT year, AVG(time_seconds) FROM champion_times GROUP BY year HAVING AVG(time_seconds) IS NOT NULL",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 957,
+    "db_id": "formula_1",
+    "question": "How many Italian drivers haven't finished the race?",
+    "evidence": "haven't finished the race refers to time is null;",
+    "SQL": "SELECT COUNT(DISTINCT T1.driverId) FROM results AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T2.nationality = 'Italian' AND T1.time IS NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 959,
+    "db_id": "formula_1",
+    "question": "Across all 2009 races, what was the lap number on which the race winner set the fastest lap time?",
+    "evidence": "Here, “champion” means the race winner; take the minimum of winners’ fastest lap times across 2009 and return that lap number.",
+    "SQL": "SELECT T1.fastestLap\nFROM results AS T1\nJOIN races AS T2 ON T1.raceId = T2.raceId\nWHERE T2.year = 2009\n  AND T1.positionOrder = 1\n  AND T1.fastestLapTime IS NOT NULL\nORDER BY T1.fastestLapTime ASC, T1.raceId ASC\nLIMIT 1;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 973,
+    "db_id": "formula_1",
+    "question": "List out top 10 Spanish drivers who were born before 1982 and have the latest lap time.",
+    "evidence": "born before 1982 refers to year(dob) < 1982; latest lap time refers to Max(time);",
+    "SQL": "SELECT T2.driverId FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T2.nationality = 'Spanish' AND STRFTIME('%Y', T2.dob) < '1982' ORDER BY T1.time DESC LIMIT 10",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 977,
+    "db_id": "formula_1",
+    "question": "From race no. 50 to 100, how many finishers have been disqualified?",
+    "evidence": "disqualified refers to statusID = 2, finisher refers to time! = null; race no. refers to raceId; raceId > 50 and raceId < 100;",
+    "SQL": "SELECT SUM(IIF(time IS NOT NULL, 1, 0)) FROM results WHERE statusId = 2 AND raceID < 100 AND raceId > 50",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 979,
+    "db_id": "formula_1",
+    "question": "What race number has the most finishers?",
+    "evidence": "finisher refers to time is not null;",
+    "SQL": "SELECT raceId \nFROM results \nGROUP BY raceId \nORDER BY COUNT(time) DESC \nLIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 980,
+    "db_id": "formula_1",
+    "question": "List the reference name of the drivers who passed the second qualifying lap during race no. 23. Indicate their nationality and birthday.",
+    "evidence": "birthday refers to dob; reference name of drivers refers to driverRef; race no. refers to raceId; passed the second qualifying lap means the driver completed q2",
+    "SQL": "SELECT T2.driverRef, T2.nationality, T2.dob FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T1.raceId = 23 AND T1.q2 IS NOT NULL",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 983,
+    "db_id": "formula_1",
+    "question": "Which of the Italian constructor got the highest point to date? Give its introduction website?",
+    "evidence": "introduction website refers to url; Italian is a nationality",
+    "SQL": "SELECT T1.url FROM constructors AS T1 INNER JOIN constructorStandings AS T2 on T1.constructorId = T2.constructorId WHERE T1.nationality = 'Italian' ORDER BY T2.points DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 990,
+    "db_id": "formula_1",
+    "question": "What is the constructor reference name of the champion in the 2009 Singapore Grand Prix? Please give its website.",
+    "evidence": "the time of the champion shows in the format of \"minutes: seconds.millionsecond\" in which Max(time); constructor reference name refers to constructorRef; website refers to url",
+    "SQL": "SELECT T3.constructorRef, T3.url FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN constructors AS T3 on T1.constructorId = T3.constructorId WHERE T2.name = 'Singapore Grand Prix' AND T2.year = 2009 AND T1.time LIKE '_:%:__.___'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 994,
+    "db_id": "formula_1",
+    "question": "Which constructor scored most points from Monaco Grand Prix between 1980 and 2010? List the score, name and nationality of this team.",
+    "evidence": "Monaco Grand Priz refers to the race; race in year between 1980 and 2010",
+    "SQL": "SELECT SUM(T1.points), T2.name, T2.nationality FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId INNER JOIN races AS T3 ON T3.raceid = T1.raceid WHERE T3.name = 'Monaco Grand Prix' AND T3.year BETWEEN 1980 AND 2010 GROUP BY T2.name ORDER BY SUM(T1.points) DESC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 995,
+    "db_id": "formula_1",
+    "question": "What is the average score of Lewis Hamilton among all the Turkish Grand Prix?",
+    "evidence": "Average score = AVG(points)",
+    "SQL": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton' AND T3.name = 'Turkish Grand Prix'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 996,
+    "db_id": "formula_1",
+    "question": "What is the annual average number of races held during the first 10 years of the 21st century?",
+    "evidence": "first 10 years of the 21st century should be '2000-01-01' till '2009-12-31'",
+    "SQL": "SELECT CAST(COUNT(*) AS REAL) / 10 AS annual_average \nFROM races \nWHERE year BETWEEN 2000 AND 2009 \nAND year IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1000,
+    "db_id": "formula_1",
+    "question": "Which racetrack hosted the most recent race? Indicate the full location.",
+    "evidence": "Full location includes both city/location and country; the most recent race is the one with the latest date.",
+    "SQL": "SELECT (c.location || ', ' || c.country) AS full_location\nFROM circuits AS c\nINNER JOIN races AS r ON c.circuitId = r.circuitId\nORDER BY r.date DESC, r.raceId DESC\nLIMIT 1;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1001,
+    "db_id": "formula_1",
+    "question": "What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?",
+    "evidence": "Ranked 1st in the 3rd qualifying race refer to MIN(q3); 2008 is the year of race; full name of racer = forename, surname",
+    "SQL": "SELECT T2.forename, T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE q3 IS NOT NULL AND T3.year = 2008 AND T3.circuitId IN ( SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit' ) ORDER BY CAST(SUBSTR(q3, 1, INSTR(q3, ':') - 1) AS INTEGER) * 60 + CAST(SUBSTR(q3, INSTR(q3, ':') + 1, INSTR(q3, '.') - INSTR(q3, ':') - 1) AS REAL) + CAST(SUBSTR(q3, INSTR(q3, '.') + 1) AS REAL) / 1000 ASC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1002,
+    "db_id": "formula_1",
+    "question": "As of the present, what is the full name of the youngest racer? Indicate her nationality and the name of the race to which he/she first joined.",
+    "evidence": "full name refers to forename+surname; Youngest racer = MAX(dob)",
+    "SQL": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T2.raceId = T3.raceId ORDER BY JULIANDAY(T1.dob) DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1003,
+    "db_id": "formula_1",
+    "question": "How many accidents did the driver who had the highest number accidents in the Canadian Grand Prix have?",
+    "evidence": "number of accidents refers to the number where statusid = 3; Canadian Grand Prix refers to the race of name\n",
+    "SQL": "SELECT COUNT(T1.driverId) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN status AS T3 on T1.statusId = T3.statusId WHERE T3.statusId = 3 AND T2.name = 'Canadian Grand Prix' GROUP BY T1.driverId ORDER BY COUNT(T1.driverId) DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1009,
+    "db_id": "formula_1",
+    "question": "Please list the time each driver spent at the pit stop during the 2011 Australian Grand Prix.",
+    "evidence": "time spent at pit stop refers to duration",
+    "SQL": "SELECT T3.forename,T3.surname,T1.Duration FROM pitStops AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN drivers as T3 on T1.driverId=T3.driverId WHERE T2.year = 2011 AND T2.name = 'Australian Grand Prix'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1012,
+    "db_id": "formula_1",
+    "question": "What was the position of the circuits during Lewis Hamilton's fastest lap in a Formula_1 race?",
+    "evidence": "fastest lap refers to MIN(time)",
+    "SQL": "SELECT T1.position\nFROM lapTimes AS T1\nINNER JOIN drivers AS T2 ON T1.driverId = T2.driverId\nWHERE T2.forename = 'Lewis' AND T2.surname = 'Hamilton'\nORDER BY T1.time ASC\nLIMIT 1;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1013,
+    "db_id": "formula_1",
+    "question": "What is the lap record for the Austrian Grand Prix Circuit?",
+    "evidence": "lap record means the fastest time recorded which refers to time",
+    "SQL": "WITH fastest_lap_times AS ( SELECT T1.raceId, T1.fastestLapTime FROM results AS T1 WHERE T1.FastestLapTime IS NOT NULL) SELECT MIN(fastest_lap_times.fastestLapTime) as lap_record FROM fastest_lap_times INNER JOIN races AS T2 on fastest_lap_times.raceId = T2.raceId INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId WHERE T2.name = 'Austrian Grand Prix'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1014,
+    "db_id": "formula_1",
+    "question": "Please list the lap records for the circuits in Italy.",
+    "evidence": "A circuit’s lap record is the fastest lap time recorded at that circuit.",
+    "SQL": "WITH per AS (\n  SELECT c.name AS circuit_name,\n         res.fastestLapTime,\n         (CAST(SUBSTR(res.fastestLapTime, 1, INSTR(res.fastestLapTime, ':') - 1) AS REAL) * 60)\n         + CAST(SUBSTR(res.fastestLapTime, INSTR(res.fastestLapTime, ':') + 1,\n                        INSTR(res.fastestLapTime, '.') - INSTR(res.fastestLapTime, ':') - 1) AS REAL)\n         + CAST(SUBSTR(res.fastestLapTime, INSTR(res.fastestLapTime, '.') + 1) AS REAL) / 1000.0 AS secs\n  FROM results AS res\n  JOIN races AS r ON res.raceId = r.raceId\n  JOIN circuits AS c ON r.circuitId = c.circuitId\n  WHERE c.country = 'Italy' AND res.fastestLapTime IS NOT NULL\n), min_per AS (\n  SELECT circuit_name, MIN(secs) AS min_secs\n  FROM per\n  GROUP BY circuit_name\n)\nSELECT p.circuit_name, p.fastestLapTime AS lap_record\nFROM per AS p\nJOIN min_per AS m\n  ON p.circuit_name = m.circuit_name AND p.secs = m.min_secs\nORDER BY p.circuit_name ASC;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1015,
+    "db_id": "formula_1",
+    "question": "In which Formula_1 race was the lap record for the Austrian Grand Prix Circuit set?",
+    "evidence": "lap record means the fastest time recorded which refers to time",
+    "SQL": "WITH fastest_lap_times AS ( SELECT T1.raceId, T1.FastestLapTime, (CAST(SUBSTR(T1.FastestLapTime, 1, INSTR(T1.FastestLapTime, ':') - 1) AS REAL) * 60) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, ':') + 1, INSTR(T1.FastestLapTime, '.') - INSTR(T1.FastestLapTime, ':') - 1) AS REAL)) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, '.') + 1) AS REAL) / 1000) as time_in_seconds FROM results AS T1 WHERE T1.FastestLapTime IS NOT NULL ) SELECT T2.name FROM races AS T2 INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId INNER JOIN results AS T1 on T2.raceId = T1.raceId INNER JOIN ( SELECT MIN(fastest_lap_times.time_in_seconds) as min_time_in_seconds FROM fastest_lap_times INNER JOIN races AS T2 on fastest_lap_times.raceId = T2.raceId INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId WHERE T2.name = 'Austrian Grand Prix') AS T4 ON (CAST(SUBSTR(T1.FastestLapTime, 1, INSTR(T1.FastestLapTime, ':') - 1) AS REAL) * 60) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, ':') + 1, INSTR(T1.FastestLapTime, '.') - INSTR(T1.FastestLapTime, ':') - 1) AS REAL)) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, '.') + 1) AS REAL) / 1000) = T4.min_time_in_seconds WHERE T2.name = 'Austrian Grand Prix'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1016,
+    "db_id": "formula_1",
+    "question": "In the race a driver set the lap record for the Austrian Grand Prix Circuit, how long did he spent at the pit stop at that same race?",
+    "evidence": "lap record means the fastest time recorded which refers to time, how long spent at pitstop refers to duration",
+    "SQL": "WITH fastest_lap_times AS ( SELECT T1.raceId, T1.driverId, T1.FastestLapTime, (CAST(SUBSTR(T1.FastestLapTime, 1, INSTR(T1.FastestLapTime, ':') - 1) AS REAL) * 60) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, ':') + 1, INSTR(T1.FastestLapTime, '.') - INSTR(T1.FastestLapTime, ':') - 1) AS REAL)) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, '.') + 1) AS REAL) / 1000) as time_in_seconds FROM results AS T1 WHERE T1.FastestLapTime IS NOT NULL), lap_record_race AS ( SELECT T1.raceId, T1.driverId FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId INNER JOIN ( SELECT MIN(fastest_lap_times.time_in_seconds) as min_time_in_seconds FROM fastest_lap_times INNER JOIN races AS T2 on fastest_lap_times.raceId = T2.raceId INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId WHERE T2.name = 'Austrian Grand Prix') AS T4 ON (CAST(SUBSTR(T1.FastestLapTime, 1, INSTR(T1.FastestLapTime, ':') - 1) AS REAL) * 60) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, ':') + 1, INSTR(T1.FastestLapTime, '.') - INSTR(T1.FastestLapTime, ':') - 1) AS REAL)) + (CAST(SUBSTR(T1.FastestLapTime, INSTR(T1.FastestLapTime, '.') + 1) AS REAL) / 1000) = T4.min_time_in_seconds WHERE T2.name = 'Austrian Grand Prix') SELECT T4.duration FROM lap_record_race INNER JOIN pitStops AS T4 on lap_record_race.raceId = T4.raceId AND lap_record_race.driverId = T4.driverId",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1029,
+    "db_id": "european_football_2",
+    "question": "What are the speeds at which attacks are put together for the top 4 teams with the highest build Up Play Speed?",
+    "evidence": "speeds at which attacks are put together refers to buildUpPlaySpeed;highest build up play speed refers to MAX(buildUpPlaySpeed)",
+    "SQL": "SELECT t1.buildUpPlaySpeed FROM Team_Attributes AS t1 INNER JOIN Team AS t2 ON t1.team_api_id = t2.team_api_id ORDER BY t1.buildUpPlaySpeed DESC, t1.team_api_id ASC LIMIT 4",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1033,
+    "db_id": "european_football_2",
+    "question": "What is the average height of players born between 1990 and 1995?",
+    "evidence": "average height = DIVIDE(SUM(height), COUNT(id)); players born between 1990 and 1995 refers to birthday > = '1990-01-01 00:00:00' AND birthday < '1996-01-01 00:00:00';",
+    "SQL": "SELECT SUM(height) / COUNT(id) FROM Player WHERE SUBSTR(birthday, 1, 4) BETWEEN '1990' AND '1995'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1041,
+    "db_id": "european_football_2",
+    "question": "For the teams with normal build-up play dribbling class in 2014, List the names of the teams with less than average chance creation passing, in descending order of chance creation passing.",
+    "evidence": "normal build-up play dribbling class refers to buildUpPlayDribblingClass = 'Normal'; in 2014 refers to SUBSTR(date, 1, 4) = '2014'； names of the teams refers to team_long_name; less than average chance creation passing = DIVIDE(SUM(chanceCreationPassing), COUNT(id)) > chanceCreationPassing;",
+    "SQL": "SELECT t3.team_long_name FROM Team AS t3 INNER JOIN Team_Attributes AS t4 ON t3.team_api_id = t4.team_api_id WHERE t4.buildUpPlayDribblingClass = 'Normal' AND t4.chanceCreationPassing < ( SELECT CAST(SUM(t2.chanceCreationPassing) AS REAL) / COUNT(t1.id) FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlayDribblingClass = 'Normal' AND SUBSTR(t2.`date`, 1, 4) = '2014') ORDER BY t4.chanceCreationPassing DESC",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1046,
+    "db_id": "european_football_2",
+    "question": "What is the ADO Den Haag team freedom of movement in the 1st two thirds of the pitch?",
+    "evidence": "ADO Den Haag refers to team_long_name = 'ADO Den Haag'; freedom of movement in the 1st two thirds of the pitch refers to buildUpPlayPositioningClass;",
+    "SQL": "SELECT DISTINCT t2.buildUpPlayPositioningClass FROM Team AS t1 INNER JOIN Team_attributes AS t2 ON t1.team_fifa_api_id = t2.team_fifa_api_id WHERE t1.team_long_name = 'ADO Den Haag'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1049,
+    "db_id": "european_football_2",
+    "question": "How many matches in the 2015/2016 season were held in Scotland Premier League?",
+    "evidence": "Scotland Premier League refers to League.name = 'Scotland Premier League';",
+    "SQL": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2015/2016' AND t1.name = 'Scotland Premier League'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1064,
+    "db_id": "european_football_2",
+    "question": "List out of players whose preferred foot is left.",
+    "evidence": "preferred_foot = 'left';",
+    "SQL": "SELECT DISTINCT t1.id, t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.preferred_foot = 'left'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1081,
+    "db_id": "european_football_2",
+    "question": "Which country is the Belgium Jupiler League from?",
+    "evidence": "Belgium Jupiler League refers to League.name = 'Belgium Jupiler League';",
+    "SQL": "SELECT t1.name FROM Country AS t1 INNER JOIN League AS t2 ON t1.id = t2.country_id WHERE t2.name = 'Belgium Jupiler League'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1084,
+    "db_id": "european_football_2",
+    "question": "Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?",
+    "evidence": "players born before the year 1986 refers to strftime('%Y', birthday)<'1986'; players who would remain in his position and defense while the team attacked refers to defensive_work_rate = 'high'; Should consider DISTINCT in the final result;",
+    "SQL": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1097,
+    "db_id": "european_football_2",
+    "question": "What is Aaron Lennox's total crossing score?",
+    "evidence": "Aaron Lennox's refers to T2.player_name = 'Aaron Lennox'; total crossing score refers to SUM(crossing)",
+    "SQL": "SELECT SUM(t2.crossing) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Lennox'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1098,
+    "db_id": "european_football_2",
+    "question": "What is Ajax's highest chance creation passing score and what is it classified as?",
+    "evidence": "Ajax's refers to team_long_name = 'Ajax'; chance creation passing score refers to MAX(chanceCreationPassing); classified refer to chanceCreationPassingClass",
+    "SQL": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1104,
+    "db_id": "european_football_2",
+    "question": "What was the potiential for Francesco Parravicini on 2010/8/30?",
+    "evidence": "Francesco Parravicini refers to player_name = 'Francesco Parravicini'; on 2010/8/30 refers to date = '2010-08-30 00:00:00'",
+    "SQL": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2010-08-30' AND t1.player_name = 'Francesco Parravicini'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1105,
+    "db_id": "european_football_2",
+    "question": "How was Francesco Migliore's attacking work rate on 2015/5/1?",
+    "evidence": "Francesco Migliore refers to player_name = 'Francesco Migliore'; on 2015/5/1 refers to date LIKE '2015-05-01%';",
+    "SQL": "SELECT t2.attacking_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.`date` LIKE '2015-05-01%' AND t1.player_name = 'Francesco Migliore'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1108,
+    "db_id": "european_football_2",
+    "question": "What was the build up play speed class for \"Willem II\" on 2011/2/22?",
+    "evidence": "\"Willem II\" refers to team_long_name = 'Willem II'; on 2011/2/22 refers to date = '2012-02-22'",
+    "SQL": "SELECT t2.buildUpPlaySpeedClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Willem II' AND SUBSTR(t2.`date`, 1, 10) = '2011-02-22'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1109,
+    "db_id": "european_football_2",
+    "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?",
+    "evidence": "\"LEI\" refers to team_short_name = 'LEI'; on 2015/9/10 refers to  date = '2015-09-10 00:00:00'",
+    "SQL": "SELECT t2.buildUpPlayDribblingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'LEI' \n  AND t2.`date` >= '2015-09-10 00:00:00' \n  AND t2.`date` < '2015-09-11 00:00:00'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1110,
+    "db_id": "european_football_2",
+    "question": "Tell the build Up play passing class for \"FC Lorient\" on 2010/2/22.",
+    "evidence": "\"FC Lorient\" refers to team_long_name = 'FC Lorient'; on 2010/2/22 refers to date LIKE '2010-02-22%';",
+    "SQL": "SELECT t2.buildUpPlayPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'FC Lorient' AND t2.`date` LIKE '2010-02-22%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1111,
+    "db_id": "european_football_2",
+    "question": "State the chance creation passing class for \"PEC Zwolle\" on 2013/9/20.",
+    "evidence": "\"PEC Zwolle\" refers to team_long_name = 'PEC Zwolle'; on 2013/9/20 refers to date = '2013-09-20 00:00:00'",
+    "SQL": "SELECT t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'PEC Zwolle' AND SUBSTR(t2.`date`, 1, 10) = '2013-09-20'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1113,
+    "db_id": "european_football_2",
+    "question": "For the team \"Hannover 96\", what was its defence aggression class on 2015/9/10?",
+    "evidence": "\"Hannover 96\" refers to team_long_name = 'Hannover 96'; on 2015/9/10 refers to date LIKE '2015-09-10%';",
+    "SQL": "SELECT t2.defenceAggressionClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_long_name = 'Hannover 96' \nAND t2.`date` LIKE '2015-09-10%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1116,
+    "db_id": "european_football_2",
+    "question": "List down the tallest players' name.",
+    "evidence": "tallest refers to rank based on the height in descending order; Most tallest players refers to rank = 1 ",
+    "SQL": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1119,
+    "db_id": "european_football_2",
+    "question": "How many home team goal have been scored by Aaron Lennon?",
+    "evidence": "Aaron Lennon refers to player_name = 'Aaron Lennon'",
+    "SQL": "SELECT SUM(t2.home_team_goal) FROM Player AS t1 INNER JOIN match AS t2 ON t1.player_api_id = t2.away_player_9 WHERE t1.player_name = 'Aaron Lennon'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1121,
+    "db_id": "european_football_2",
+    "question": "Calculate the total home team goal scored by home teams whose player 1's age is 30 years old and below.",
+    "evidence": "age are 30 years old and below refers to SUBTRACT(datetime(CURRENT_TIMESTAMP,'localtime'), datetime(birthday) < 31)",
+    "SQL": "SELECT SUM(t2.home_team_goal) FROM Player AS t1 INNER JOIN Match AS t2 ON t1.player_api_id = t2.home_player_1 WHERE datetime(CURRENT_TIMESTAMP, 'localtime') - datetime(T1.birthday) < 31",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1123,
+    "db_id": "european_football_2",
+    "question": "What is the name of players with the highest potential?",
+    "evidence": "highest potential refers to MAX(potential)",
+    "SQL": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id ORDER BY t2.potential DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1126,
+    "db_id": "european_football_2",
+    "question": "State the names of players who played in matches held in Belgium.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT p.player_name\nFROM Country AS c\nJOIN `Match` AS m ON c.id = m.country_id\nJOIN Player AS p ON p.player_api_id IN (\n  m.home_player_1, m.home_player_2, m.home_player_3, m.home_player_4, m.home_player_5,\n  m.home_player_6, m.home_player_7, m.home_player_8, m.home_player_9, m.home_player_10, m.home_player_11,\n  m.away_player_1, m.away_player_2, m.away_player_3, m.away_player_4, m.away_player_5,\n  m.away_player_6, m.away_player_7, m.away_player_8, m.away_player_9, m.away_player_10, m.away_player_11\n)\nWHERE c.name = 'Belgium';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1127,
+    "db_id": "european_football_2",
+    "question": "Locate players with vision scores of 90 and above, state the country of these players.",
+    "evidence": "vision scores of 90 and above refers to vision > 89",
+    "SQL": "SELECT DISTINCT t4.name FROM Player_Attributes AS t1 INNER JOIN Player AS t2 ON t1.player_api_id = t2.player_api_id INNER JOIN Match AS t3 ON t2.player_api_id = t3.home_player_8 INNER JOIN Country AS t4 ON t3.country_id = t4.id WHERE t1.vision > 89",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1128,
+    "db_id": "european_football_2",
+    "question": "Which country has the highest average weight among all players who participated in matches in that country?",
+    "evidence": "Players are associated with countries through the matches they played in that country's league. All 22 players (11 home and 11 away) from each match should be considered.",
+    "SQL": "SELECT T1.name FROM Country AS T1 INNER JOIN Match AS T2 ON T1.id = T2.country_id INNER JOIN Player AS T3 ON T3.player_api_id IN (T2.home_player_1, T2.home_player_2, T2.home_player_3, T2.home_player_4, T2.home_player_5, T2.home_player_6, T2.home_player_7, T2.home_player_8, T2.home_player_9, T2.home_player_10, T2.home_player_11, T2.away_player_1, T2.away_player_2, T2.away_player_3, T2.away_player_4, T2.away_player_5, T2.away_player_6, T2.away_player_7, T2.away_player_8, T2.away_player_9, T2.away_player_10, T2.away_player_11) WHERE T3.weight IS NOT NULL GROUP BY T1.name ORDER BY AVG(T3.weight) DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1132,
+    "db_id": "european_football_2",
+    "question": "Please provide the names of top three football players who are over 180 cm tall in alphabetical order.",
+    "evidence": "over 180 cm tall refers to height > 180; name of football player refers to player_name",
+    "SQL": "SELECT player_name FROM Player WHERE height > 180 ORDER BY player_name LIMIT 3",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1136,
+    "db_id": "european_football_2",
+    "question": "How many players had the highest potential score for crossing that preferred to use their left foots while attacking?",
+    "evidence": "highest potential score for crossing refers to MAX(crossing); preferred to use their left foots while attacking refers to preferred_foot = 'left'",
+    "SQL": "SELECT COUNT(t1.id) FROM Player_Attributes AS t1 WHERE t1.preferred_foot = 'left' AND t1.crossing = ( SELECT MAX(crossing) FROM Player_Attributes)",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1141,
+    "db_id": "european_football_2",
+    "question": "Does the KSV Cercle Brugge team have a slow, balanced or fast speed class?",
+    "evidence": "KSV Cercle Brugge refers to team_long_name = 'KSV Cercle Brugge'; speed class refers to buildUpPlaySpeedClass",
+    "SQL": "SELECT DISTINCT t1.buildUpPlaySpeedClass FROM Team_Attributes AS t1 INNER JOIN Team AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.team_long_name = 'KSV Cercle Brugge'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1154,
+    "db_id": "thrombosis_prediction",
+    "question": "State the sex and birthday of patient ID '163109'. When was the examination taken and what symptom does the patient had.",
+    "evidence": "When was the examination taken refers to `Examination Date`",
+    "SQL": "SELECT T1.SEX, T1.Birthday, T2.`Examination Date`, T2.Symptoms FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T1.ID = 163109",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1157,
+    "db_id": "thrombosis_prediction",
+    "question": "For patients with severe degree of thrombosis, list their ID, sex and disease the patient is diagnosed with.",
+    "evidence": "severe degree of thrombosis refers to thrombosis = 2; disease refers to diagnosis;",
+    "SQL": "SELECT DISTINCT T1.ID, T1.SEX, T1.Diagnosis FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.Thrombosis = 2",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1168,
+    "db_id": "thrombosis_prediction",
+    "question": "The oldest SJS patient's latest medical laboratory work was completed on what date, and what age was the patient when they initially arrived at the hospital?",
+    "evidence": "The larger the birthday value, the younger the person is, and vice versa; 'SJS' refers to diagnosis; (SUBTRACT(year(`First Date`)), year(Birthday)); age of the patients when they initially arrived at the hospital refers to year(Birthday)",
+    "SQL": "SELECT Max(T1.Date) AS LatestLabDate, STRFTIME('%Y', T2.`First Date`) - STRFTIME('%Y', T2.Birthday) AS AgeFirstArrived,T2.Birthday FROM Laboratory AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.ID WHERE T2.ID = (SELECT ID FROM Patient WHERE Diagnosis = 'SJS' AND Birthday IS NOT NULL ORDER BY Birthday ASC LIMIT 1)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1181,
+    "db_id": "thrombosis_prediction",
+    "question": "For the patient who got the laboratory test of uric acid level as 8.4 on 1991-10-21, how old was he/she at that time?",
+    "evidence": "how old at that time refers to SUBTRACT(year(test date), year(Birthday)); uric acid level as 8.4 refers to UA = '8.4'; 1991/10/21 refers to Date = '1991-10-21'",
+    "SQL": "SELECT STRFTIME('%Y', T2.`Date`) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.UA = 8.4 AND T2.`Date` = '1991-10-21'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1184,
+    "db_id": "thrombosis_prediction",
+    "question": "For the patient whose birthday was 1959/3/1, what symptoms did he/she have during the examination on 1993/9/27?",
+    "evidence": "",
+    "SQL": "SELECT T2.Symptoms FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T1.Birthday = '1959-03-01' AND T2.`Examination Date` = '1993-09-27'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1198,
+    "db_id": "thrombosis_prediction",
+    "question": "How many female patients were given an APS diagnosis?",
+    "evidence": "female refers to SEX = 'F'; APS diagnosis refers to Diagnosis='APS'",
+    "SQL": "SELECT COUNT(ID) FROM Patient WHERE SEX = 'F' AND Diagnosis = 'APS'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1204,
+    "db_id": "thrombosis_prediction",
+    "question": "How long did it take after patient number 821298 arrived at the hospital for the first time before her first evaluation began?",
+    "evidence": "MIN(JULIANDAY(`Examination Date`) - JULIANDAY(`First Date`)",
+    "SQL": "SELECT MIN(JULIANDAY(T3.`Examination Date`)) - JULIANDAY(T1.`First Date`) FROM Patient AS T1 INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T1.ID = 821298",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1208,
+    "db_id": "thrombosis_prediction",
+    "question": "Provide IDs for male patients with ALT glutamic pylvic transaminase (GPT) that have history of ALT glutamic pylvic transaminase (GPT) exceed the normal range.",
+    "evidence": "male refers to SEX = 'M'; ALT glutamic pylvic transaminase (GPT) exceed the normal range refers to GPT > = 60",
+    "SQL": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'M' AND T2.GPT >= 60",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1212,
+    "db_id": "thrombosis_prediction",
+    "question": "For patients with alkaliphophatase (ALP) within normal range, were they treated as inpatient or outpatient?",
+    "evidence": "alkaliphophatase (ALP) within normal range refers to ALP < 300; inpatient refers to admission = '+'; outpatient refers to admission = '-'",
+    "SQL": "SELECT T1.Admission FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.ALP < 300",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1213,
+    "db_id": "thrombosis_prediction",
+    "question": "Name the ID of the patient who is born on the April 1st, 1982. Is his/her alkaliphophatase (ALP) within normal range?",
+    "evidence": "alkaliphophatase (ALP) within normal range refers to ALP < 300",
+    "SQL": "SELECT T1.ID , CASE WHEN T2.ALP < 300 THEN 'normal' ELSE 'abNormal' END FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.Birthday = '1982-04-01'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1219,
+    "db_id": "thrombosis_prediction",
+    "question": "For all patients with normal uric acid (UA), what is the average UA index based on their latest laboratory examination result?",
+    "evidence": "uric acid (UA) with normal range refers to UA < 8.0 and SEX = 'M' or UA < 6.5 and SEX = 'F'; average UA index refers to AVG(UA)",
+    "SQL": "SELECT AVG(T2.UA) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.UA < 6.5 AND T1.SEX = 'F') OR (T2.UA < 8.0 AND T1.SEX = 'M') AND T2.Date = ( SELECT MAX(Date) FROM Laboratory )",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1243,
+    "db_id": "thrombosis_prediction",
+    "question": "For all patients who are older than 55 years old, what is the percentage of female who has abnormal prothrombin time (PT)?",
+    "evidence": "older than 55 years old = SUBTRACT(year(current_timestamp), year(Birthday)) > 55; abnormal prothrombin time (PT) refers to PT > = 14; percentage = DIVIDE(SUM(PT > = 14 AND SEX = 'F'), SUM(PT > = 14)) * 100; female refers to sex = 'F'; ",
+    "SQL": "SELECT \n    CAST(COUNT(DISTINCT CASE WHEN T2.PT >= 14 AND T1.SEX = 'F' THEN T1.ID END) AS REAL)\n    / COUNT(DISTINCT CASE WHEN T2.PT >= 14 THEN T1.ID END)\n    * 100 AS abnormal_pt_female_percentage\nFROM Patient AS T1\nINNER JOIN Laboratory AS T2 ON T1.ID = T2.ID\nWHERE STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) > 55;",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1258,
+    "db_id": "thrombosis_prediction",
+    "question": "How many patients with a normal Rhuematoid Factor has a positive measure of degree of coagulation?",
+    "evidence": "normal Rhuematoid Factor refers TO RA IN('-', '+-'); positive measure of degree of coagulation refers to KCT = '+'; Should compute the number of distinct ones",
+    "SQL": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.ID = T2.ID WHERE (T2.RA = '-' OR T2.RA = '+-') AND T3.KCT = '+'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1259,
+    "db_id": "thrombosis_prediction",
+    "question": "Please list the diseases of the patients born after 1985-1-1 and have a normal Rhuematoid Factor.",
+    "evidence": "diseases refers to Diagnosis; born after 1985/1/1 refers to YEAR(Birthday) > = 1985; normal Rhuematoid Factor refers to RA IN('-', '+-');",
+    "SQL": "SELECT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.RA = '-' OR T2.RA = '+-') AND T1.Birthday > '1985-01-01'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1263,
+    "db_id": "thrombosis_prediction",
+    "question": "Among the patients whose level of Hematoclit isn't normal, which patient has the highest anti-Cardiolipin antibody concentration? Please list his or her ID.",
+    "evidence": "Hematoclit is normal refers to 29 < N < 52; highest anti-Cardiolipin antibody concentration refers to MAX(`aCL IgA`);",
+    "SQL": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID INNER JOIN Laboratory AS T3 on T1.ID = T3.ID WHERE (T3.HCT >= 52 OR T3.HCT <= 29) ORDER BY T2.`aCL IgA` DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1276,
+    "db_id": "thrombosis_prediction",
+    "question": "For the patients who have an abnormal level of anti-DNA, please list the diseases they are diagnosed with.",
+    "evidence": "abnormal level of anti-DNA refers to DNA >= 8; diseases refers to Diagnosis;",
+    "SQL": "SELECT DISTINCT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.DNA >= 8",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1284,
+    "db_id": "thrombosis_prediction",
+    "question": "For the patient with the highest lactate dehydrogenase in the normal range, when was his or her data first recorded?",
+    "evidence": "highest lactate dehydrogenase in the normal range refers to MAX(LDH < 500); when the data first recorded refers to MIN(First Date);",
+    "SQL": "SELECT T1.`First Date` FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH < 500 ORDER BY T2.LDH DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1311,
+    "db_id": "thrombosis_prediction",
+    "question": "How many patients with severe thrombosis have a normal prothrombin time?",
+    "evidence": "severe thrombosis refers to Thrombosis = 2 or 1; normal prothrombin time refers to PT < 14;",
+    "SQL": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.PT < 14 AND T3.Thrombosis < 3 AND T3.Thrombosis > 0",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1318,
+    "db_id": "student_club",
+    "question": "What is the event that has the highest attendance of the students from the Student_Club?",
+    "evidence": "highest attendance refers to the event with the most attendees",
+    "SQL": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event GROUP BY T1.event_name ORDER BY COUNT(T2.link_to_event) DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1336,
+    "db_id": "student_club",
+    "question": "What department offers the major that Pierce and Guidi took?",
+    "evidence": "",
+    "SQL": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.last_name = 'Pierce' OR T1.last_name = 'Guidi'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1340,
+    "db_id": "student_club",
+    "question": "Calculate the difference of the total amount spent in all events by the Student_Club in year 2019 and 2020.",
+    "evidence": "The first 4 strings of the event_date values in the event table can represent year; The difference of the total amount spent = SUBTRACT(spent where YEAR(event_date) = 2019, spent where YEAR(event_date) = 2020)",
+    "SQL": "SELECT SUM(CASE WHEN SUBSTR(T1.event_date, 1, 4) = '2019' THEN T2.spent ELSE 0 END) - SUM(CASE WHEN SUBSTR(T1.event_date, 1, 4) = '2020' THEN T2.spent ELSE 0 END) AS num FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1342,
+    "db_id": "student_club",
+    "question": "What was the cost for the \"Posters\" on 2019/9/4?",
+    "evidence": "'Poster' is an event description; on 2019/9/14 refers to event_date = '2019-09-04'",
+    "SQL": "SELECT cost FROM expense WHERE expense_description = 'Posters' AND expense_date = '2019-09-04'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1354,
+    "db_id": "student_club",
+    "question": "State the major name for the Vice President of the club.",
+    "evidence": "'Vice President' is a position of Student Club",
+    "SQL": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'Vice President'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1377,
+    "db_id": "student_club",
+    "question": "How many student have the position of president?",
+    "evidence": "'President' is a position of Student Club",
+    "SQL": "SELECT COUNT(member_id) FROM member WHERE position = 'President'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1433,
+    "db_id": "student_club",
+    "question": "Which counties have zip codes with post office boxes?",
+    "evidence": "zip codes that have post office boxes refers to type = 'PO Box'",
+    "SQL": "SELECT DISTINCT county FROM zip_code WHERE type = 'PO Box' AND county IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1437,
+    "db_id": "student_club",
+    "question": "Which members who were approved from 1/10/2019 to 11/19/2019? Please identify the member who attended the event and the link to their event.",
+    "evidence": "approved from 1/10/2019 to 11/19/2019 refers to approved = 'true' and expense_date BETWEEN '2019-01-10' and '2019-11-19'",
+    "SQL": "SELECT DISTINCT T1.link_to_member, T3.link_to_event FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member WHERE date(SUBSTR(T1.expense_date, 1, 10)) BETWEEN '2019-01-10' AND '2019-11-19' AND T1.approved = 'true'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1441,
+    "db_id": "student_club",
+    "question": "How many members have education major in the College of Education & Human Services?",
+    "evidence": "'education' is the major name; 'Member' is a position of club;",
+    "SQL": "SELECT COUNT(T1.member_id) FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Member' AND T2.major_name LIKE '%Education%' AND T2.college = 'College of Education & Human Services'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1464,
+    "db_id": "student_club",
+    "question": "Write the full names of students who received funds on the date of 9/9/2019 and include the amount received.",
+    "evidence": "full name refers to first_name, last_name, amount of funds received refers to amount, received funds on date refers to date_received",
+    "SQL": "SELECT DISTINCT T1.first_name, T1.last_name, T2.amount \nFROM member AS T1 \nINNER JOIN income AS T2 ON T2.link_to_member = T1.member_id \nWHERE T2.date_received = '2019-09-09'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1479,
+    "db_id": "debit_card_specializing",
+    "question": "Which year recorded the most consumption of gas paid in CZK?",
+    "evidence": "The first 4 strings of the Date values in the yearmonth table can represent year.",
+    "SQL": "SELECT SUBSTR(T2.Date, 1, 4) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' GROUP BY SUBSTR(T2.Date, 1, 4) ORDER BY SUM(T2.Consumption) DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1498,
+    "db_id": "debit_card_specializing",
+    "question": "What is the highest monthly consumption in the year 2012?",
+    "evidence": "Year and month are stored in YYYYMM format.",
+    "SQL": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1",
+    "difficulty": "simple"
+  }
+]

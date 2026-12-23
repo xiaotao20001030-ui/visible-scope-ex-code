@@ -1,0 +1,8 @@
+scored qwen2_5_coder_1_5b/oracle: 723/1034
+scored qwen2_5_coder_1_5b/add5: 655/1034
+scored qwen2_5_coder_1_5b/add10: 644/1034
+scored qwen2_5_coder_1_5b/add20: 622/1034
+scored qwen2_5_coder_1_5b/add50: 614/1034
+scored qwen2_5_coder_1_5b/drop1: 437/1034
+scored qwen2_5_coder_1_5b/drop2: 323/1034
+scored qwen2_5_coder_1_5b/drop4: 279/1034

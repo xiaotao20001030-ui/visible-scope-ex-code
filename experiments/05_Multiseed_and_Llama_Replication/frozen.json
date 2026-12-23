@@ -1,0 +1,11 @@
+{
+  "model_key": "llama3_2_3b",
+  "model_path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct",
+  "generation_seed": 20261019,
+  "inputs_sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/k_candidates.jsonl": "881a6e91d6a626d1684f03606cd3764e9c7d00a38b7030424d052ab7022b2770",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/dose.jsonl": "ab83cdf385ed1b740ac9d78d8cca3b2d26c652f3a352f6cb8202c5c1d1316870",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/reviewer_followup_20261110/PROTOCOL.md": "933013d6be60c880da761b801fb45c13f002cd002c8b60fd2af99d03052cb959",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/reviewer_followup_20261110/llama_experiment.py": "0c66b4d91e4d36a93de5ce83c5842b4ae925c0f11a71f552ad42c3bc8c21e4ab"
+  }
+}

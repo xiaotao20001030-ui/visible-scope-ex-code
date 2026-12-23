@@ -1,0 +1,11 @@
+bird/qwen3_0_6b: saved=7670 pending=0
+spider/qwen3_0_6b: saved=9306 pending=0
+official Spider qwen3_0_6b/oracle_order_s1: 418/1034
+official Spider qwen3_0_6b/oracle_order_s2: 405/1034
+official Spider qwen3_0_6b/oracle_order_s3: 416/1034
+official Spider qwen3_0_6b/add5_order_s1: 373/1034
+official Spider qwen3_0_6b/add5_order_s2: 377/1034
+official Spider qwen3_0_6b/add5_order_s3: 371/1034
+official Spider qwen3_0_6b/drop1_order_s1: 185/1034
+official Spider qwen3_0_6b/drop1_order_s2: 188/1034
+official Spider qwen3_0_6b/drop1_order_s3: 183/1034

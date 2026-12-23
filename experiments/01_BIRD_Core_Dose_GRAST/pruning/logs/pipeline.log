@@ -1,0 +1,151 @@
+{
+  "sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/k_candidates.jsonl": "881a6e91d6a626d1684f03606cd3764e9c7d00a38b7030424d052ab7022b2770",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/selected_k.json": "35d37b5ee0edfefe74db33ecb8652059b00f34f6d49f4876d42a3ac86c8423ab",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/grast_e38_20261103/rankings/runA.jsonl": "d7f9176be1935d8410f3e9f996521297fff6f5e29458d901ca1bc8d277f27d3c",
+    "/root/fsas/home/xiaotao/xiaotao/grast-sql-main/data/bird_dev_samples_graph.pkl": "03fc7f78962c0b20431134e3c62fc82af5b72ab98ad80d3948b67afd6be864b8",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/pruning/PROTOCOL.md": "453eea7d36ec384f6c9ed78be20de59682f97eb84f1007b9364c8fd6a73181c2",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/pruning/run.py": "4d552c5c198fdb9c168e54c41d8c45f2919a071a5f09c97aca8e70caa8da3f87",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/pruning/plan_qwen2_5_coder_1_5b.jsonl": "92d5ed64f343803356c4f713d5c85644d5b4d0c08d3bb2cb5c206f502874c658",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/pruning/plan_qwen3_0_6b.jsonl": "3888b86a797f8f7e415b8cd0445d7a8e87dedc1173aa8df425a744fecdc11b6d"
+  },
+  "changed": {
+    "qwen3_0_6b": {
+      "A/tail25": 417,
+      "A/tail50": 503,
+      "B/tail25": 432,
+      "B/tail50": 518
+    },
+    "qwen2_5_coder_1_5b": {
+      "A/tail25": 664,
+      "A/tail50": 731,
+      "B/tail25": 663,
+      "B/tail50": 729
+    }
+  }
+}
+
+2026-11-05T18:34:33+08:00 start A
+scored A/qwen3_0_6b/tail25: 767
+scored A/qwen3_0_6b/tail50: 767
+scored A/qwen2_5_coder_1_5b/tail25: 767
+scored A/qwen2_5_coder_1_5b/tail50: 767
+{
+  "qwen3_0_6b": {
+    "tail25": {
+      "n": 767,
+      "base_ex_pct": 12.646675358539767,
+      "ex_pct": 13.168187744458931,
+      "wins": 9,
+      "losses": 5,
+      "flips": 14,
+      "delta_pp": 0.5215123859191656,
+      "delta_ci95_pp": [
+        -0.3911342894393742,
+        1.4341590612777053
+      ],
+      "k": 8,
+      "removed_columns": 417,
+      "removed_gold_columns": 33,
+      "gold_recall_delta_pp": -0.8070432868672047
+    },
+    "tail50": {
+      "n": 767,
+      "base_ex_pct": 12.646675358539767,
+      "ex_pct": 13.03780964797914,
+      "wins": 12,
+      "losses": 9,
+      "flips": 21,
+      "delta_pp": 0.3911342894393742,
+      "delta_ci95_pp": [
+        -0.7822685788787485,
+        1.564537157757497
+      ],
+      "k": 8,
+      "removed_columns": 503,
+      "removed_gold_columns": 44,
+      "gold_recall_delta_pp": -1.0760577158229396
+    }
+  },
+  "qwen2_5_coder_1_5b": {
+    "tail25": {
+      "n": 767,
+      "base_ex_pct": 23.728813559322035,
+      "ex_pct": 23.989569752281618,
+      "wins": 9,
+      "losses": 7,
+      "flips": 16,
+      "delta_pp": 0.2607561929595828,
+      "delta_ci95_pp": [
+        -0.7822685788787485,
+        1.303780964797914
+      ],
+      "k": 16,
+      "removed_columns": 664,
+      "removed_gold_columns": 22,
+      "gold_recall_delta_pp": -0.5380288579114698
+    },
+    "tail50": {
+      "n": 767,
+      "base_ex_pct": 23.728813559322035,
+      "ex_pct": 24.11994784876141,
+      "wins": 11,
+      "losses": 8,
+      "flips": 19,
+      "delta_pp": 0.3911342894393742,
+      "delta_ci95_pp": [
+        -0.6551499348109515,
+        1.4374185136896822
+      ],
+      "k": 16,
+      "removed_columns": 731,
+      "removed_gold_columns": 25,
+      "gold_recall_delta_pp": -0.6113964294448521
+    }
+  }
+}
+2026-11-05T18:38:27+08:00 done A
+2026-11-05T18:38:27+08:00 start B
+scored B/qwen3_0_6b/tail25: 767
+scored B/qwen2_5_coder_1_5b/tail50: 767
+{
+  "qwen3_0_6b": {
+    "tail25": {
+      "n": 767,
+      "base_ex_pct": 12.385919165580182,
+      "ex_pct": 12.646675358539767,
+      "wins": 7,
+      "losses": 5,
+      "flips": 12,
+      "delta_pp": 0.2607561929595828,
+      "delta_ci95_pp": [
+        -0.651890482398957,
+        1.1734028683181226
+      ],
+      "k": 8,
+      "removed_columns": 432,
+      "removed_gold_columns": 37,
+      "gold_recall_delta_pp": -0.9176587301587301
+    }
+  },
+  "qwen2_5_coder_1_5b": {
+    "tail50": {
+      "n": 767,
+      "base_ex_pct": 23.728813559322035,
+      "ex_pct": 23.598435462842243,
+      "wins": 10,
+      "losses": 11,
+      "flips": 21,
+      "delta_pp": -0.1303780964797914,
+      "delta_ci95_pp": [
+        -1.303780964797914,
+        1.0430247718383312
+      ],
+      "k": 16,
+      "removed_columns": 729,
+      "removed_gold_columns": 27,
+      "gold_recall_delta_pp": -0.6696428571428571
+    }
+  }
+}
+2026-11-05T18:40:34+08:00 done B

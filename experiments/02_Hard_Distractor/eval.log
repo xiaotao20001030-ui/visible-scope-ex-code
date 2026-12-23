@@ -1,0 +1,13 @@
+scored hard/qwen3_0_6b/hardadd5: 767
+scored hard/qwen3_0_6b/hardadd10: 767
+scored hard/qwen3_0_6b/hardadd20: 767
+scored hard/qwen3_0_6b/hardadd50: 767
+scored hard/qwen3_0_6b/lowadd5: 767
+scored hard/qwen3_0_6b/lowadd10: 767
+scored hard/qwen2_5_coder_1_5b/hardadd5: 767
+scored hard/qwen2_5_coder_1_5b/hardadd10: 767
+scored hard/qwen2_5_coder_1_5b/hardadd20: 767
+scored hard/qwen2_5_coder_1_5b/hardadd50: 767
+scored hard/qwen2_5_coder_1_5b/lowadd5: 767
+scored hard/qwen2_5_coder_1_5b/lowadd10: 767
+{"qwen3_0_6b": {"hardadd5": -5.61, "hardadd10": -7.43, "hardadd20": -7.95, "hardadd50": -7.82, "lowadd5": 0.13, "lowadd10": -1.04}, "qwen2_5_coder_1_5b": {"hardadd5": -9.0, "hardadd10": -11.86, "hardadd20": -13.69, "hardadd50": -14.08, "lowadd5": -3.13, "lowadd10": -4.3}}

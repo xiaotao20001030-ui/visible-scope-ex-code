@@ -1,0 +1,18 @@
+gold/oracle: 1034/1034
+qwen3_0_6b/oracle: 424/1034
+qwen3_0_6b/add5: 356/1034
+qwen3_0_6b/add10: 325/1034
+qwen3_0_6b/add20: 297/1034
+qwen3_0_6b/add50: 294/1034
+qwen3_0_6b/drop1: 190/1034
+qwen3_0_6b/drop2: 161/1034
+qwen3_0_6b/drop4: 130/1034
+qwen2_5_coder_1_5b/oracle: 609/1034
+qwen2_5_coder_1_5b/add5: 493/1034
+qwen2_5_coder_1_5b/add10: 477/1034
+qwen2_5_coder_1_5b/add20: 461/1034
+qwen2_5_coder_1_5b/add50: 458/1034
+qwen2_5_coder_1_5b/drop1: 364/1034
+qwen2_5_coder_1_5b/drop2: 286/1034
+qwen2_5_coder_1_5b/drop4: 251/1034
+official Spider implementation summary written

@@ -1,0 +1,350 @@
+k_a: saved=0 pending=4602 total=4602
+INFO 11-10 20:41:22 [__init__.py:216] Automatically detected platform cuda.
+INFO 11-10 20:41:37 [utils.py:328] non-default args: {'tokenizer': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', 'trust_remote_code': True, 'dtype': 'float16', 'seed': 20261019, 'max_model_len': 8192, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'enforce_eager': True, 'generation_config': 'vllm', 'model': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct'}
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+INFO 11-10 20:41:57 [__init__.py:742] Resolved architecture: LlamaForCausalLM
+WARNING 11-10 20:41:57 [__init__.py:2767] Casting torch.bfloat16 to torch.float16.
+INFO 11-10 20:41:57 [__init__.py:1815] Using max model len 8192
+INFO 11-10 20:42:02 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 11-10 20:42:02 [__init__.py:3400] Cudagraph is disabled under eager mode
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:04 [core.py:654] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:04 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', speculative_config=None, tokenizer='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=20261019, served_model_name=/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+[W1110 20:42:11.118254842 ProcessGroupNCCL.cpp:981] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:11 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m WARNING 11-10 20:42:12 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:12 [gpu_model_runner.py:2338] Starting to load model /root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct...
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:12 [gpu_model_runner.py:2370] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:12 [cuda.py:362] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.13it/s]
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:04<00:00,  2.20s/it]
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:04<00:00,  2.00s/it]
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m 
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:17 [default_loader.py:268] Loading weights took 4.33 seconds
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:17 [gpu_model_runner.py:2392] Model loading took 6.0160 GiB and 4.630146 seconds
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [gpu_worker.py:298] Available KV cache memory: 18.80 GiB
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [kv_cache_utils.py:864] GPU KV cache size: 176,032 tokens
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [kv_cache_utils.py:868] Maximum concurrency for 8,192 tokens per request: 21.49x
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [gpu_worker.py:391] Free memory on device (46.93/47.37 GiB) on startup. Desired GPU memory utilization is (0.55, 26.06 GiB). Actual usage is 6.02 GiB for weight, 1.22 GiB for peak activation, 0.02 GiB for non-torch memory, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=20032358604` to fit into requested memory, or `--kv-cache-memory=42443013120` to fully utilize gpu memory. Current kv cache memory in use is 20189645004 bytes.
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [core.py:218] init engine (profile, create kv cache, warmup model) took 1.58 seconds
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m INFO 11-10 20:42:19 [__init__.py:3400] Cudagraph is disabled under eager mode
+INFO 11-10 20:42:19 [llm.py:295] Supported_tasks: ['generate']
+INFO 11-10 20:42:19 [__init__.py:36] No IOProcessor plugins requested by the model
+[1;36m(EngineCore_DP0 pid=2600283)[0;0m WARNING 11-10 20:42:20 [cudagraph_dispatcher.py:102] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+k_a: 128/4602
+k_a: 256/4602
+k_a: 384/4602
+k_a: 512/4602
+k_a: 640/4602
+k_a: 768/4602
+k_a: 896/4602
+k_a: 1024/4602
+k_a: 1152/4602
+k_a: 1280/4602
+k_a: 1408/4602
+k_a: 1536/4602
+k_a: 1664/4602
+k_a: 1792/4602
+k_a: 1920/4602
+k_a: 2048/4602
+k_a: 2176/4602
+k_a: 2304/4602
+k_a: 2432/4602
+k_a: 2560/4602
+k_a: 2688/4602
+k_a: 2816/4602
+k_a: 2944/4602
+k_a: 3072/4602
+k_a: 3200/4602
+k_a: 3328/4602
+k_a: 3456/4602
+k_a: 3584/4602
+k_a: 3712/4602
+k_a: 3840/4602
+k_a: 3968/4602
+k_a: 4096/4602
+k_a: 4224/4602
+k_a: 4352/4602
+k_a: 4480/4602
+k_a: 4602/4602
+scored k_a/llama3_2_3b/k8: 767
+scored k_a/llama3_2_3b/k16: 767
+scored k_a/llama3_2_3b/k24: 767
+scored k_a/llama3_2_3b/k32: 767
+scored k_a/llama3_2_3b/k48: 767
+scored k_a/llama3_2_3b/k64: 767
+{
+  "llama3_2_3b": {
+    "k8": {
+      "n": 767,
+      "correct": 164,
+      "ex_pct": 21.38200782268579,
+      "mean_columns": 8,
+      "mean_distractors": 4.15645371577575,
+      "gold_recall_pct": 72.09586696013696
+    },
+    "k16": {
+      "n": 767,
+      "correct": 171,
+      "ex_pct": 22.294654498044327,
+      "mean_columns": 15.530638852672752,
+      "mean_distractors": 10.973924380704041,
+      "gold_recall_pct": 85.47322083639031
+    },
+    "k24": {
+      "n": 767,
+      "correct": 173,
+      "ex_pct": 22.55541069100391,
+      "mean_columns": 22.65449804432855,
+      "mean_distractors": 17.807040417209908,
+      "gold_recall_pct": 90.9268769870384
+    },
+    "k32": {
+      "n": 767,
+      "correct": 175,
+      "ex_pct": 22.816166883963493,
+      "mean_columns": 29.486310299869622,
+      "mean_distractors": 24.460234680573663,
+      "gold_recall_pct": 94.27732942039619
+    },
+    "k48": {
+      "n": 767,
+      "correct": 170,
+      "ex_pct": 22.164276401564535,
+      "mean_columns": 41.98174706649283,
+      "mean_distractors": 36.76401564537158,
+      "gold_recall_pct": 97.87234042553192
+    },
+    "k64": {
+      "n": 767,
+      "correct": 175,
+      "ex_pct": 22.816166883963493,
+      "mean_columns": 52.20730117340287,
+      "mean_distractors": 46.92177314211212,
+      "gold_recall_pct": 99.1440449987772
+    }
+  }
+}
+k_b: saved=0 pending=767 total=767
+INFO 11-10 20:50:36 [__init__.py:216] Automatically detected platform cuda.
+INFO 11-10 20:50:38 [utils.py:328] non-default args: {'tokenizer': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', 'trust_remote_code': True, 'dtype': 'float16', 'seed': 20261019, 'max_model_len': 8192, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'enforce_eager': True, 'generation_config': 'vllm', 'model': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct'}
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+INFO 11-10 20:50:48 [__init__.py:742] Resolved architecture: LlamaForCausalLM
+WARNING 11-10 20:50:48 [__init__.py:2767] Casting torch.bfloat16 to torch.float16.
+INFO 11-10 20:50:48 [__init__.py:1815] Using max model len 8192
+INFO 11-10 20:50:49 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 11-10 20:50:49 [__init__.py:3400] Cudagraph is disabled under eager mode
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:49 [core.py:654] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:49 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', speculative_config=None, tokenizer='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=20261019, served_model_name=/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+[W1110 20:50:52.732461140 ProcessGroupNCCL.cpp:981] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:52 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m WARNING 11-10 20:50:52 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:52 [gpu_model_runner.py:2338] Starting to load model /root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct...
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:52 [gpu_model_runner.py:2370] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:52 [cuda.py:362] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.12it/s]
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:03<00:00,  2.05s/it]
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:03<00:00,  1.88s/it]
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m 
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:56 [default_loader.py:268] Loading weights took 4.04 seconds
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:57 [gpu_model_runner.py:2392] Model loading took 6.0160 GiB and 4.198700 seconds
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:58 [gpu_worker.py:298] Available KV cache memory: 18.80 GiB
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:58 [kv_cache_utils.py:864] GPU KV cache size: 176,032 tokens
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:58 [kv_cache_utils.py:868] Maximum concurrency for 8,192 tokens per request: 21.49x
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:58 [gpu_worker.py:391] Free memory on device (30.05/47.37 GiB) on startup. Desired GPU memory utilization is (0.55, 26.06 GiB). Actual usage is 6.02 GiB for weight, 1.22 GiB for peak activation, 0.02 GiB for non-torch memory, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=20032358604` to fit into requested memory, or `--kv-cache-memory=24326437888` to fully utilize gpu memory. Current kv cache memory in use is 20189645004 bytes.
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:58 [core.py:218] init engine (profile, create kv cache, warmup model) took 1.52 seconds
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m INFO 11-10 20:50:59 [__init__.py:3400] Cudagraph is disabled under eager mode
+INFO 11-10 20:50:59 [llm.py:295] Supported_tasks: ['generate']
+INFO 11-10 20:50:59 [__init__.py:36] No IOProcessor plugins requested by the model
+[1;36m(EngineCore_DP0 pid=2607491)[0;0m WARNING 11-10 20:50:59 [cudagraph_dispatcher.py:102] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+k_b: 128/767
+k_b: 256/767
+k_b: 384/767
+k_b: 512/767
+k_b: 640/767
+k_b: 767/767
+scored k_b/llama3_2_3b/k32: 767
+{
+  "llama3_2_3b": {
+    "k32": {
+      "n": 767,
+      "correct": 196,
+      "ex_pct": 25.554106910039113,
+      "mean_columns": 29.45762711864407,
+      "mean_distractors": 24.529335071707955,
+      "gold_recall_pct": 93.75
+    }
+  }
+}
+dose_core: saved=0 pending=4602 total=4602
+INFO 11-10 20:53:05 [__init__.py:216] Automatically detected platform cuda.
+INFO 11-10 20:53:07 [utils.py:328] non-default args: {'tokenizer': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', 'trust_remote_code': True, 'dtype': 'float16', 'seed': 20261019, 'max_model_len': 8192, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'enforce_eager': True, 'generation_config': 'vllm', 'model': '/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct'}
+The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+INFO 11-10 20:53:18 [__init__.py:742] Resolved architecture: LlamaForCausalLM
+WARNING 11-10 20:53:18 [__init__.py:2767] Casting torch.bfloat16 to torch.float16.
+INFO 11-10 20:53:18 [__init__.py:1815] Using max model len 8192
+INFO 11-10 20:53:18 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 11-10 20:53:18 [__init__.py:3400] Cudagraph is disabled under eager mode
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:19 [core.py:654] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:19 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', speculative_config=None, tokenizer='/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=20261019, served_model_name=/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+[W1110 20:53:22.537147731 ProcessGroupNCCL.cpp:981] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:22 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m WARNING 11-10 20:53:22 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:22 [gpu_model_runner.py:2338] Starting to load model /root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Llama-3.2-3B-Instruct...
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:22 [gpu_model_runner.py:2370] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:22 [cuda.py:362] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.08it/s]
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:03<00:00,  2.09s/it]
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:03<00:00,  1.91s/it]
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m 
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:26 [default_loader.py:268] Loading weights took 4.07 seconds
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:27 [gpu_model_runner.py:2392] Model loading took 6.0160 GiB and 4.205764 seconds
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:28 [gpu_worker.py:298] Available KV cache memory: 18.80 GiB
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:28 [kv_cache_utils.py:864] GPU KV cache size: 176,032 tokens
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:28 [kv_cache_utils.py:868] Maximum concurrency for 8,192 tokens per request: 21.49x
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:28 [gpu_worker.py:391] Free memory on device (30.05/47.37 GiB) on startup. Desired GPU memory utilization is (0.55, 26.06 GiB). Actual usage is 6.02 GiB for weight, 1.22 GiB for peak activation, 0.02 GiB for non-torch memory, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=20032358604` to fit into requested memory, or `--kv-cache-memory=24326437888` to fully utilize gpu memory. Current kv cache memory in use is 20189645004 bytes.
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:28 [core.py:218] init engine (profile, create kv cache, warmup model) took 1.57 seconds
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m INFO 11-10 20:53:29 [__init__.py:3400] Cudagraph is disabled under eager mode
+INFO 11-10 20:53:29 [llm.py:295] Supported_tasks: ['generate']
+INFO 11-10 20:53:29 [__init__.py:36] No IOProcessor plugins requested by the model
+[1;36m(EngineCore_DP0 pid=2609297)[0;0m WARNING 11-10 20:53:29 [cudagraph_dispatcher.py:102] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+dose_core: 128/4602
+dose_core: 256/4602
+dose_core: 384/4602
+dose_core: 512/4602
+dose_core: 640/4602
+dose_core: 768/4602
+dose_core: 896/4602
+dose_core: 1024/4602
+dose_core: 1152/4602
+dose_core: 1280/4602
+dose_core: 1408/4602
+dose_core: 1536/4602
+dose_core: 1664/4602
+dose_core: 1792/4602
+dose_core: 1920/4602
+dose_core: 2048/4602
+dose_core: 2176/4602
+dose_core: 2304/4602
+dose_core: 2432/4602
+dose_core: 2560/4602
+dose_core: 2688/4602
+dose_core: 2816/4602
+dose_core: 2944/4602
+dose_core: 3072/4602
+dose_core: 3200/4602
+dose_core: 3328/4602
+dose_core: 3456/4602
+dose_core: 3584/4602
+dose_core: 3712/4602
+dose_core: 3840/4602
+dose_core: 3968/4602
+dose_core: 4096/4602
+dose_core: 4224/4602
+dose_core: 4352/4602
+dose_core: 4480/4602
+dose_core: 4602/4602
+scored dose_core/llama3_2_3b/oracle: 1534
+scored dose_core/llama3_2_3b/add5: 1534
+scored dose_core/llama3_2_3b/drop1: 1534
+{
+  "llama3_2_3b": {
+    "oracle": {
+      "n": 1534,
+      "correct": 520,
+      "ex_pct": 33.89830508474576
+    },
+    "add5": {
+      "n": 1534,
+      "base_ex_pct": 33.89830508474576,
+      "ex_pct": 31.35593220338983,
+      "delta_pp": -2.5423728813559325,
+      "delta_ci95_question_pp": [
+        -4.498044328552804,
+        -0.5867014341590613
+      ],
+      "wins": 100,
+      "losses": 139,
+      "flips": 239,
+      "delta_ci95_database_cluster_pp": [
+        -5.492320136221445,
+        -0.13101503313792692
+      ],
+      "requested": 5,
+      "mean_actual": 4.970013037809648,
+      "saturated": 13
+    },
+    "drop1": {
+      "n": 1534,
+      "base_ex_pct": 33.89830508474576,
+      "ex_pct": 19.621903520208605,
+      "delta_pp": -14.276401564537158,
+      "delta_ci95_question_pp": [
+        -16.494458930899608,
+        -12.059973924380705
+      ],
+      "wins": 54,
+      "losses": 273,
+      "flips": 327,
+      "delta_ci95_database_cluster_pp": [
+        -18.351436135984383,
+        -9.766048029891659
+      ],
+      "requested": 1,
+      "mean_actual": 1,
+      "saturated": 0
+    },
+    "drop1_vs_add5": {
+      "n": 1534,
+      "base_ex_pct": 31.35593220338983,
+      "ex_pct": 19.621903520208605,
+      "delta_pp": -11.734028683181226,
+      "delta_ci95_question_pp": [
+        -14.08083441981747,
+        -9.322033898305085
+      ],
+      "wins": 90,
+      "losses": 270,
+      "flips": 360,
+      "delta_definition": "drop1 EX minus add5 EX",
+      "delta_ci95_database_cluster_pp": [
+        -16.416735255626968,
+        -6.044200070177559
+      ]
+    },
+    "drop1_vs_add5_exact_dose": {
+      "n": 1521,
+      "base_ex_pct": 31.62393162393162,
+      "ex_pct": 19.789612097304403,
+      "delta_pp": -11.834319526627219,
+      "delta_ci95_question_pp": [
+        -14.201183431952662,
+        -9.467455621301776
+      ],
+      "wins": 90,
+      "losses": 270,
+      "flips": 360,
+      "delta_definition": "drop1 EX minus add5 EX"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "qwen3_0_6b": {
+    "no_alt": 53,
+    "referenced": 79,
+    "alt_cross_table": 26,
+    "n": 79
+  },
+  "qwen2_5_coder_1_5b": {
+    "no_alt": 67,
+    "referenced": 115,
+    "alt_cross_table": 48,
+    "n": 115
+  }
+}

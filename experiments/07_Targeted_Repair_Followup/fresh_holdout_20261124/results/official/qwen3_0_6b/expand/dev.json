@@ -1,0 +1,962 @@
+[
+  {
+    "question_id": 29,
+    "db_id": "california_schools",
+    "question": "When did the first-through-twelfth-grade school with the largest enrollment open?",
+    "evidence": "K-12 means First-through-twelfth-grade",
+    "SQL": "SELECT T2.OpenDate FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`Enrollment (K-12)` DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 39,
+    "db_id": "california_schools",
+    "question": "What is the average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980?",
+    "evidence": "between 1/1/1980 and 12/31/1980 means the year = 1980; Fresno is a county;",
+    "SQL": "SELECT AVG(T1.NumTstTakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE strftime('%Y', T2.OpenDate) = '1980' AND T2.County = 'Fresno'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 40,
+    "db_id": "california_schools",
+    "question": "What is the telephone number for the school with the lowest average score in reading in Fresno Unified?",
+    "evidence": "Fresno Unified is a name of district;",
+    "SQL": "SELECT T2.Phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.District = 'Fresno Unified' AND T1.AvgScrRead IS NOT NULL ORDER BY T1.AvgScrRead ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 58,
+    "db_id": "california_schools",
+    "question": "What is the phone number and extension number for the school with the zip code 95203-3704? Indicate the school's name.",
+    "evidence": "",
+    "SQL": "SELECT Phone, Ext, School FROM schools WHERE Zip = '95203-3704'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 102,
+    "db_id": "financial",
+    "question": "State different accounts who have account opening date before 1997 and own an amount of money greater than 3000USD",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 131,
+    "db_id": "financial",
+    "question": "Which district has highest active loan?",
+    "evidence": "A3 refers to district names; Active loan refers to running contracts; Status = 'C' stands for running contract, OK so far; Status = 'D' stands for running contract, client in debt",
+    "SQL": "SELECT T2.A3 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.account_id WHERE T3.status IN ('C', 'D') GROUP BY T2.A3 ORDER BY SUM(T3.amount) DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 145,
+    "db_id": "financial",
+    "question": "Who are the account holder identification numbers whose who have transactions on the credit card with the amount is less than the average, in 1998?",
+    "evidence": "Operation = 'VYBER KARTOU' refers to credit card withdrawal",
+    "SQL": "SELECT DISTINCT T1.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1998' AND T1.operation = 'VYBER KARTOU' AND T1.amount < (SELECT AVG(amount) FROM trans WHERE STRFTIME('%Y', date) = '1998')",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 204,
+    "db_id": "toxicology",
+    "question": "What are the average structural characteristics of carcinogenic molecules among the first 100 molecules, including the number of atoms, carbon atoms, bonds, double bonds, connected atoms, and the ratio of carbon-to-carbon connections?",
+    "evidence": "first 100 molecules refers to molecule_id between 'TR000' and 'TR099'; carcinogenic molecules refers to label = '+'; only molecules containing carbon or hydrogen are considered",
+    "SQL": "WITH MoleculeInfo AS (\n    SELECT \n        m.molecule_id,\n        m.label,\n        COUNT(DISTINCT a.atom_id) AS atom_count,\n        COUNT(DISTINCT b.bond_id) AS bond_count,\n        SUM(CASE WHEN a.element = 'c' THEN 1 ELSE 0 END) AS carbon_count,\n        SUM(CASE WHEN a.element = 'h' THEN 1 ELSE 0 END) AS hydrogen_count,\n        SUM(CASE WHEN a.element = 'o' THEN 1 ELSE 0 END) AS oxygen_count,\n        SUM(CASE WHEN a.element = 'n' THEN 1 ELSE 0 END) AS nitrogen_count,\n        SUM(CASE WHEN a.element NOT IN ('c', 'h', 'o', 'n') THEN 1 ELSE 0 END) AS other_element_count,\n        SUM(CASE WHEN b.bond_type = '=' THEN 1 ELSE 0 END) AS double_bond_count,\n        ROW_NUMBER() OVER (ORDER BY m.molecule_id) AS molecule_rank\n    FROM \n        molecule m\n    LEFT JOIN \n        atom a ON m.molecule_id = a.molecule_id\n    LEFT JOIN \n        bond b ON m.molecule_id = b.molecule_id\n    WHERE \n        m.molecule_id BETWEEN 'TR000' AND 'TR099'\n    GROUP BY \n        m.molecule_id, m.label\n),\nConnectionStats AS (\n    SELECT \n        m.molecule_id,\n        COUNT(DISTINCT c.atom_id) AS connected_atoms,\n        AVG(CASE WHEN a.element = 'c' AND a2.element = 'c' THEN 1 ELSE 0 END) AS carbon_carbon_ratio\n    FROM \n        molecule m\n    JOIN \n        atom a ON m.molecule_id = a.molecule_id\n    JOIN \n        connected c ON a.atom_id = c.atom_id\n    JOIN \n        atom a2 ON c.atom_id2 = a2.atom_id\n    WHERE \n        m.molecule_id BETWEEN 'TR000' AND 'TR099'\n    GROUP BY \n        m.molecule_id\n)\nSELECT \n    COUNT(mi.molecule_id) AS carcinogenic_count,\n    AVG(mi.atom_count) AS avg_atoms_in_carcinogenic,\n    AVG(mi.carbon_count) AS avg_carbon_in_carcinogenic,\n    AVG(mi.bond_count) AS avg_bonds_in_carcinogenic,\n    AVG(mi.double_bond_count) AS avg_double_bonds_in_carcinogenic,\n    AVG(cs.connected_atoms) AS avg_connected_atoms,\n    AVG(cs.carbon_carbon_ratio) AS avg_carbon_carbon_ratio\nFROM \n    MoleculeInfo mi\nLEFT JOIN \n    ConnectionStats cs ON mi.molecule_id = cs.molecule_id\nWHERE \n    mi.label = '+' \n    AND mi.molecule_rank <= 100\n    AND (mi.carbon_count > 0 OR mi.hydrogen_count > 0)",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 206,
+    "db_id": "toxicology",
+    "question": "What elements are in the TR004_8_9 bond atoms?",
+    "evidence": "TR004_8_9 bond atoms refers to bond_id = 'TR004_8_9';",
+    "SQL": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR004_8_9'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 225,
+    "db_id": "toxicology",
+    "question": "Please list top five molecules that have double bonds in alphabetical order.",
+    "evidence": "double bond refers to bond_type = ' = ';",
+    "SQL": "SELECT DISTINCT T.molecule_id FROM bond AS T WHERE T.bond_type = '=' ORDER BY T.molecule_id LIMIT 5",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 228,
+    "db_id": "toxicology",
+    "question": "How much of the hydrogen in molecule TR206 is accounted for? Please provide your answer as a percentage with four decimal places.",
+    "evidence": "hydrogen refers to element = 'h'; TR206 is the molecule id; percentage = DIVIDE(SUM(element = 'h'), COUNT(atom_id)) as percent where molecule_id = 'TR206'",
+    "SQL": "SELECT ROUND(CAST(COUNT(CASE WHEN T.element = 'h' THEN T.atom_id ELSE NULL END) AS REAL) * 100 / COUNT(T.atom_id),4) FROM atom AS T WHERE T.molecule_id = 'TR206'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 238,
+    "db_id": "toxicology",
+    "question": "How many molecules have a triple bond type?",
+    "evidence": "triple bond refers to bond_type = '#';",
+    "SQL": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.bond_type = '#'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 245,
+    "db_id": "toxicology",
+    "question": "What is the average number of bonds the atoms with the element iodine have?",
+    "evidence": "atoms with the element iodine refers to element = 'i'; average = DIVIDE(COUNT(bond_id), COUNT(atom_id)) where element = 'i'",
+    "SQL": "SELECT CAST(COUNT(DISTINCT T2.bond_id) AS REAL) / COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'i'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 259,
+    "db_id": "toxicology",
+    "question": "How many elements are there for single bond molecules?",
+    "evidence": "single bond refers to bond_type = '-';",
+    "SQL": "SELECT COUNT(DISTINCT T.element) FROM ( SELECT DISTINCT T2.molecule_id, T1.element FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '-' ) AS T",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 266,
+    "db_id": "toxicology",
+    "question": "Calculate the total carcinogenic molecules for molecule id from TR000 to TR030.",
+    "evidence": "label = '+' mean molecules are carcinogenic",
+    "SQL": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.molecule_id BETWEEN 'TR000' AND 'TR030' AND T.label = '+'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 267,
+    "db_id": "toxicology",
+    "question": "List down the bond type for molecules from molecule id TR000 to TR050.",
+    "evidence": "double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "SQL": "SELECT T2.molecule_id, T2.bond_type FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id BETWEEN 'TR000' AND 'TR050'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 284,
+    "db_id": "toxicology",
+    "question": "Determine the bond type that is formed in the chemical compound containing element Carbon.",
+    "evidence": "Carbon refers to element = 'c'; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "SQL": "SELECT DISTINCT T2.bond_type FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'c'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 299,
+    "db_id": "toxicology",
+    "question": "Is molecule TR124 carcinogenic?",
+    "evidence": "label = '+' mean molecules are carcinogenic;",
+    "SQL": "SELECT T.label FROM molecule AS T WHERE T.molecule_id = 'TR124'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 302,
+    "db_id": "toxicology",
+    "question": "Name the elements that comprise the atoms of bond TR001_2_4.",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "SQL": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_2_4'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 307,
+    "db_id": "toxicology",
+    "question": "Name the atoms' elements that form bond TR000_2_3.",
+    "evidence": "element = 'cl' means Chlorine; element = 'c' means Carbon; element = 'h' means Hydrogen; element = 'o' means Oxygen, element = 's' means Sulfur; element = 'n' means Nitrogen, element = 'p' means Phosphorus, element = 'na' means Sodium, element = 'br' means Bromine, element = 'f' means Fluorine; element = 'i' means Iodine; element = 'sn' means Tin; element = 'pb' means Lead; element = 'te' means Tellurium; element = 'ca' means Calcium",
+    "SQL": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR000_2_3'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 330,
+    "db_id": "toxicology",
+    "question": "Calculate the percentage of carcinogenic molecules with triple bonded Hidrogen atoms.",
+    "evidence": "hydrogen refers to element = 'h'; label = '+' mean molecules are carcinogenic; triple bond refers to bond_type = '#'; percentage = DIVIDE(SUM(label = '+'), COUNT(molecule_id)) * 100.0 where element = 'h' AND bond_type = '#';",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T1.label = '+' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT T1.molecule_id) FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T1.molecule_id = T3.molecule_id WHERE T3.bond_type = '#' AND T2.element = 'h'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 337,
+    "db_id": "toxicology",
+    "question": "List the element and bond type included in the molecule with molecule ID of TR002.",
+    "evidence": "TR002 is the molecule id",
+    "SQL": "SELECT DISTINCT T1.element, T2.bond_type FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR002'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 369,
+    "db_id": "card_games",
+    "question": "How many cards that illusrtated in German have been reprinted?",
+    "evidence": "German' is the language; reprinted refers to isReprint = 1;",
+    "SQL": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.language = 'German' AND T1.isReprint = 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 379,
+    "db_id": "card_games",
+    "question": "What are the cards belong to duel deck a? List the ID.",
+    "evidence": "duel deck a refers to duelDeck = a;",
+    "SQL": "SELECT id FROM cards WHERE duelDeck = 'a'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 385,
+    "db_id": "card_games",
+    "question": "Write down the ruling of Beacon of Immortality.",
+    "evidence": "Beacon of Immortality' is the name of card;",
+    "SQL": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Beacon of Immortality'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 449,
+    "db_id": "card_games",
+    "question": "What is the language of the card that has azorius watermark? List out the type of this card.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T2.language, T1.type FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.watermark = 'azorius'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 450,
+    "db_id": "card_games",
+    "question": "Of all the cards that are designed by Aaron Miller, how many of them are incredibly powerful?",
+    "evidence": "designed by Aaron Miller refers to artist = 'Aaron Miller'; are icredibily powerful refers to cardKingdomFoilId is not null AND cardKingdomId is not null",
+    "SQL": "SELECT SUM(CASE WHEN artist = 'Aaron Miller' AND cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL THEN 1 ELSE 0 END) FROM cards",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 452,
+    "db_id": "card_games",
+    "question": "Please list the names of the cards that have a text box.",
+    "evidence": "have a text box refers to isTextless = 0",
+    "SQL": "SELECT DISTINCT name FROM cards WHERE isTextless = 0",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 459,
+    "db_id": "card_games",
+    "question": "Which card costs more converted mana, \"Serra Angel\" or \"Shrine Keeper\"?",
+    "evidence": "\"Serra Angel\" refers to name = 'Serra Angel'; \"Shrine Keeper\" refers to name = 'Shrine Keeper'; card costs more converted mana when the value of convertedManaCost is greater",
+    "SQL": "SELECT name FROM cards WHERE name IN ('Serra Angel', 'Shrine Keeper') ORDER BY convertedManaCost DESC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 469,
+    "db_id": "card_games",
+    "question": "Did the set of cards with \"Angel of Mercy\" appear on Magic: The Gathering Online?",
+    "evidence": "card set \"Angel of Mercy\" refers to name = 'Angel of Mercy'; appear on Magic: The Gathering Online refers to mtgoCode is NOT NULL and vice versa",
+    "SQL": "SELECT IIF(EXISTS (SELECT 1 FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Angel of Mercy' AND T2.mtgoCode IS NOT NULL), 'YES', 'NO')",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 481,
+    "db_id": "card_games",
+    "question": "Please list all the foreign languages in which the card \"Ancestor's Chosen\" has a flavor text.",
+    "evidence": "\"Ancestor''s Chosen\" refers to name = 'Ancestor''s Chosen'; has a flavor text refers to flavorText is not null",
+    "SQL": "SELECT T2.language FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.flavorText IS NOT NULL",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 486,
+    "db_id": "card_games",
+    "question": "What is the percentage of the cards with a converted mana cost of 7 in the set Coldsnap?",
+    "evidence": "converted mana cost of 7 refers to convertedManaCost = 7; card set Coldsnap refers to name = 'Coldsnap'; percentage = DIVIDE(SUM(convertedManaCost = 7), SUM(convertedManaCost))*100",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T1.convertedManaCost = 7 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T2.name = 'Coldsnap'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 516,
+    "db_id": "card_games",
+    "question": "How many cards did Volkan BaÇµa illustrated whose foreign language is in French?",
+    "evidence": "Volkan BaÇµa refers to artist = 'Volkan Baǵa'; foreign language is in French refers to language = 'French'",
+    "SQL": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.artist = 'Volkan Baǵa' AND T2.language = 'French'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 542,
+    "db_id": "codebase_community",
+    "question": "What is the total number of comments of all the posts owned by csgillespie?",
+    "evidence": "\"csgillespie\" is the DisplayName of user; total number of comments refers to Sum(CommentCount)",
+    "SQL": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 557,
+    "db_id": "codebase_community",
+    "question": "Among the posts with a score of over 5, what is the percentage of them being owned by an elder user?",
+    "evidence": "score of over 5 refers to Score > 5; elder user refers to Age > 65; percentage = Divide (Count(Id where Age>65), Count(Id)) * 100",
+    "SQL": "SELECT CAST(SUM(IIF(T2.Age > 65, 1, 0)) AS REAL) * 100 / COUNT(T1.Id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Score > 5",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 562,
+    "db_id": "codebase_community",
+    "question": "For the post which got 1910 view counts, how many comments does it get?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(T1.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.PostId WHERE T1.ViewCount = 1910",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 568,
+    "db_id": "codebase_community",
+    "question": "Provide the display name of the user who made the vote No.6347.",
+    "evidence": "vote no. 6347 refers to Id = '6347'",
+    "SQL": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.UserId WHERE T2.Id = 6347",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 583,
+    "db_id": "codebase_community",
+    "question": "What is the total score of the posts edited by Yevgeny and include the user's website URL.",
+    "evidence": "\"Yevgeny\" is the DisplayName; edited refers to LastEditorUserId",
+    "SQL": "SELECT SUM(T1.Score), T2.WebsiteUrl FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T2.DisplayName = 'Yevgeny' GROUP BY T2.WebsiteUrl",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 610,
+    "db_id": "codebase_community",
+    "question": "What are the name of badge that users who have the highest reputation obtained?",
+    "evidence": "highest reputation refers to Max(Reputation); user refers to UserId",
+    "SQL": "SELECT DISTINCT T2.name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Reputation = (SELECT MAX(Reputation) FROM users);",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 612,
+    "db_id": "codebase_community",
+    "question": "What is the name of badge that the user whose display name is \"Pierre\" obtained?",
+    "evidence": "",
+    "SQL": "SELECT T2.Name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'Pierre'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 613,
+    "db_id": "codebase_community",
+    "question": "List out the dates that users who are located in Rochester, NY obtained their badges?",
+    "evidence": "\"Rochester, NY\" is the Location of user; user refers to UserId",
+    "SQL": "SELECT T2.Date FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Location = 'Rochester, NY'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 620,
+    "db_id": "codebase_community",
+    "question": "State the number of views of users who obtained the badge on 7/19/2010 7:39:08 PM.",
+    "evidence": "on 7/19/2010 7:39:08 PM refers to Date = '2010-07-19 19:39:08.0'",
+    "SQL": "SELECT T1.Views FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T2.Date = '2010-07-19 19:39:08.0'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 640,
+    "db_id": "codebase_community",
+    "question": "Calculate the difference in view count of posts posted by Mornington and view count of posts posted by Amos.",
+    "evidence": "Difference refers to subtraction; Mornington and Amos are user display names.",
+    "SQL": "SELECT SUM(CASE WHEN T1.DisplayName = 'Mornington' THEN T2.ViewCount ELSE 0 END) - SUM(CASE WHEN T1.DisplayName = 'Amos' THEN T2.ViewCount ELSE 0 END) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName IN ('Mornington', 'Amos')",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 648,
+    "db_id": "codebase_community",
+    "question": "Provide the users' display names and available website URLs of the post with favorite count of more than 150.",
+    "evidence": "favorite count of more than 150 refers to FavoriteCount > 150;",
+    "SQL": "SELECT T1.DisplayName, T1.WebsiteUrl FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T2.FavoriteCount > 150",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 667,
+    "db_id": "codebase_community",
+    "question": "What is the title of the post with the oldest post link?",
+    "evidence": "the oldest post link refers to MIN(CreaionDate);",
+    "SQL": "SELECT T1.Title FROM posts AS T1 INNER JOIN postLinks AS T2 ON T2.PostId = T1.Id ORDER BY T1.CreaionDate LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 670,
+    "db_id": "codebase_community",
+    "question": "What is the date when the youngest user made his or her first post?",
+    "evidence": "the youngest user refers to MIN(Age); first post refers to MIN(CreaionDate);",
+    "SQL": "SELECT T2.CreaionDate FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.Age IS NOT NULL ORDER BY T1.Age, T2.CreaionDate LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 674,
+    "db_id": "codebase_community",
+    "question": "Who has the highest reputation? Please give the display name.",
+    "evidence": "the highest reputation refers to MAX(Reputation);",
+    "SQL": "SELECT DisplayName FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users )",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 696,
+    "db_id": "codebase_community",
+    "question": "Count the number of posts with a tag specified as 'careers'.",
+    "evidence": "tag specified as 'careers' refers to TagName = 'careers';",
+    "SQL": "SELECT COUNT(Id) FROM tags WHERE TagName = 'careers'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 698,
+    "db_id": "codebase_community",
+    "question": "How many comments and answers were left by the users on the post with the title 'Clustering 1D data'?",
+    "evidence": "",
+    "SQL": "SELECT CommentCount, AnswerCount FROM posts WHERE Title = 'Clustering 1D data';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 708,
+    "db_id": "codebase_community",
+    "question": "List the creation date and age of the user that commented with webiste.",
+    "evidence": "commented with webiste refers to the value contains 'http://'",
+    "SQL": "SELECT T2.CreationDate, T2.Age FROM comments AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T1.text LIKE '%http://%'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 709,
+    "db_id": "codebase_community",
+    "question": "In comments with 0 score, how many of the posts have view count lower than 5?",
+    "evidence": "view count lower than 5 refers to ViewCount < 5;",
+    "SQL": "SELECT COUNT(DISTINCT T2.Id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.ViewCount < 5 AND T1.Score = 0",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 710,
+    "db_id": "codebase_community",
+    "question": "In posts with 1 comment, how many of the comments have 0 score?",
+    "evidence": "in posts with 1 comment refers to CommentCount = 1;",
+    "SQL": "SELECT COUNT(T1.id)\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T2.CommentCount = 1 AND T1.Score = 0;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 716,
+    "db_id": "codebase_community",
+    "question": "Among the comments with scores between 5 to 10, what is the percentage of the users with 0 up votes?",
+    "evidence": "percentage = DIVIDE(COUNT(UserId where UpVotes = 0 and Score BETWEEN 5 and 10))*100, (COUNT(UserId where Score BETWEEN 5 and 10));",
+    "SQL": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.UpVotes = 0 THEN T1.Id END) AS REAL) * 100/ COUNT(DISTINCT T1.Id) AS per FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T2.Score BETWEEN 5 AND 10",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 721,
+    "db_id": "superhero",
+    "question": "How many superheroes have blue eyes?",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id;",
+    "SQL": "SELECT COUNT(T1.id)\nFROM superhero AS T1\nINNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id\nWHERE T2.colour = 'Blue';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 744,
+    "db_id": "superhero",
+    "question": "Between DC and Marvel Comics, which publisher has published more superheroes? Find the difference in the number of superheroes they have published.",
+    "evidence": "DC refers to publisher_name = 'DC Comics'; Marvel Comics refers to publisher_name = 'Marvel Comics'; calculation = SUBTRACT(SUM(publisher_name = 'Marvel Comics'), SUM(publisher_name = 'DC Comics'))",
+    "SQL": "SELECT SUM(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.publisher_name = 'DC Comics' THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 752,
+    "db_id": "superhero",
+    "question": "Give the name of the alien superheroes.",
+    "evidence": " ",
+    "SQL": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Alien'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 765,
+    "db_id": "superhero",
+    "question": "How many heroes have stealth power?",
+    "evidence": " ",
+    "SQL": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 776,
+    "db_id": "superhero",
+    "question": "Provide the hero name and race of Charles Chandler.",
+    "evidence": "hero name refers to superhero_name; Charles Chandler is the full name of superhero;",
+    "SQL": "SELECT T1.superhero_name, T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.full_name = 'Charles Chandler'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 809,
+    "db_id": "superhero",
+    "question": "What is the publisher name of the superhero ID 38?",
+    "evidence": "",
+    "SQL": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.id = 38",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 811,
+    "db_id": "superhero",
+    "question": "Give the alignment and superpowers of the superhero named Atom IV.",
+    "evidence": "superpowers refers to power_name;",
+    "SQL": "SELECT T4.alignment, T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T3.id = T2.power_id INNER JOIN alignment AS T4 ON T1.alignment_id = T4.id WHERE T1.superhero_name = 'Atom IV'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 820,
+    "db_id": "superhero",
+    "question": "How strong is the Hulk?",
+    "evidence": "how strong refers to attribute_value WHERE attribute_name = 'Strength'; the Hulk refers to superhero_name = 'Hulk';",
+    "SQL": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T1.superhero_name = 'Hulk' AND T3.attribute_name = 'Strength'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 822,
+    "db_id": "superhero",
+    "question": "How many green-skinned villains are there in the superhero universe?",
+    "evidence": "green-skinned refers to colour.colour = 'Green' WHERE skin_colour_id = colour.id; villains refers to alignment = 'Bad';",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'Bad' AND T3.colour = 'Green'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 823,
+    "db_id": "superhero",
+    "question": "How many female superheroes are in Marvel Comics?",
+    "evidence": "female refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+    "SQL": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.gender = 'Female'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 827,
+    "db_id": "superhero",
+    "question": "What is the average height of a non-human superhero in Dark Horse Comics?",
+    "evidence": "average = AVG(height_cm); non-human superhero refers to race <> 'Human'; Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "SQL": "SELECT AVG(T1.height_cm) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN race AS T3 ON T1.race_id = T3.id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.race != 'Human'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 831,
+    "db_id": "superhero",
+    "question": "What is Abomination's eye colour?",
+    "evidence": "Abomination refers to superhero_name = 'Abomination'; eye colour refers to colour.colour where eye_colour_id = colour.id;",
+    "SQL": "SELECT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T1.superhero_name = 'Abomination'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 837,
+    "db_id": "superhero",
+    "question": "Give the hero ID of superhero with the lowest attribute value.",
+    "evidence": "lowest attribute value refers to MIN(attribute_value);",
+    "SQL": "SELECT hero_id FROM hero_attribute WHERE attribute_value = ( SELECT MIN(attribute_value) FROM hero_attribute )",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 852,
+    "db_id": "formula_1",
+    "question": "How many races in the year 2010 are held on grand prixs outside Asia and Europe?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(T3.raceId) FROM circuits AS T1 INNER JOIN races AS T3 ON T3.circuitID = T1.circuitId WHERE T1.country NOT IN ( 'Bahrain', 'China', 'Singapore', 'Japan', 'Korea', 'Turkey', 'UAE', 'Malaysia', 'Spain', 'Monaco', 'Azerbaijan', 'Austria', 'Belgium', 'France', 'Germany', 'Hungary', 'Italy', 'UK' ) AND T3.year = 2010",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 854,
+    "db_id": "formula_1",
+    "question": "What is the coordinates location of the circuits for Australian grand prix?",
+    "evidence": "coordinate position/location refers to lat, lng; circuits for Australian grand prix refers to races.name = 'Australian Grand Prix'",
+    "SQL": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'Australian Grand Prix'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 861,
+    "db_id": "formula_1",
+    "question": "What is his number of the driver who finished 0:01:54 in the Q3 of qualifying race No.903?",
+    "evidence": "race number refers to raceId; finished 0:0M:SS in the Q3 refers to q3 LIKE 'M:SS%'",
+    "SQL": "SELECT T2.number FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 903 AND T1.q3 LIKE '1:54%'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 870,
+    "db_id": "formula_1",
+    "question": "What's Lucas di Grassi's Q1 result in the race No. 345?",
+    "evidence": "race number refers to raceId;",
+    "SQL": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 345 AND T2.forename = 'Lucas' AND T2.surname = 'di Grassi'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 909,
+    "db_id": "formula_1",
+    "question": "Among all European Grand Prix races, what is the percentage of the races were hosted in Germany?",
+    "evidence": "European Grand Prix races refers to races.name = 'European Grand Prix'; \"hosted in Germany\" refers to circuits.country = 'Germany' (circuits table links to races via circuitId); percentage = (COUNT(DISTINCT races.raceId where circuits.country = 'Germany' and races.name = 'European Grand Prix') ÷ COUNT(DISTINCT races.raceId where races.name = 'European Grand Prix')) × 100",
+    "SQL": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.country = 'Germany' THEN T2.raceId END) AS REAL) * 100 / COUNT(DISTINCT T2.raceId) FROM circuits T1 INNER JOIN races T2 ON T2.circuitId = T1.circuitId WHERE T2.name = 'European Grand Prix';",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 920,
+    "db_id": "formula_1",
+    "question": "Please list all the years that Silverstone Circuit was used in a Formula_1 race.",
+    "evidence": "",
+    "SQL": "SELECT DISTINCT T2.year FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Silverstone Circuit'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 960,
+    "db_id": "formula_1",
+    "question": "What is the average of fastest lap speed in the 2009 Spanish Grand Prix race?",
+    "evidence": "Spanish Grand Prix is the name of race refers to name = 'Spanish Grand Prix'; average fastest lap speed refers to avg(fastestLapSpeed);",
+    "SQL": "SELECT AVG(T1.fastestLapSpeed) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.year = 2009 AND T2.name = 'Spanish Grand Prix'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 966,
+    "db_id": "formula_1",
+    "question": "How many driver participated in race ID number 18?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(driverId) FROM driverStandings WHERE raceId = 18",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 970,
+    "db_id": "formula_1",
+    "question": "List the top 3 German drivers who were born from 1980–1990 with the fastest lap time.",
+    "evidence": "“Fastest lap time” is taken as the minimum lap time (in milliseconds) across a driver’s recorded laps.",
+    "SQL": "SELECT d.driverId,\n       (d.forename || ' ' || d.surname) AS driver_name,\n       MIN(lt.milliseconds) AS best_lap_ms\nFROM drivers AS d\nJOIN lapTimes AS lt ON lt.driverId = d.driverId\nWHERE d.nationality = 'German'\n  AND STRFTIME('%Y', d.dob) BETWEEN '1980' AND '1990'\n  AND lt.milliseconds IS NOT NULL\nGROUP BY d.driverId, driver_name\nORDER BY best_lap_ms ASC, driver_name ASC\nLIMIT 3;",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 984,
+    "db_id": "formula_1",
+    "question": "What is the website of the constructor who tallied the most total wins.",
+    "evidence": "introduction website refers to url;",
+    "SQL": "SELECT T1.url FROM constructors AS T1 INNER JOIN constructorStandings AS T2 on T1.constructorId = T2.constructorId ORDER BY T2.wins DESC, T2.constructorId ASC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 988,
+    "db_id": "formula_1",
+    "question": "List down top 3 German drivers who has the shortest average pit stop duration and were born between 1980-1985.",
+    "evidence": "Full name of the driver refers to drivers.forename and drivers.surname; born between 1980-1985 refers to 1980 <= year(dob) <= 1985; Average pitstop duration refers to Divide(SUM(duration),COUNT(duration)); shortest average refers to Min(avg(duration));",
+    "SQL": "SELECT T2.forename, T2.surname FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T2.nationality = 'German' AND CAST(STRFTIME('%Y', T2.dob) AS INTEGER) BETWEEN 1980 AND 1985 GROUP BY T2.driverId, T2.forename, T2.surname ORDER BY AVG(T1.milliseconds) LIMIT 3",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1027,
+    "db_id": "european_football_2",
+    "question": "Indicate the full names of the top 10 players with the highest penalties rating.",
+    "evidence": "Interpret 'highest number of penalties' as the highest penalty attribute value per player across records.",
+    "SQL": "SELECT t2.player_name\nFROM Player_Attributes AS t1\nJOIN Player AS t2 ON t1.player_api_id = t2.player_api_id\nGROUP BY t2.player_api_id, t2.player_name\nORDER BY MAX(t1.penalties) DESC, t2.player_api_id ASC\nLIMIT 10;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1059,
+    "db_id": "european_football_2",
+    "question": "Please list player names which are higher than 180.",
+    "evidence": "height>180;",
+    "SQL": "SELECT player_name FROM Player WHERE height > 180",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1066,
+    "db_id": "european_football_2",
+    "question": "What is the passing class of CLB team?",
+    "evidence": "passing class refers to buildUpPlayPassingClass; CLB refers to team_short_name = 'CLB';",
+    "SQL": "SELECT t2.buildUpPlayPassingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'CLB'\nORDER BY t2.id DESC \nLIMIT 1;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1080,
+    "db_id": "european_football_2",
+    "question": "Among the players whose preferred foot was the left foot when attacking, how many of them would remain in his position when the team attacked?",
+    "evidence": "\"preferred foot was the left foot when attaching\" refers to preferred_foot = 'left'; players who would \"remain in his position when the team attacked\" refers to attacking_work_rate = 'low';",
+    "SQL": "SELECT COUNT(DISTINCT player_api_id) FROM Player_Attributes WHERE preferred_foot = 'left' AND attacking_work_rate = 'low'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1133,
+    "db_id": "european_football_2",
+    "question": "How many football players born after the 1990s have the first name 'Aaron'?",
+    "evidence": "first name 'Aaron' refers to player_name LIKE 'Aaron%'; born after the 1990s refers to birthday > '1990'",
+    "SQL": "SELECT COUNT(id)\nFROM Player\nWHERE birthday > '1990' AND player_name LIKE 'Aaron%';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1144,
+    "db_id": "european_football_2",
+    "question": "Please state the finishing rate and curve score of the player who has the heaviest weight.",
+    "evidence": "finishing rate refer to finishing; curve score refer to curve; heaviest weight refers to MAX(weight)",
+    "SQL": "SELECT id, finishing, curve FROM Player_Attributes WHERE player_api_id = ( SELECT player_api_id FROM Player ORDER BY weight DESC LIMIT 1 ) LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1145,
+    "db_id": "european_football_2",
+    "question": "Which top 4 leagues had the most games in the 2015-2016 season?",
+    "evidence": "in the 2015-2016 season refers to season = '2015/2016'; top 4 leagues with most games refers to League.name ORDER BY COUNT(id) DESC LIMIT 4",
+    "SQL": "SELECT t1.name FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2015/2016' GROUP BY t1.name ORDER BY COUNT(t2.id) DESC LIMIT 4",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1149,
+    "db_id": "thrombosis_prediction",
+    "question": "Are there more in-patient or outpatient who were male? What is the deviation in percentage?",
+    "evidence": "male refers to SEX = 'M'; in-patient refers to Admission = '+'; outpatient refers to Admission = '-'; percentage = DIVIDE(COUNT(ID) where SEX = 'M' and Admission = '+', COUNT(ID) where SEX  = 'M' and Admission = '-')",
+    "SQL": "SELECT CAST(SUM(CASE WHEN Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100 / SUM(CASE WHEN Admission = '-' THEN 1 ELSE 0 END) FROM Patient WHERE SEX = 'M'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1162,
+    "db_id": "thrombosis_prediction",
+    "question": "How many female patients who came at the hospital in 1997 was immediately followed at the outpatient clinic?",
+    "evidence": "female refers to sex = 'F'; came at the hospital in 1997 refers to year(Description) = '1997'; immediately followed at the outpatient clinic refers to Admission = '-'",
+    "SQL": "SELECT COUNT(*) FROM Patient WHERE STRFTIME('%Y', Description) = '1997' AND SEX = 'F' AND Admission = '-'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1176,
+    "db_id": "thrombosis_prediction",
+    "question": "What was the anti-nucleus antibody concentration level for the patient id 3605340 on 1996/12/2?",
+    "evidence": "anti-nucleus antibody refers to ANA; 1996/12/2 refers to `Examination Date` = '1996-12-02'",
+    "SQL": "SELECT ANA FROM Examination WHERE ID = 3605340 AND `Examination Date` = '1996-12-02'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1196,
+    "db_id": "thrombosis_prediction",
+    "question": "What is the most common sign of patients with SLE disease?",
+    "evidence": "most common sign refers to the symptom that appears most frequently; SLE refers to diagnosis",
+    "SQL": "SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1205,
+    "db_id": "thrombosis_prediction",
+    "question": "Was the patient with the number 57266's uric acid within a normal range?",
+    "evidence": "uric acid within a normal range refers to UA > 8.0 and SEX = 'M' OR UA > 6.5 and SEX = 'F'",
+    "SQL": "SELECT CASE WHEN (T1.SEX = 'F' AND T2.UA > 6.5) OR (T1.SEX = 'M' AND T2.UA > 8.0) THEN true ELSE false END FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.ID = 57266",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1218,
+    "db_id": "thrombosis_prediction",
+    "question": "What is the percentage of the female patient whose uric acid (UA) beyond the normal range?",
+    "evidence": "female refers to SEX = 'F'; normal UA range is up to 8.0 for males and up to 6.5 for females",
+    "SQL": "SELECT CAST(SUM(CASE WHEN T2.UA > 6.5 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'F'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1232,
+    "db_id": "thrombosis_prediction",
+    "question": "Provide ID, sex and age of patient who has blood glucose (GLU) not within normal range but with total cholesterol(T-CHO) within normal range.",
+    "evidence": "age = SUBTRACT(year(current_timestamp), year(Birthday)); blood glucose (GLU) not within normal range refers to GLU > = 180; total cholesterol(T-CHO) within normal range refers to `T-CHO` < 250; ",
+    "SQL": "SELECT DISTINCT T1.ID, T1.SEX , STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GLU >= 180 AND T2.`T-CHO` < 250",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1237,
+    "db_id": "thrombosis_prediction",
+    "question": "Among all outpatients, list out those have low hemoglobin level. State the different IDs and their sex.",
+    "evidence": "outpatients refers to Admission = '-'; low hemoglobin level refers to HGB < 10;",
+    "SQL": "SELECT DISTINCT T1.ID, T1.SEX FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.HGB < 10 AND T1.Admission = '-'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1295,
+    "db_id": "thrombosis_prediction",
+    "question": "Among the patients whose total bilirubin is over the normal range, how many of them have a peripheral pattern observed in the sheet of ANA examination?",
+    "evidence": "total bilirubin is over the normal range refers to `T-BIL` > = 2.0; peripheral pattern is observed in the sheet of ANA examination refers to that ANA Pattern contains 'P';",
+    "SQL": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.`T-BIL` >= 2 AND T3.`ANA Pattern` LIKE '%P%'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1310,
+    "db_id": "thrombosis_prediction",
+    "question": "For the male patients that have a normal prothrombin time, what is their average prothrombin time?",
+    "evidence": "male refers to Sex = 'M'; normal prothrombin time refer to PT < 14; average prothrombin time = AVG(PT);",
+    "SQL": "SELECT AVG(T2.PT) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.PT < 14 AND T1.SEX = 'M'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1316,
+    "db_id": "student_club",
+    "question": "Please list the phone numbers of the students from the Student_Club that has attended the event \"Women's Soccer\".",
+    "evidence": "Women's Soccer is an event name; phone numbers refers to phone",
+    "SQL": "SELECT T3.phone FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T1.event_name = 'Women''s Soccer'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1346,
+    "db_id": "student_club",
+    "question": "Tell the phone number of \"Carlo Jacobs\".",
+    "evidence": "Carlo Jacobs is the full name; full name refers to first_name, last_name;",
+    "SQL": "SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1350,
+    "db_id": "student_club",
+    "question": "What is the status of the event which bought \"Post Cards, Posters\" on 2019/8/20?",
+    "evidence": "'Post Cards, Posters' is an expense description; on 2019/8/20 refers to expense_date = '2019-8-20'; status of event refers to event_status",
+    "SQL": "SELECT T1.event_status FROM budget AS T1 INNER JOIN expense AS T2 ON T1.budget_id = T2.link_to_budget WHERE T2.expense_description = 'Post Cards, Posters' AND T2.expense_date = '2019-08-20'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1362,
+    "db_id": "student_club",
+    "question": "How many cities are there in Orange County, Virginia?",
+    "evidence": "Orange County is the county name, Virginia is the state name",
+    "SQL": "SELECT COUNT(city) FROM zip_code WHERE county = 'Orange County' AND state = 'Virginia'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1373,
+    "db_id": "student_club",
+    "question": "How many of the members' hometowns are from Maryland state?",
+    "evidence": "",
+    "SQL": "SELECT COUNT(T2.member_id)\nFROM zip_code AS T1\nINNER JOIN member AS T2 ON T1.zip_code = T2.zip\nWHERE T1.state = 'Maryland';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1378,
+    "db_id": "student_club",
+    "question": "What is the highest amount of budget spend for an event?",
+    "evidence": "highest amount of budget spend refers to MAX(spent)",
+    "SQL": "SELECT MAX(spent) FROM budget",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1384,
+    "db_id": "student_club",
+    "question": "How many income generated by Grant Gilmour?",
+    "evidence": "income generated refers to income.amount",
+    "SQL": "SELECT SUM(T2.amount) FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Grant' AND T1.last_name = 'Gilmour'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1386,
+    "db_id": "student_club",
+    "question": "What is the total expense for the Yearly Kickoff?",
+    "evidence": "'Yearly Kickoff' is an event name; total expense refers to SUM(cost)",
+    "SQL": "SELECT SUM(T3.cost) FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T1.event_name = 'Yearly Kickoff'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1398,
+    "db_id": "student_club",
+    "question": "Name the event with the highest amount spent on advertisement.",
+    "evidence": "advertisement refers to category = 'Advertisement'; highest amount spent refers to the maximum value in the spent column for advertisement category",
+    "SQL": "SELECT T2.event_name FROM budget AS T1 INNER JOIN event AS T2 ON T1.link_to_event = T2.event_id WHERE T1.category = 'Advertisement' ORDER BY T1.spent DESC, T2.event_id ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1403,
+    "db_id": "student_club",
+    "question": "Indicate the name of the closed event whose cost has exceeded the budget the most.",
+    "evidence": "closed events refers to event_name where status = 'Closed'; exceed the budget the most refers to MIN(remaining) where remaining < 0",
+    "SQL": "SELECT T2.event_name FROM budget AS T1 INNER JOIN event AS T2 ON T2.event_id = T1.link_to_event WHERE T1.event_status = 'Closed' AND T1.remaining < 0 ORDER BY T1.remaining LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1407,
+    "db_id": "student_club",
+    "question": "Among the budgets for Advertising, list out top three which have the most budgeted amount?",
+    "evidence": "Advertising is the category of budget; budgeted amount refers to amount",
+    "SQL": "SELECT budget_id FROM budget WHERE category = 'Advertisement' ORDER BY amount DESC, budget_id ASC LIMIT 3",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1435,
+    "db_id": "student_club",
+    "question": "List the names of closed event as \"game\" that was closed from 3/15/2019 to 3/20/2020.",
+    "evidence": "name of events refers event_name; game event that was closed refers to type = 'Game' where status = 'Closed'; event_date BETWEEN '2019-03-15' and '2020-03-20'; ",
+    "SQL": "SELECT DISTINCT event_name FROM event WHERE type = 'Game' AND date(SUBSTR(event_date, 1, 10)) BETWEEN '2019-03-15' AND '2020-03-20' AND status = 'Closed'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1448,
+    "db_id": "student_club",
+    "question": "Find the name and date of events with expenses for pizza that were more than fifty dollars but less than a hundred dollars.",
+    "evidence": "name of event refers to event_name; date of event refers to event_date; expenses for pizza refers to expense_description = 'Pizza' where cost > 50 and cost < 100",
+    "SQL": "SELECT T1.event_name, T1.event_date FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T3.expense_description = 'Pizza' AND T3.cost > 50 AND T3.cost < 100",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1451,
+    "db_id": "student_club",
+    "question": "Among the members who incurred expenses in more than one event, who paid the most amount?",
+    "evidence": "",
+    "SQL": "SELECT T2.member_id FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id INNER JOIN budget AS T3 ON T1.link_to_budget = T3.budget_id INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id GROUP BY T2.member_id HAVING COUNT(DISTINCT T4.event_id) > 1 ORDER BY SUM(T1.cost) DESC LIMIT 1",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1454,
+    "db_id": "student_club",
+    "question": "What is the percentage of the cost for the meeting events?",
+    "evidence": "meeting events refers to type = 'Meeting'; percentage = DIVIDE( SUM(cost), COUNT(event_id)) * 100",
+    "SQL": "SELECT SUM(CASE WHEN T1.type = 'Meeting' THEN T3.cost ELSE 0 END) * 100 / SUM(T3.cost) FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1458,
+    "db_id": "student_club",
+    "question": "Calculate the difference in the percentage of members in New Jersey and Vermont.",
+    "evidence": "SUBTRACT( DIVIDE( SUM(state = 'New Jersey'), COUNT(position = 'Member')), DIVIDE( SUM(state = 'Vermont'), COUNT(position = 'Member')) )",
+    "SQL": "SELECT CAST((SUM(CASE WHEN T2.state = 'New Jersey' THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.state = 'Vermont' THEN 1 ELSE 0 END)) AS REAL) * 100 / COUNT(T1.member_id) AS diff FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1459,
+    "db_id": "student_club",
+    "question": "What is the major of Garrett Gerke and which department does it belong to?",
+    "evidence": "major refers to major name;",
+    "SQL": "SELECT T2.major_name, T2.department FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.first_name = 'Garrett' AND T1.last_name = 'Gerke'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1474,
+    "db_id": "debit_card_specializing",
+    "question": "Which customers, paying in CZK, consumed the most gas in 2011?",
+    "evidence": "Year 2011 can be presented as Between 201101 And 201112, which means between January and December in 2011",
+    "SQL": "SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T2.Date BETWEEN 201101 AND 201112 GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) DESC, T1.CustomerID ASC LIMIT 1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1475,
+    "db_id": "debit_card_specializing",
+    "question": "How many customers in KAM had a consumption of less than 30,000 for the year 2012?",
+    "evidence": "Year 2012 can be presented as Between 201201 And 201212, which means between January and December in 2012",
+    "SQL": "SELECT COUNT(*) FROM ( SELECT T2.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Segment = 'KAM' AND SUBSTRING(T2.Date, 1, 4) = '2012' GROUP BY T2.CustomerID HAVING SUM(T2.Consumption) < 30000 ) AS t1",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1482,
+    "db_id": "debit_card_specializing",
+    "question": "Which of the three segments—SME, LAM and KAM—has the biggest and lowest percentage increases in consumption paid in EUR between 2012 and 2013?",
+    "evidence": "Increase or Decrease = consumption for 2013 - consumption for 2012; Percentage of Increase = (Increase or Decrease / consumption for 2012) * 100%; The first 4 strings of the Date values in the yearmonth table can represent year;",
+    "SQL": "SELECT CAST((SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2012%', T2.Consumption, 0))) AS FLOAT) * 100 / NULLIF(SUM(IIF(T1.Segment = 'SME' AND T2.Date LIKE '2012%', T2.Consumption, 0)), 0) AS SME_Percentage, CAST((SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2012%', T2.Consumption, 0))) AS FLOAT) * 100 / NULLIF(SUM(IIF(T1.Segment = 'LAM' AND T2.Date LIKE '2012%', T2.Consumption, 0)), 0) AS LAM_Percentage, CAST((SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2013%', T2.Consumption, 0)) - SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2012%', T2.Consumption, 0))) AS FLOAT) * 100 / NULLIF(SUM(IIF(T1.Segment = 'KAM' AND T2.Date LIKE '2012%', T2.Consumption, 0)), 0) AS KAM_Percentage FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'EUR'",
+    "difficulty": "challenging"
+  },
+  {
+    "question_id": 1486,
+    "db_id": "debit_card_specializing",
+    "question": "Is it true that more SMEs pay in Czech koruna than in euros? If so, how many more?",
+    "evidence": "Amount of more SMEs = Total of SMEs pay using Currency CZK - Total of SMEs pay using Currency EUR",
+    "SQL": "SELECT SUM(Currency = 'CZK') - SUM(Currency = 'EUR') FROM customers WHERE Segment = 'SME'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1491,
+    "db_id": "debit_card_specializing",
+    "question": "Which country has more 'value for money' gas stations? Please give a total number of 'value for money' gas stations in each country.",
+    "evidence": "",
+    "SQL": "SELECT Country,\n       COUNT(*) AS TotalCount,\n       CASE WHEN COUNT(*) = (\n           SELECT MAX(cnt)\n           FROM (\n             SELECT COUNT(*) AS cnt\n             FROM gasstations\n             WHERE Segment = 'Value for money'\n             GROUP BY Country\n           ) sub\n       ) THEN 1 ELSE 0 END AS is_top\nFROM gasstations\nWHERE Segment = 'Value for money'\nGROUP BY Country\nORDER BY TotalCount DESC, Country ASC;",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1499,
+    "db_id": "debit_card_specializing",
+    "question": "What is the biggest monthly consumption of the customers who use euro as their currency?",
+    "evidence": "biggest monthly consumption = MAX(Consumption)",
+    "SQL": "SELECT\n  MAX(y.Consumption) AS biggest_monthly_consumption\nFROM yearmonth AS y\nJOIN customers AS c\n  ON c.CustomerID = y.CustomerID\nWHERE c.Currency = 'EUR';",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1506,
+    "db_id": "debit_card_specializing",
+    "question": "Please list the product descriptions of the transactions taken place in the gas stations in the Czech Republic.",
+    "evidence": "Czech Republic can be represented as the Country value in the gasstations table is 'CZE'; ",
+    "SQL": "SELECT DISTINCT T3.Description FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID INNER JOIN products AS T3 ON T1.ProductID = T3.ProductID WHERE T2.Country = 'CZE'",
+    "difficulty": "moderate"
+  },
+  {
+    "question_id": 1515,
+    "db_id": "debit_card_specializing",
+    "question": "What segment did the customer have at 2012/8/23 21:20:00?",
+    "evidence": "'2012/8/23' can be represented by '2012-08-23'",
+    "SQL": "SELECT T2.Segment FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.date = '2012-08-23' AND T1.time = '21:20:00'",
+    "difficulty": "simple"
+  },
+  {
+    "question_id": 1528,
+    "db_id": "debit_card_specializing",
+    "question": "What is the percentage of \"premium\" against the overall segment in Country = \"SVK\"?",
+    "evidence": "",
+    "SQL": "SELECT CAST(SUM(IIF(Country = 'SVK' AND Segment = 'Premium', 1, 0)) AS FLOAT) * 100 / SUM(IIF(Country = 'SVK', 1, 0)) FROM gasstations",
+    "difficulty": "simple"
+  }
+]

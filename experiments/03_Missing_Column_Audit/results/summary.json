@@ -1,0 +1,15 @@
+{
+  "qwen3_0_6b": {
+    "n": 79,
+    "no_verified_alternative": 45,
+    "correct_but_uses_or_may_use_hidden_column": 17,
+    "structural_alternative_unverified": 17
+  },
+  "qwen2_5_coder_1_5b": {
+    "n": 115,
+    "no_verified_alternative": 57,
+    "structural_alternative_unverified": 39,
+    "correct_but_uses_or_may_use_hidden_column": 18,
+    "verified_alternative": 1
+  }
+}

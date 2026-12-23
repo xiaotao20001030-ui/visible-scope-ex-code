@@ -1,0 +1,2 @@
+1034 1032
+[{'question_id': '455', 'correct': 0, 'error': "OperationalError: Could not decode to UTF-8 column 'last_name' with text 'Treyes Albarrac��N'"}, {'question_id': '456', 'correct': 0, 'error': "OperationalError: Could not decode to UTF-8 column 'last_name' with text 'Treyes Albarrac��N'"}]

@@ -1,0 +1,46 @@
+{
+  "frozen_at_utc": "2026-11-24T02:09:24+00:00",
+  "question_set": "BIRD public dev B, reference columns complete, no participation in prior repair cohorts",
+  "selection": "smallest SHA-256 of salt:question_id, with no selection by accuracy or trigger",
+  "salt": "20261124-original-patch-complete-B-v1",
+  "eligible_count": 522,
+  "excluded_prior_repair_questions": 363,
+  "questions": 120,
+  "databases": 11,
+  "cohort_sha256": "c3ccef7d2c5a88fe22b36b06b1832b2784ab28796565002577b2596f73e642b2",
+  "sources_sha256": {
+    "data/frozen_inputs/e3_dev_variants.jsonl": "43ced10ea21b5024ff5ee3c525e5b2c64fda273de36e80e30103c3c3a9215027",
+    "data/frozen_inputs/grast_rankings_runA.jsonl": "d7f9176be1935d8410f3e9f996521297fff6f5e29458d901ca1bc8d277f27d3c",
+    "data/bird_metadata/dev_1534_20251106.json": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+    "experiments/01_BIRD_Core_Dose_GRAST/split_and_labels.json": "db70bcdee93be0e9470eb1faace11fc716780ad43689121132c8250fd3ee2a6a",
+    "experiments/06_Adaptive_Schema_Repair/inputs/pilot_population.jsonl": "99a32ca60fa0af0ff5cf7e59418f490086944451dc73dabe74e0d829d753ad82",
+    "experiments/07_Targeted_Repair_Followup/inputs/cohort.jsonl": "69b7e8eb6379445cc6ffc2131e96d99e03758f8305936c058c1b5b5e69773d66",
+    "experiments/07_Targeted_Repair_Followup/followup.py": "1490048020cf1d73410edfb5991baa04f7a7a71e67b10bb512e25d4192fb756f",
+    "experiments/07_Targeted_Repair_Followup/freeze_holdout.py": "e50298d7dac248d094728c20f11460c3e561ae2ec48ded9a4aba25e8123881f4",
+    "experiments/07_Targeted_Repair_Followup/run_fresh_holdout.sh": "2cf4e5bdaa7fde058974d4e7fda130fec2d0f254095bf728d389497a0c5fe923",
+    "experiments/07_Targeted_Repair_Followup/rescore_saved.py": "75b02ca22fc472073c575933471aada805ff51b0f635dd45e287a78055159d8f",
+    "experiments/07_Targeted_Repair_Followup/analyze_triggers.py": "96bed9e27c9bb5e86eb8454367d31254f3a276ab75731593e542f7427c4c870e",
+    "experiments/06_Adaptive_Schema_Repair/common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+    "experiments/06_Adaptive_Schema_Repair/generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+    "experiments/06_Adaptive_Schema_Repair/prepare_variants.py": "c6ea0fca219afcb61178a4ee3cce2fbdd65a9feedcdf2250ef4c5c90b9ed42e7",
+    "experiments/06_Adaptive_Schema_Repair/score_and_report.py": "fea6b9a5c11c628472cbcb4c316994efa8a1a7e3cb013318398fbdb97341908e",
+    "experiments/04_E3_Unified_Rerun/predictions/qwen3_0_6b.jsonl": "2b9e9d73b1cbbccd17783e37a9976d1b515eed22e85d7c85dc11a970679eb1f1",
+    "experiments/04_E3_Unified_Rerun/predictions/qwen2_5_coder_1_5b.jsonl": "db443372b1782fffce8074b2ec2678e115a2cd617cee943a52a9410aa2f59d2d"
+  },
+  "models": [
+    "qwen3_0_6b",
+    "qwen2_5_coder_1_5b"
+  ],
+  "arms": [
+    "retry",
+    "expand",
+    "always_patch"
+  ],
+  "frozen_gate_reference": 0.85,
+  "schema_tokens_cap": 320,
+  "maximum_added_columns": 4,
+  "max_second_pass_calls": 1,
+  "max_new_tokens": 1024,
+  "temperature": 0.0,
+  "seed": 20261019
+}

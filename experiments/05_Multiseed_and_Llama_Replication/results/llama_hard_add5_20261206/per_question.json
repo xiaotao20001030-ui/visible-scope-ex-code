@@ -1,0 +1,5329 @@
+[
+  {
+    "question_id": "1",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "2",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "3",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "6",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "7",
+    "db_id": "california_schools",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "9",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "10",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "11",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "14",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "15",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "17",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "18",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "19",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "21",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "23",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "26",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "28",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "29",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "30",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "31",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "33",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "35",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "36",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "38",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "39",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "40",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "44",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "48",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "51",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "53",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "55",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "58",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "60",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "63",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "64",
+    "db_id": "california_schools",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "65",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "66",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "73",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "74",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "75",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "76",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "85",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "87",
+    "db_id": "california_schools",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "88",
+    "db_id": "california_schools",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "90",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "93",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "98",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "102",
+    "db_id": "financial",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "104",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "105",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "107",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "108",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "110",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "111",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "113",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "115",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "116",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "119",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "120",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "121",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "125",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "126",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "127",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "130",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "131",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "140",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "141",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "144",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "145",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "148",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "149",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "150",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "153",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "156",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "158",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "163",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "164",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "165",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "166",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "167",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "168",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "169",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "171",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "172",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "174",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "175",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "177",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "178",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "179",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "181",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "182",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "183",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "187",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "188",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "190",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "191",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "194",
+    "db_id": "financial",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "197",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "198",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "199",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "201",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "202",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "206",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "214",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "221",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "225",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "228",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "231",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "233",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "235",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "236",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "238",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "240",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "244",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "245",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "247",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "248",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "249",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "251",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "252",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "254",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "257",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "258",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "259",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "264",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "266",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "267",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "270",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "278",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "279",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "280",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "282",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "283",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "284",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "285",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "291",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "292",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "293",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "294",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "295",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "296",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "299",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "302",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "303",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "306",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "307",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "310",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "311",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "313",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "314",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "315",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "316",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "321",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "322",
+    "db_id": "toxicology",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "323",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "324",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "327",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "329",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "330",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "332",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "334",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "335",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "336",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "337",
+    "db_id": "toxicology",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "341",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "342",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "344",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "345",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "348",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "349",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "356",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "358",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "359",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "361",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "362",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "364",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "366",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "367",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "369",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "372",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "378",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "379",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "380",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "381",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "382",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "383",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "385",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "387",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "388",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "389",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "391",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "395",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "396",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "397",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "398",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "404",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "405",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "406",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "408",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "414",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "415",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "417",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "419",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "422",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "424",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "425",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "428",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "430",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "431",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "432",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "438",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "439",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "442",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "443",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "444",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "447",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "448",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "449",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "450",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "452",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "453",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "454",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "455",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "458",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "459",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "465",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "466",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "467",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "469",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "470",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "471",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "477",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "481",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "482",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "483",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "485",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "486",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "487",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "488",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "490",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "494",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "496",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "498",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "499",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "500",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "502",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "504",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "505",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "510",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "511",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "513",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "516",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "517",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "519",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "523",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "524",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "526",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "527",
+    "db_id": "card_games",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "529",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "530",
+    "db_id": "card_games",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "533",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "535",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "536",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "537",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "540",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "541",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "542",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "544",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "545",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "549",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "551",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "553",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "556",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "557",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "559",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "561",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "562",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "563",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "564",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "565",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "568",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "574",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "577",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "579",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "580",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "582",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "583",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "586",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "589",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "592",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "593",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "594",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "596",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "601",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "602",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "607",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "610",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "612",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "613",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "614",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "616",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "619",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "620",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "622",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "624",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "627",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "629",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "630",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "633",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "636",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "637",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "639",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "640",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "645",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "647",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "648",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "650",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "653",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "655",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "657",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "661",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "663",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "664",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "665",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "666",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "667",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "668",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "669",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "670",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "671",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "672",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "674",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "677",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "682",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "685",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "686",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "691",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "693",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "695",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "696",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "697",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "698",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "699",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "700",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "703",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "704",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "707",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "708",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "709",
+    "db_id": "codebase_community",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "710",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "712",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "714",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "716",
+    "db_id": "codebase_community",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "719",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "720",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "721",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "722",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "723",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "724",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "727",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "728",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "731",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "733",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "739",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "744",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "745",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "747",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "752",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "753",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "754",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "755",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "756",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "760",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "763",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "765",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "766",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "767",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "769",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "772",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "773",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "776",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "781",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "783",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "784",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "788",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "791",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "793",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "798",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "799",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "800",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "804",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "805",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "806",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "809",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "811",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "812",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "813",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "814",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "815",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "816",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "817",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "820",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "821",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "822",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "823",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "826",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "827",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "828",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "829",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "831",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "832",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "833",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "837",
+    "db_id": "superhero",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "839",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "840",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "841",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "842",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "845",
+    "db_id": "superhero",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "846",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "848",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "849",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "851",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "852",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "854",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "858",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "859",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "860",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "861",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "863",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "866",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "868",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "869",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "870",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "871",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "874",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "876",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "878",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "879",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "880",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "883",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "888",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "889",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "891",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "898",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "900",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "902",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "903",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "904",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "905",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "909",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "913",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "915",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "919",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "920",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "922",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "923",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "925",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "927",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "929",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "932",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "934",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "938",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "941",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "943",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "945",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "948",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "951",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "952",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "953",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "955",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "956",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "958",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "960",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "961",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "965",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "966",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "969",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "970",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "972",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "973",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "974",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "976",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "977",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "980",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "982",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "983",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "984",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "986",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "987",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "988",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "989",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "995",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "996",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "998",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1000",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1001",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1002",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1003",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1007",
+    "db_id": "formula_1",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1009",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1011",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1013",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1014",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1016",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1019",
+    "db_id": "formula_1",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1020",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1021",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1023",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1024",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1025",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1027",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1029",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1031",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1032",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1033",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1036",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1041",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1042",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1043",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1044",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1045",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1046",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1047",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1049",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1050",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1051",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1057",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1059",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1061",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1064",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1066",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1067",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1069",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1073",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1076",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1080",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1081",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1084",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1089",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1091",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1093",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1097",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1098",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1101",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1104",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1105",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1107",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1108",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1109",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1110",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1114",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1116",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1121",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1123",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1126",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1129",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1130",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1132",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1133",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1134",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1136",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1137",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1140",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1141",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1143",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1144",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1145",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1146",
+    "db_id": "european_football_2",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1147",
+    "db_id": "european_football_2",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1149",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1152",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1154",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1155",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1156",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1157",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1158",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1159",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1161",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1162",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1171",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1173",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1176",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1178",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1179",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1181",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1182",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1184",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1185",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1187",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1188",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1191",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1192",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1193",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1196",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1198",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1201",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1202",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1204",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1205",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1208",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1209",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1210",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1211",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1212",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1213",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1218",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1219",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1220",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1221",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1222",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1225",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1226",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1230",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1232",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1234",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1235",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1236",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1237",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1238",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1240",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1243",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1246",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1247",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1248",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1253",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1258",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1259",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1263",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1264",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1265",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1267",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1269",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1271",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1274",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1276",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1278",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1281",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1283",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1284",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1287",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1288",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1291",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1293",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1295",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1296",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1302",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1303",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1307",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1310",
+    "db_id": "thrombosis_prediction",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1311",
+    "db_id": "thrombosis_prediction",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1312",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1313",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1315",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1316",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1318",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1319",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1322",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1324",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1325",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1328",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1329",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1333",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1334",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1336",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1337",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1340",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1342",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1346",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1347",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1350",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1351",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1352",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1353",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1354",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1356",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1360",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1361",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1362",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1367",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1368",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1370",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1372",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1373",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1375",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1377",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1378",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1380",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1382",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1384",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1386",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1388",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1389",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1390",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1393",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1394",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1395",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1397",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1398",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1399",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1400",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1403",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1407",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1408",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1410",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1413",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1414",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1416",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1420",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1423",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1424",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1426",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1433",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1435",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1437",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1440",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1441",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1446",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1447",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1448",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1451",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1453",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1454",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1455",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1458",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1459",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1460",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1462",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1464",
+    "db_id": "student_club",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1465",
+    "db_id": "student_club",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1470",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1471",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1472",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1474",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1475",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1479",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1481",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1482",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1484",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1486",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1491",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1493",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1494",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1495",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1498",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1499",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1503",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1504",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1505",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 1
+  },
+  {
+    "question_id": "1506",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1507",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1511",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1512",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1514",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1515",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1516",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1521",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 1
+  },
+  {
+    "question_id": "1522",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1523",
+    "db_id": "debit_card_specializing",
+    "add5": 1,
+    "hardadd5": 1,
+    "drop1": 0
+  },
+  {
+    "question_id": "1527",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1528",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  },
+  {
+    "question_id": "1529",
+    "db_id": "debit_card_specializing",
+    "add5": 0,
+    "hardadd5": 0,
+    "drop1": 0
+  }
+]

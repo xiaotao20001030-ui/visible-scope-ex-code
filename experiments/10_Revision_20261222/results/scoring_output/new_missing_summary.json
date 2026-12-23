@@ -1,0 +1,56 @@
+{
+  "qwen3_0_6b": {
+    "first": {
+      "n": 120,
+      "ordinary": 5,
+      "visible": 2
+    },
+    "retry": {
+      "n": 120,
+      "ordinary": 5,
+      "visible": 2
+    },
+    "expand": {
+      "n": 120,
+      "ordinary": 8,
+      "visible": 8
+    },
+    "always_patch": {
+      "n": 120,
+      "ordinary": 9,
+      "visible": 8
+    },
+    "distinct_patch": {
+      "n": 120,
+      "ordinary": 9,
+      "visible": 9
+    }
+  },
+  "qwen2_5_coder_1_5b": {
+    "first": {
+      "n": 120,
+      "ordinary": 16,
+      "visible": 2
+    },
+    "retry": {
+      "n": 120,
+      "ordinary": 15,
+      "visible": 2
+    },
+    "expand": {
+      "n": 120,
+      "ordinary": 25,
+      "visible": 20
+    },
+    "always_patch": {
+      "n": 120,
+      "ordinary": 20,
+      "visible": 20
+    },
+    "distinct_patch": {
+      "n": 120,
+      "ordinary": 21,
+      "visible": 21
+    }
+  }
+}

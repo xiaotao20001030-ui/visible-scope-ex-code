@@ -1,0 +1,23 @@
+Collecting nltk==3.9.1
+  Downloading nltk-3.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting click (from nltk==3.9.1)
+  Using cached click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting joblib (from nltk==3.9.1)
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting regex>=2021.8.3 (from nltk==3.9.1)
+  Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tqdm (from nltk==3.9.1)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting cloudpickle>=3.0 (from joblib->nltk==3.9.1)
+  Using cached cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Downloading nltk-3.9.1-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 8.7 MB/s  0:00:00
+Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (797 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 kB 15.4 MB/s  0:00:00
+Using cached click-8.5.0-py3-none-any.whl (125 kB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Using cached cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Installing collected packages: tqdm, regex, cloudpickle, click, joblib, nltk
+
+Successfully installed click-8.5.0 cloudpickle-3.1.2 joblib-1.6.0 nltk-3.9.1 regex-2026.9.29 tqdm-4.70.1

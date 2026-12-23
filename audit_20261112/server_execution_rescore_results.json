@@ -1,0 +1,604 @@
+{
+  "status": "FAIL",
+  "task_count_before_gold_timeout_exclusion": 40880,
+  "task_count": 40811,
+  "excluded_gold_timeout_qids": [
+    "518",
+    "701",
+    "1131"
+  ],
+  "excluded_gold_timeout_task_count": 69,
+  "excluded_tasks_with_nonzero_archived_score": [],
+  "unique_sql_execution_count": 25086,
+  "sql_execution_error_count": 14561,
+  "group_count": 35,
+  "mismatch_count": 33,
+  "groups": {
+    "core_dose/qwen2_5_coder_1_5b/add10": {
+      "n": 1531,
+      "expected_correct": 453,
+      "observed_correct": 452,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 686
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/add20": {
+      "n": 1531,
+      "expected_correct": 427,
+      "observed_correct": 426,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 710
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/add5": {
+      "n": 1531,
+      "expected_correct": 487,
+      "observed_correct": 486,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 664
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/add50": {
+      "n": 1531,
+      "expected_correct": 398,
+      "observed_correct": 397,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 736
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/drop1": {
+      "n": 1531,
+      "expected_correct": 381,
+      "observed_correct": 380,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 740
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/drop2": {
+      "n": 1531,
+      "expected_correct": 217,
+      "observed_correct": 216,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 986
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/drop4": {
+      "n": 1531,
+      "expected_correct": 69,
+      "observed_correct": 68,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 1333
+      }
+    },
+    "core_dose/qwen2_5_coder_1_5b/oracle": {
+      "n": 1531,
+      "expected_correct": 588,
+      "observed_correct": 587,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 558
+      }
+    },
+    "core_dose/qwen3_0_6b/add10": {
+      "n": 1531,
+      "expected_correct": 247,
+      "observed_correct": 246,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 868,
+        "prediction=ProgrammingError": 3
+      }
+    },
+    "core_dose/qwen3_0_6b/add20": {
+      "n": 1531,
+      "expected_correct": 219,
+      "observed_correct": 215,
+      "mismatches": 4,
+      "execution_errors": {
+        "prediction=OperationalError": 872
+      }
+    },
+    "core_dose/qwen3_0_6b/add5": {
+      "n": 1531,
+      "expected_correct": 272,
+      "observed_correct": 271,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 834
+      }
+    },
+    "core_dose/qwen3_0_6b/add50": {
+      "n": 1531,
+      "expected_correct": 193,
+      "observed_correct": 191,
+      "mismatches": 2,
+      "execution_errors": {
+        "prediction=OperationalError": 874
+      }
+    },
+    "core_dose/qwen3_0_6b/drop1": {
+      "n": 1531,
+      "expected_correct": 157,
+      "observed_correct": 154,
+      "mismatches": 3,
+      "execution_errors": {
+        "prediction=OperationalError": 861,
+        "prediction=ProgrammingError": 3
+      }
+    },
+    "core_dose/qwen3_0_6b/drop2": {
+      "n": 1531,
+      "expected_correct": 83,
+      "observed_correct": 80,
+      "mismatches": 3,
+      "execution_errors": {
+        "prediction=OperationalError": 1045,
+        "prediction=ProgrammingError": 1
+      }
+    },
+    "core_dose/qwen3_0_6b/drop4": {
+      "n": 1531,
+      "expected_correct": 41,
+      "observed_correct": 41,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 1294
+      }
+    },
+    "core_dose/qwen3_0_6b/oracle": {
+      "n": 1531,
+      "expected_correct": 298,
+      "observed_correct": 296,
+      "mismatches": 2,
+      "execution_errors": {
+        "prediction=OperationalError": 752
+      }
+    },
+    "e3_unified/qwen2_5_coder_1_5b/e3_256": {
+      "n": 1531,
+      "expected_correct": 376,
+      "observed_correct": 375,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 720
+      }
+    },
+    "e3_unified/qwen2_5_coder_1_5b/grast256": {
+      "n": 1531,
+      "expected_correct": 365,
+      "observed_correct": 364,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 744
+      }
+    },
+    "e3_unified/qwen3_0_6b/e3_256": {
+      "n": 1531,
+      "expected_correct": 191,
+      "observed_correct": 189,
+      "mismatches": 2,
+      "execution_errors": {
+        "prediction=OperationalError": 872,
+        "prediction=ProgrammingError": 5
+      }
+    },
+    "e3_unified/qwen3_0_6b/grast256": {
+      "n": 1531,
+      "expected_correct": 182,
+      "observed_correct": 180,
+      "mismatches": 2,
+      "execution_errors": {
+        "prediction=OperationalError": 892,
+        "prediction=ProgrammingError": 2
+      }
+    },
+    "hard_distractor/qwen2_5_coder_1_5b/hardadd5": {
+      "n": 767,
+      "expected_correct": 230,
+      "observed_correct": 230,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 326
+      }
+    },
+    "hard_distractor/qwen2_5_coder_1_5b/lowadd5": {
+      "n": 767,
+      "expected_correct": 275,
+      "observed_correct": 275,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 308
+      }
+    },
+    "hard_distractor/qwen2_5_coder_1_5b/sameadd5": {
+      "n": 767,
+      "expected_correct": 272,
+      "observed_correct": 272,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 295
+      }
+    },
+    "hard_distractor/qwen3_0_6b/hardadd5": {
+      "n": 767,
+      "expected_correct": 108,
+      "observed_correct": 107,
+      "mismatches": 1,
+      "execution_errors": {
+        "prediction=OperationalError": 414
+      }
+    },
+    "hard_distractor/qwen3_0_6b/lowadd5": {
+      "n": 767,
+      "expected_correct": 152,
+      "observed_correct": 150,
+      "mismatches": 2,
+      "execution_errors": {
+        "prediction=OperationalError": 397
+      }
+    },
+    "hard_distractor/qwen3_0_6b/sameadd5": {
+      "n": 767,
+      "expected_correct": 128,
+      "observed_correct": 128,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 392
+      }
+    },
+    "llama_dose/llama3_2_3b/add5": {
+      "n": 1531,
+      "expected_correct": 481,
+      "observed_correct": 481,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 610
+      }
+    },
+    "llama_dose/llama3_2_3b/drop1": {
+      "n": 1531,
+      "expected_correct": 301,
+      "observed_correct": 301,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 759
+      }
+    },
+    "llama_dose/llama3_2_3b/oracle": {
+      "n": 1531,
+      "expected_correct": 520,
+      "observed_correct": 520,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 580
+      }
+    },
+    "missing_audit/qwen2_5_coder_1_5b/drop1_order1": {
+      "n": 166,
+      "expected_correct": 49,
+      "observed_correct": 49,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 71
+      }
+    },
+    "missing_audit/qwen2_5_coder_1_5b/drop1_order2": {
+      "n": 166,
+      "expected_correct": 51,
+      "observed_correct": 51,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 73
+      }
+    },
+    "missing_audit/qwen2_5_coder_1_5b/drop1_order3": {
+      "n": 166,
+      "expected_correct": 49,
+      "observed_correct": 49,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 75
+      }
+    },
+    "missing_audit/qwen3_0_6b/drop1_order1": {
+      "n": 166,
+      "expected_correct": 14,
+      "observed_correct": 14,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 84
+      }
+    },
+    "missing_audit/qwen3_0_6b/drop1_order2": {
+      "n": 166,
+      "expected_correct": 16,
+      "observed_correct": 16,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 77
+      }
+    },
+    "missing_audit/qwen3_0_6b/drop1_order3": {
+      "n": 166,
+      "expected_correct": 13,
+      "observed_correct": 13,
+      "mismatches": 0,
+      "execution_errors": {
+        "prediction=OperationalError": 86
+      }
+    }
+  },
+  "mismatches": [
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/add10",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/add20",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/add5",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/add50",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/drop1",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/drop2",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/drop4",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen2_5_coder_1_5b/oracle",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add10",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add20",
+      "question_id": "15",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add20",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add20",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add20",
+      "question_id": "1432",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add5",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add50",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/add50",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop1",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop1",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop1",
+      "question_id": "1432",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop2",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop2",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/drop2",
+      "question_id": "1432",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/oracle",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "core_dose/qwen3_0_6b/oracle",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen2_5_coder_1_5b/e3_256",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen2_5_coder_1_5b/grast256",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen3_0_6b/e3_256",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen3_0_6b/e3_256",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen3_0_6b/grast256",
+      "question_id": "402",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "e3_unified/qwen3_0_6b/grast256",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "hard_distractor/qwen3_0_6b/hardadd5",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "hard_distractor/qwen3_0_6b/lowadd5",
+      "question_id": "415",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    },
+    {
+      "group": "hard_distractor/qwen3_0_6b/lowadd5",
+      "question_id": "639",
+      "expected": 1,
+      "observed": 0,
+      "match": false,
+      "error": null
+    }
+  ]
+}

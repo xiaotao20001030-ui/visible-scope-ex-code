@@ -1,0 +1,99 @@
+{
+  "model_key": "qwen2_5_coder_1_5b",
+  "family": "grast256",
+  "definition": "official EX AND no SQLite-authorizer physical read outside visible schema",
+  "read_only": true,
+  "groups": {
+    "all": {
+      "n": 1534,
+      "compile_errors": 743,
+      "official_correct": 365,
+      "official_ex_pct": 23.79400260756193,
+      "schema_faithful_correct": 346,
+      "schema_faithful_ex_pct": 22.55541069100391,
+      "gap_pp": 1.2385919165580181,
+      "official_correct_with_hidden_reads": 19,
+      "hidden_read_prevalence_among_official_correct_pct": 5.205479452054795
+    },
+    "A": {
+      "n": 767,
+      "compile_errors": 385,
+      "official_correct": 180,
+      "official_ex_pct": 23.46805736636245,
+      "schema_faithful_correct": 170,
+      "schema_faithful_ex_pct": 22.164276401564535,
+      "gap_pp": 1.303780964797914,
+      "official_correct_with_hidden_reads": 10,
+      "hidden_read_prevalence_among_official_correct_pct": 5.555555555555555
+    },
+    "B": {
+      "n": 767,
+      "compile_errors": 358,
+      "official_correct": 185,
+      "official_ex_pct": 24.11994784876141,
+      "schema_faithful_correct": 176,
+      "schema_faithful_ex_pct": 22.946544980443285,
+      "gap_pp": 1.1734028683181226,
+      "official_correct_with_hidden_reads": 9,
+      "hidden_read_prevalence_among_official_correct_pct": 4.864864864864865
+    }
+  },
+  "hidden_role_counts_among_official_correct": {
+    "gold": 24,
+    "non_gold": 1
+  },
+  "most_frequent_hidden_columns": [
+    [
+      "races.name",
+      7
+    ],
+    [
+      "Match.home_team_goal",
+      3
+    ],
+    [
+      "users.DisplayName",
+      2
+    ],
+    [
+      "constructors.url",
+      2
+    ],
+    [
+      "results.time",
+      2
+    ],
+    [
+      "Match.away_team_goal",
+      2
+    ],
+    [
+      "sets.baseSetSize",
+      1
+    ],
+    [
+      "set_translations.translation",
+      1
+    ],
+    [
+      "posts.CommentCount",
+      1
+    ],
+    [
+      "results.constructorId",
+      1
+    ],
+    [
+      "results.positionOrder",
+      1
+    ],
+    [
+      "drivers.surname",
+      1
+    ],
+    [
+      "income.source",
+      1
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "versions": {
+    "vllm": "0.10.2",
+    "torch": "2.8.0",
+    "transformers": "4.55.4",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.6",
+    "func-timeout": "4.3.5"
+  },
+  "model_configs": [
+    {
+      "key": "qwen3_0_6b",
+      "provider": "transformers",
+      "model": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen3-0.6B",
+      "role": "small"
+    },
+    {
+      "key": "qwen2_5_coder_1_5b",
+      "provider": "transformers",
+      "model": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen2.5-Coder-1.5B-Instruct",
+      "role": "small"
+    }
+  ],
+  "sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/model_eval/model_matrix_20261030.json": "c6f30377769588009002c7712b7d61644dcdcd5a32e4a0f060c0863df6ea63d0",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/official_eval_20261103/src/evaluation.py": "2f591e559dc2d97e5b35d5b656e80b0c2edf968f0bb5a78ddfd1d88b4bbbc472",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/grast_e38_20261103/scripts/p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/model_eval/generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/generate.py": "4ce5ed0ed78b3567f3e0198f4ff9b7b701dfafc3b66ca78019f433fbf0de8453",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/evaluate.py": "dbd92fefde487a149d40945e13dd72b7dcbdc7fe0c7d8bdf784151ad51fc36f0",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/run.sh": "dde6ee612c81c22b6a12d9d2b32ca1aa1091f055b7d69e0965816c8f2bfcbfa3",
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen3-0.6B/config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen3-0.6B/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen2.5-Coder-1.5B-Instruct/config.json": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/modules/Qwen2.5-Coder-1.5B-Instruct/tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4"
+  }
+}

@@ -1,0 +1,41 @@
+# CCF 论文实验可复现包
+
+本目录是论文《小型语言模型 Text-to-SQL 任务中模式选择的非对称错误成本分析》的**内部完整归档**。它把之前分散在服务器和本地的冻结协议、干预输入、模型预测、官方执行评分、统计脚本和论文快照放到了一起。
+
+三模型精确剂量补实验、近等长逐题案例和主图复现命令见 [本轮复现说明](docs/EXACT_DOSE_FOLLOWUP.md)。
+
+[真实 GRAST 固定预算换列实验](experiments/08_Fixed_Budget_Swap/REPORT_CN.md)包含本轮结果、逐题预测与复现命令。
+
+## 先做三件事
+
+```bash
+python3 scripts/verify_artifact.py
+python3 scripts/rebuild_key_results.py
+python3 scripts/build_manifest.py --verify
+```
+
+- 第一条会检查必需文件、JSON/JSONL 可读性、逐题记录数、变体 ID 唯一性和论文主要数字，不需要 GPU。
+- 第二条从归档结果重建 `derived/key_results.csv` 和 `derived/key_results.md`。
+- 第三条核对全包 SHA-256 清单。
+
+## 目录标注
+
+1. `01_BIRD_Core_Dose_GRAST`：BIRD A/B 划分、oracle 加列/漏列剂量曲线、GRAST K 曲线、单种子列序扰动、只删不加剪枝，以及子目录中的 Spider 复现。
+2. `02_Hard_Distractor`：困难干扰列剂量实验。
+3. `03_Missing_Column_Audit`：现有的有限构造性漏列审计。
+4. `04_E3_Unified_Rerun`：E3 在统一生成和评分引擎下的重跑。
+5. `05_Multiseed_and_Llama_Replication`：BIRD/Spider 多随机种子列序实验、Llama-3.2-3B 跨模型家族复现、等价界分析。
+6. `06_Adaptive_Schema_Repair`：1,534 题自动可见-schema 物理列审计，以及 243 道真实 GRAST 漏列题上的一次再生成修补预实验。
+
+## 能复现到什么程度
+
+- **立即可复核**：所有已保存的逐题预测、官方评分、汇总表、置信区间和图表。
+- **准备数据库后可重评**：BIRD/Spider 执行准确率。
+- **准备数据库和模型后可从头生成**：Qwen3-0.6B、Qwen2.5-Coder-1.5B-Instruct 和 Llama-3.2-3B-Instruct 预测。
+
+模型权重和 SQLite 数据库未复制进包，原因是体积和上游授权；路径、版本、哈希和准备方法已写入 `docs/FULL_REPRODUCTION.md`。
+
+## 状态边界
+
+`06_Adaptive_Schema_Repair` 已完成 SQLite authorizer 自动审计，但它仍不等于后续拟议的“schema-faithful EX + 双人标注 + 禁用隐藏列解码”完整研究。双人标注等环节尚未完成，状态仍按 `docs/PLANNED_SCHEMA_FAITHFUL_EX.md` 记录，不冒充为现有证据。
+

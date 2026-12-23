@@ -1,0 +1,1 @@
+new_complete:B {'hidden_read': 1, 'resolved_error': 0, 'lexical_only': 188, 'no_column_signal': 51} EX versus retry {'only_patch': [['qwen2_5_coder_1_5b', '542']], 'only_control': [['qwen2_5_coder_1_5b', '854']], 'net': 0}

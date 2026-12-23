@@ -1,0 +1,549 @@
+{
+  "new_complete:B": {
+    "pooled": {
+      "overall": {
+        "n": 240,
+        "patch_ex": 43,
+        "retry_ex": 43,
+        "patch_sf_ex": 43,
+        "retry_sf_ex": 43,
+        "vs_retry_ex": {
+          "only_patch": [
+            [
+              "qwen2_5_coder_1_5b",
+              "542"
+            ]
+          ],
+          "only_control": [
+            [
+              "qwen2_5_coder_1_5b",
+              "854"
+            ]
+          ],
+          "net": 0
+        },
+        "vs_retry_sf_ex": {
+          "only_patch": [
+            [
+              "qwen2_5_coder_1_5b",
+              "542"
+            ]
+          ],
+          "only_control": [
+            [
+              "qwen2_5_coder_1_5b",
+              "854"
+            ]
+          ],
+          "net": 0
+        },
+        "vs_expand_ex": {
+          "only_patch": [],
+          "only_control": [],
+          "net": 0
+        },
+        "rescued_from_first": 3,
+        "harmed_from_first": 3,
+        "resolved_hidden_from_first": 0,
+        "mean_patch_input": 503.1333333333333,
+        "mean_retry_input": 467.98333333333335,
+        "ci95_pp_vs_retry_ex": [
+          -1.2820512820512822,
+          1.0491357234314955
+        ],
+        "ci95_pp_vs_retry_sf_ex": [
+          -1.3275811209439528,
+          1.0204081632653061
+        ],
+        "ci95_pp_vs_expand_ex": [
+          0.0,
+          0.0
+        ],
+        "ci95_pp_vs_expand_sf_ex": [
+          0.0,
+          0.0
+        ]
+      },
+      "triggers": {
+        "hidden_read": {
+          "n": 1,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 497,
+          "mean_retry_input": 460
+        },
+        "resolved_error": {
+          "n": 0,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": null,
+          "mean_retry_input": null
+        },
+        "lexical_only": {
+          "n": 188,
+          "patch_ex": 40,
+          "retry_ex": 40,
+          "patch_sf_ex": 40,
+          "retry_sf_ex": 40,
+          "vs_retry_ex": {
+            "only_patch": [
+              [
+                "qwen2_5_coder_1_5b",
+                "542"
+              ]
+            ],
+            "only_control": [
+              [
+                "qwen2_5_coder_1_5b",
+                "854"
+              ]
+            ],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [
+              [
+                "qwen2_5_coder_1_5b",
+                "542"
+              ]
+            ],
+            "only_control": [
+              [
+                "qwen2_5_coder_1_5b",
+                "854"
+              ]
+            ],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 3,
+          "harmed_from_first": 1,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 527.1968085106383,
+          "mean_retry_input": 483.18617021276594
+        },
+        "no_column_signal": {
+          "n": 51,
+          "patch_ex": 3,
+          "retry_ex": 3,
+          "patch_sf_ex": 3,
+          "retry_sf_ex": 3,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 2,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 414.54901960784315,
+          "mean_retry_input": 412.0980392156863
+        }
+      }
+    },
+    "qwen3_0_6b": {
+      "overall": {
+        "n": 120,
+        "patch_ex": 16,
+        "retry_ex": 16,
+        "patch_sf_ex": 16,
+        "retry_sf_ex": 16,
+        "vs_retry_ex": {
+          "only_patch": [],
+          "only_control": [],
+          "net": 0
+        },
+        "vs_retry_sf_ex": {
+          "only_patch": [],
+          "only_control": [],
+          "net": 0
+        },
+        "vs_expand_ex": {
+          "only_patch": [],
+          "only_control": [],
+          "net": 0
+        },
+        "rescued_from_first": 0,
+        "harmed_from_first": 0,
+        "resolved_hidden_from_first": 0,
+        "mean_patch_input": 524.7833333333333,
+        "mean_retry_input": 489.7583333333333,
+        "ci95_pp_vs_retry_ex": [
+          0.0,
+          0.0
+        ],
+        "ci95_pp_vs_retry_sf_ex": [
+          0.0,
+          0.0
+        ],
+        "ci95_pp_vs_expand_ex": [
+          0.0,
+          0.0
+        ],
+        "ci95_pp_vs_expand_sf_ex": [
+          0.0,
+          0.0
+        ]
+      },
+      "triggers": {
+        "hidden_read": {
+          "n": 1,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 497,
+          "mean_retry_input": 460
+        },
+        "resolved_error": {
+          "n": 0,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": null,
+          "mean_retry_input": null
+        },
+        "lexical_only": {
+          "n": 94,
+          "patch_ex": 15,
+          "retry_ex": 15,
+          "patch_sf_ex": 15,
+          "retry_sf_ex": 15,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 554.6808510638298,
+          "mean_retry_input": 510.8085106382979
+        },
+        "no_column_signal": {
+          "n": 25,
+          "patch_ex": 1,
+          "retry_ex": 1,
+          "patch_sf_ex": 1,
+          "retry_sf_ex": 1,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 413.48,
+          "mean_retry_input": 411.8
+        }
+      }
+    },
+    "qwen2_5_coder_1_5b": {
+      "overall": {
+        "n": 120,
+        "patch_ex": 27,
+        "retry_ex": 27,
+        "patch_sf_ex": 27,
+        "retry_sf_ex": 27,
+        "vs_retry_ex": {
+          "only_patch": [
+            [
+              "qwen2_5_coder_1_5b",
+              "542"
+            ]
+          ],
+          "only_control": [
+            [
+              "qwen2_5_coder_1_5b",
+              "854"
+            ]
+          ],
+          "net": 0
+        },
+        "vs_retry_sf_ex": {
+          "only_patch": [
+            [
+              "qwen2_5_coder_1_5b",
+              "542"
+            ]
+          ],
+          "only_control": [
+            [
+              "qwen2_5_coder_1_5b",
+              "854"
+            ]
+          ],
+          "net": 0
+        },
+        "vs_expand_ex": {
+          "only_patch": [],
+          "only_control": [],
+          "net": 0
+        },
+        "rescued_from_first": 3,
+        "harmed_from_first": 3,
+        "resolved_hidden_from_first": 0,
+        "mean_patch_input": 481.48333333333335,
+        "mean_retry_input": 446.2083333333333,
+        "ci95_pp_vs_retry_ex": [
+          -2.5641025641025643,
+          2.098271446862991
+        ],
+        "ci95_pp_vs_retry_sf_ex": [
+          -2.6551622418879055,
+          2.0408163265306123
+        ],
+        "ci95_pp_vs_expand_ex": [
+          0.0,
+          0.0
+        ],
+        "ci95_pp_vs_expand_sf_ex": [
+          0.0,
+          0.0
+        ]
+      },
+      "triggers": {
+        "hidden_read": {
+          "n": 0,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": null,
+          "mean_retry_input": null
+        },
+        "resolved_error": {
+          "n": 0,
+          "patch_ex": 0,
+          "retry_ex": 0,
+          "patch_sf_ex": 0,
+          "retry_sf_ex": 0,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 0,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": null,
+          "mean_retry_input": null
+        },
+        "lexical_only": {
+          "n": 94,
+          "patch_ex": 25,
+          "retry_ex": 25,
+          "patch_sf_ex": 25,
+          "retry_sf_ex": 25,
+          "vs_retry_ex": {
+            "only_patch": [
+              [
+                "qwen2_5_coder_1_5b",
+                "542"
+              ]
+            ],
+            "only_control": [
+              [
+                "qwen2_5_coder_1_5b",
+                "854"
+              ]
+            ],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [
+              [
+                "qwen2_5_coder_1_5b",
+                "542"
+              ]
+            ],
+            "only_control": [
+              [
+                "qwen2_5_coder_1_5b",
+                "854"
+              ]
+            ],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 3,
+          "harmed_from_first": 1,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 499.71276595744683,
+          "mean_retry_input": 455.56382978723406
+        },
+        "no_column_signal": {
+          "n": 26,
+          "patch_ex": 2,
+          "retry_ex": 2,
+          "patch_sf_ex": 2,
+          "retry_sf_ex": 2,
+          "vs_retry_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_retry_sf_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "vs_expand_ex": {
+            "only_patch": [],
+            "only_control": [],
+            "net": 0
+          },
+          "rescued_from_first": 0,
+          "harmed_from_first": 2,
+          "resolved_hidden_from_first": 0,
+          "mean_patch_input": 415.5769230769231,
+          "mean_retry_input": 412.38461538461536
+        }
+      }
+    }
+  }
+}

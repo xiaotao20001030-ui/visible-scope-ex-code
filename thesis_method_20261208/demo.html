@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema repair replay</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #14212a;
+  --muted: #455967;
+  --soft: #e8f0f2;
+  --edge: #d5e1e5;
+  --deep: #153645;
+  --accent: #086858;
+  --background: #f2f6f6;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--background); font-size: 15px; line-height: 1.55; }
+.card, .sidebar { background: white; border: 1px solid var(--edge); border-radius: 10px; }
+header { background: var(--deep); color: #fafeff; padding: 28px max(24px, calc((100vw - 1190px) / 2)); }
+header p { margin: 0; color: #c0dcdf; font-size: 0.93rem; }
+h1 { line-height: 1.15; margin: 0 0 8px; font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -0.035em; }
+h2, h3 { margin: 0; line-height: 1.3; }
+h2 { font-size: 1.22rem; }
+h3 { font-size: .94rem; }
+main { max-width: 1238px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 235px minmax(0,1fr); align-items: start; gap: 18px; }
+.sidebar { padding: 16px 12px; }
+.sidebar h2 { margin: 0 7px 13px; font-size: .9rem; color: var(--muted); }
+.sidebar button { width: 100%; border: 1px solid transparent; background: transparent; border-radius: 6px; padding: 10px 9px; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
+.sidebar button span { display: block; }
+.sidebar button .case-id { color: var(--muted); font-size: .77rem; }
+.sidebar button[aria-pressed="true"] { background: #e8f4f0; border-color: #b1d8cf; color: #0a4f44; font-weight: 700; }
+.sidebar button:hover { background: var(--soft); }
+.card { padding: 20px; min-width: 0; }
+.card + .card { margin-top: 13px; }
+.section-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 9px; }
+.section-head p, .label { margin: 4px 0 0; font-size: .87rem; color: var(--muted); }
+#question { font-size: 1.1rem; margin: 6px 0 7px; font-weight: 620; }
+#note { font-size: .9rem; margin: 2px 0 0; color: var(--muted); }
+#budget { font: inherit; border: 1px solid #94aeb8; border-radius: 4px; color: var(--ink); padding: 3px 6px; margin-left: 3px; }
+.action { display: block; width: fit-content; margin-top: 10px; padding: 4px 10px; border: 1px solid #a8dace; border-radius: 5px; background: #e9f6ef; color: #07584e; font-weight: 700; }
+.action[data-action="retry"] { color: #805006; border-color: #ddc584; background: #fff5d8; }
+.action[data-action="defer"] { color: #70412e; border-color: #ddb8a8; background: #fff0e7; }
+#reason { margin: 6px 0 12px; }
+.summary { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.summary div { border-radius: 5px; background: #edf3f4; padding: 8px 10px; }
+dt { color: var(--muted); font-size: .76rem; }
+dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; font-size: 1.12rem; overflow-wrap: anywhere; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 13px 0 0; }
+.detail-grid p { font-size: .86rem; margin: 4px 0 0; overflow-wrap: anywhere; }
+code, pre, .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 9px 0 0; padding: 12px; background: #f0f5f5; border: 1px solid var(--edge); border-radius: 5px; max-height: 280px; overflow: auto; font-size: .8rem; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 625; font-size: .9rem; }
+details p { margin: 4px 0 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .89rem; }
+th, td { padding: 7px 6px; border-bottom: 1px solid var(--edge); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-size: .82rem; }
+td.numeric, th.numeric { text-align: center; }
+tbody tr:last-child > * { border-bottom: 0; }
+.signal { margin: 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+#archive-details { margin-top: 10px; }
+:focus-visible { outline: 2px solid #007b66; outline-offset: 2px; }
+footer { max-width: 1238px; margin: -4px auto 0; padding: 0 24px 24px; font-size: .81rem; color: var(--muted); }
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; padding: 15px; gap: 11px; }
+  .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); padding: 7px; }
+  .sidebar h2 { grid-column: 1 / -1; margin: 4px 8px; }
+  .card { padding: 15px; }
+}
+@media (max-width: 420px) {
+  dd { font-size: .9rem; }
+  td, th { padding-left: 4px; padding-right: 4px; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Schema repair replay</h1>
+<p>BIRD cases with an evidence-constrained repair planner</p>
+</header>
+<main>
+<nav class="sidebar" aria-label="BIRD cases" id="cases"><h2>Cases</h2></nav>
+<div>
+<section class="card">
+  <div class="section-head"><div><h2 id="case-title"></h2><p id="case-meta"></p></div></div>
+  <p id="question"></p>
+  <p id="note"></p>
+  <details><summary>Initial SQL and diagnostic</summary><pre id="sql"></pre><p class="signal" id="diagnostic"></p><p class="signal" id="archived-probe"></p></details>
+  <details><summary>Initial visible schema</summary><pre id="columns"></pre></details>
+</section>
+<section class="card" aria-labelledby="proposal-title">
+  <div class="section-head">
+    <div><h2 id="proposal-title">Prototype decision</h2><p>Uses SQLite evidence and the selected schema-token limit.</p></div>
+    <label for="budget">Budget <select id="budget" aria-label="Schema-token budget"></select></label>
+  </div>
+  <div id="decision-content" aria-live="polite">
+  <div id="action" class="action"></div>
+  <p id="reason"></p>
+  <dl class="summary">
+    <div><dt>Original tokens</dt><dd id="initial-tokens"></dd></div>
+    <div><dt>Planned tokens</dt><dd id="planned-tokens"></dd></div>
+    <div><dt>Additional model calls</dt><dd id="calls"></dd></div>
+  </dl>
+  <div class="detail-grid">
+    <div><h3>Add</h3><p id="added" class="mono"></p></div>
+    <div><h3>Remove</h3><p id="removed" class="mono"></p></div>
+  </div>
+  <details id="planned-schema-details"><summary>Planned schema</summary><pre id="planned-columns"></pre></details>
+  </div>
+</section>
+<section class="card" aria-labelledby="archive-title">
+  <div class="section-head"><div><h2 id="archive-title">Archived outcomes</h2><p>Ordinary EX compares answers. Visible-column EX also checks that reads stay within the displayed schema.</p></div></div>
+  <table>
+    <thead><tr><th scope="col">Strategy</th><th class="numeric" scope="col">Ordinary EX</th><th class="numeric" scope="col">Visible-column EX</th></tr></thead>
+    <tbody id="scores"></tbody>
+  </table>
+  <div id="archive-details"></div>
+</section>
+</div>
+</main>
+<footer>The prototype plans use archived first-pass SQL and the original database snapshots. A requested retry is displayed without generation. Archived scores refer to the historically generated SQL.</footer>
+<script id="data" type="application/json">{"budgets": [224, 256, 288, 320], "default_budget": 320, "cases": [{"id": "464", "title": "Hidden-column read", "note": "The archived expansion score changed from 0 to 1 on recheck. Its visible-column score stayed at 0.", "database": "card_games", "question": "Please list the names of the cards in the set \"Hauptset Zehnte Edition\".", "first_sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "plans": {"224": {"original_tokens": 248, "budget": 224, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.name", "cards.setCode", "set_translations.setCode", "set_translations.translation"], "table_reads": [], "unresolved": []}, "hidden": ["set_translations.translation"], "uncovered_tables": [], "action": "reconcile", "reason": "compiled SQL already resolves the hidden physical reads", "columns": ["cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mtgoId", "cards.name", "cards.number", "cards.setCode", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.uuid", "set_translations.setCode", "set_translations.translation", "sets.code", "sets.id", "sets.keyruneCode", "sets.mcmId", "sets.name", "sets.parentCode"], "added": ["set_translations.translation"], "removed": ["cards.cardKingdomFoilId", "cards.flavorName", "cards.mtgjsonV4Id"], "proposed_tokens": 221, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "new_generation_calls": 0}, "256": {"original_tokens": 248, "budget": 256, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.name", "cards.setCode", "set_translations.setCode", "set_translations.translation"], "table_reads": [], "unresolved": []}, "hidden": ["set_translations.translation"], "uncovered_tables": [], "action": "reconcile", "reason": "compiled SQL already resolves the hidden physical reads", "columns": ["cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.flavorName", "cards.id", "cards.mcmId", "cards.mtgoId", "cards.name", "cards.number", "cards.setCode", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.uuid", "set_translations.setCode", "set_translations.translation", "sets.code", "sets.id", "sets.keyruneCode", "sets.mcmId", "sets.name", "sets.parentCode"], "added": ["set_translations.translation"], "removed": ["cards.mtgjsonV4Id"], "proposed_tokens": 245, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "new_generation_calls": 0}, "288": {"original_tokens": 248, "budget": 288, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.name", "cards.setCode", "set_translations.setCode", "set_translations.translation"], "table_reads": [], "unresolved": []}, "hidden": ["set_translations.translation"], "uncovered_tables": [], "action": "reconcile", "reason": "compiled SQL already resolves the hidden physical reads", "columns": ["cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.flavorName", "cards.id", "cards.mcmId", "cards.mtgjsonV4Id", "cards.mtgoId", "cards.name", "cards.number", "cards.setCode", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.uuid", "set_translations.setCode", "set_translations.translation", "sets.code", "sets.id", "sets.keyruneCode", "sets.mcmId", "sets.name", "sets.parentCode"], "added": ["set_translations.translation"], "removed": [], "proposed_tokens": 259, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "new_generation_calls": 0}, "320": {"original_tokens": 248, "budget": 320, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.name", "cards.setCode", "set_translations.setCode", "set_translations.translation"], "table_reads": [], "unresolved": []}, "hidden": ["set_translations.translation"], "uncovered_tables": [], "action": "reconcile", "reason": "compiled SQL already resolves the hidden physical reads", "columns": ["cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.flavorName", "cards.id", "cards.mcmId", "cards.mtgjsonV4Id", "cards.mtgoId", "cards.name", "cards.number", "cards.setCode", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.uuid", "set_translations.setCode", "set_translations.translation", "sets.code", "sets.id", "sets.keyruneCode", "sets.mcmId", "sets.name", "sets.parentCode"], "added": ["set_translations.translation"], "removed": [], "proposed_tokens": 259, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "new_generation_calls": 0}}, "initial_columns": ["cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.flavorName", "cards.id", "cards.mcmId", "cards.mtgjsonV4Id", "cards.mtgoId", "cards.name", "cards.number", "cards.setCode", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.uuid", "set_translations.setCode", "sets.code", "sets.id", "sets.keyruneCode", "sets.mcmId", "sets.name", "sets.parentCode"], "archive": [{"label": "Initial query", "ordinary_ex": 1, "visible_ex": 0, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "hidden": ["set_translations.translation"], "added": [], "removed": []}, {"label": "Feedback retry", "ordinary_ex": 1, "visible_ex": 0, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "hidden": ["set_translations.translation"], "added": [], "removed": []}, {"label": "Ranked expansion", "ordinary_ex": 1, "visible_ex": 0, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "hidden": ["set_translations.translation"], "added": ["cards.asciiName", "cards.mcmMetaId", "cards.mtgArenaId", "sets.releaseDate"], "removed": []}, {"label": "Targeted patch", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'", "hidden": [], "added": ["cards.asciiName", "set_translations.translation", "sets.baseSetSize", "sets.totalSetSize"], "removed": []}], "archived_feedback_error": "OperationalError: interrupted"}, {"id": "826", "title": "Unique missing column", "note": "SQLite named a missing identifier. The archive shows why ordinary EX can reward a retry that still reads a hidden column.", "database": "superhero", "question": "Identify the heaviest superhero in DC Comics.", "first_sql": "SELECT superhero_name FROM superhero WHERE publisher_name = 'DC Comics' ORDER BY weight_kg DESC LIMIT 1", "plans": {"224": {"original_tokens": 251, "budget": 224, "probe": {"compiled": false, "error": "no such column: publisher_name", "denied": false, "reads": ["superhero.superhero_name"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retry", "reason": "SQLite identifies one absent catalog column", "columns": ["alignment.id", "attribute.id", "gender.id", "hero_attribute.hero_id", "hero_power.hero_id", "hero_power.power_id", "publisher.id", "publisher.publisher_name", "race.id", "superhero.alignment_id", "superhero.full_name", "superhero.gender_id", "superhero.height_cm", "superhero.id", "superhero.publisher_id", "superhero.race_id", "superhero.skin_colour_id", "superhero.superhero_name", "superhero.weight_kg", "superpower.id"], "added": ["publisher.publisher_name"], "removed": ["gender.gender", "hero_attribute.attribute_value", "superhero.eye_colour_id", "superhero.hair_colour_id"], "proposed_tokens": 219, "sql": null, "new_generation_calls": 1}, "256": {"original_tokens": 251, "budget": 256, "probe": {"compiled": false, "error": "no such column: publisher_name", "denied": false, "reads": ["superhero.superhero_name"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retry", "reason": "SQLite identifies one absent catalog column", "columns": ["alignment.id", "attribute.id", "gender.id", "hero_attribute.attribute_value", "hero_attribute.hero_id", "hero_power.hero_id", "hero_power.power_id", "publisher.id", "publisher.publisher_name", "race.id", "superhero.alignment_id", "superhero.eye_colour_id", "superhero.full_name", "superhero.gender_id", "superhero.hair_colour_id", "superhero.height_cm", "superhero.id", "superhero.publisher_id", "superhero.race_id", "superhero.skin_colour_id", "superhero.superhero_name", "superhero.weight_kg", "superpower.id"], "added": ["publisher.publisher_name"], "removed": ["gender.gender"], "proposed_tokens": 252, "sql": null, "new_generation_calls": 1}, "288": {"original_tokens": 251, "budget": 288, "probe": {"compiled": false, "error": "no such column: publisher_name", "denied": false, "reads": ["superhero.superhero_name"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retry", "reason": "SQLite identifies one absent catalog column", "columns": ["alignment.id", "attribute.id", "gender.gender", "gender.id", "hero_attribute.attribute_value", "hero_attribute.hero_id", "hero_power.hero_id", "hero_power.power_id", "publisher.id", "publisher.publisher_name", "race.id", "superhero.alignment_id", "superhero.eye_colour_id", "superhero.full_name", "superhero.gender_id", "superhero.hair_colour_id", "superhero.height_cm", "superhero.id", "superhero.publisher_id", "superhero.race_id", "superhero.skin_colour_id", "superhero.superhero_name", "superhero.weight_kg", "superpower.id"], "added": ["publisher.publisher_name"], "removed": [], "proposed_tokens": 261, "sql": null, "new_generation_calls": 1}, "320": {"original_tokens": 251, "budget": 320, "probe": {"compiled": false, "error": "no such column: publisher_name", "denied": false, "reads": ["superhero.superhero_name"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retry", "reason": "SQLite identifies one absent catalog column", "columns": ["alignment.id", "attribute.id", "gender.gender", "gender.id", "hero_attribute.attribute_value", "hero_attribute.hero_id", "hero_power.hero_id", "hero_power.power_id", "publisher.id", "publisher.publisher_name", "race.id", "superhero.alignment_id", "superhero.eye_colour_id", "superhero.full_name", "superhero.gender_id", "superhero.hair_colour_id", "superhero.height_cm", "superhero.id", "superhero.publisher_id", "superhero.race_id", "superhero.skin_colour_id", "superhero.superhero_name", "superhero.weight_kg", "superpower.id"], "added": ["publisher.publisher_name"], "removed": [], "proposed_tokens": 261, "sql": null, "new_generation_calls": 1}}, "initial_columns": ["alignment.id", "attribute.id", "gender.gender", "gender.id", "hero_attribute.attribute_value", "hero_attribute.hero_id", "hero_power.hero_id", "hero_power.power_id", "publisher.id", "race.id", "superhero.alignment_id", "superhero.eye_colour_id", "superhero.full_name", "superhero.gender_id", "superhero.hair_colour_id", "superhero.height_cm", "superhero.id", "superhero.publisher_id", "superhero.race_id", "superhero.skin_colour_id", "superhero.superhero_name", "superhero.weight_kg", "superpower.id"], "archive": [{"label": "Initial query", "ordinary_ex": 0, "visible_ex": 0, "sql": "SELECT superhero_name FROM superhero WHERE publisher_name = 'DC Comics' ORDER BY weight_kg DESC LIMIT 1", "hidden": [], "added": [], "removed": []}, {"label": "Feedback retry", "ordinary_ex": 1, "visible_ex": 0, "sql": "SELECT superhero_name FROM superhero WHERE publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'DC Comics') ORDER BY weight_kg DESC LIMIT 1", "hidden": ["publisher.publisher_name"], "added": [], "removed": []}, {"label": "Ranked expansion", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT superhero_name FROM superhero WHERE publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'DC Comics') ORDER BY weight_kg DESC LIMIT 1", "hidden": [], "added": ["colour.id", "hero_attribute.attribute_id", "publisher.publisher_name", "race.race"], "removed": []}, {"label": "Targeted patch", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT superhero_name FROM superhero WHERE publisher_id = (SELECT id FROM publisher WHERE publisher_name = 'DC Comics') ORDER BY weight_kg DESC LIMIT 1", "hidden": [], "added": ["attribute.attribute_name", "colour.id", "publisher.publisher_name", "superpower.power_name"], "removed": []}], "archived_feedback_error": "OperationalError: no such column: publisher_name"}, {"id": "668", "title": "Unnecessary rewrite", "note": "The first query answered correctly with visible columns. Archived targeted regeneration changed the aggregate and lost the answer.", "database": "codebase_community", "question": "What is the display name of the user who acquired the highest amount of badges?", "first_sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "plans": {"224": {"original_tokens": 256, "budget": 224, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["badges.UserId", "users.DisplayName", "users.Id"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "defer", "reason": "original schema exceeds budget", "columns": ["badges.Date", "badges.Id", "badges.Name", "badges.UserId", "comments.UserDisplayName", "comments.UserId", "postHistory.Id", "postHistory.PostId", "postHistory.UserDisplayName", "postHistory.UserId", "posts.LastEditorDisplayName", "posts.LastEditorUserId", "posts.OwnerDisplayName", "posts.OwnerUserId", "posts.Score", "users.AccountId", "users.Age", "users.DisplayName", "users.Id", "votes.BountyAmount", "votes.CreationDate", "votes.Id", "votes.PostId", "votes.UserId", "votes.VoteTypeId"], "added": [], "removed": [], "proposed_tokens": 256, "sql": null, "new_generation_calls": 0}, "256": {"original_tokens": 256, "budget": 256, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["badges.UserId", "users.DisplayName", "users.Id"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["badges.Date", "badges.Id", "badges.Name", "badges.UserId", "comments.UserDisplayName", "comments.UserId", "postHistory.Id", "postHistory.PostId", "postHistory.UserDisplayName", "postHistory.UserId", "posts.LastEditorDisplayName", "posts.LastEditorUserId", "posts.OwnerDisplayName", "posts.OwnerUserId", "posts.Score", "users.AccountId", "users.Age", "users.DisplayName", "users.Id", "votes.BountyAmount", "votes.CreationDate", "votes.Id", "votes.PostId", "votes.UserId", "votes.VoteTypeId"], "added": [], "removed": [], "proposed_tokens": 256, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "new_generation_calls": 0}, "288": {"original_tokens": 256, "budget": 288, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["badges.UserId", "users.DisplayName", "users.Id"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["badges.Date", "badges.Id", "badges.Name", "badges.UserId", "comments.UserDisplayName", "comments.UserId", "postHistory.Id", "postHistory.PostId", "postHistory.UserDisplayName", "postHistory.UserId", "posts.LastEditorDisplayName", "posts.LastEditorUserId", "posts.OwnerDisplayName", "posts.OwnerUserId", "posts.Score", "users.AccountId", "users.Age", "users.DisplayName", "users.Id", "votes.BountyAmount", "votes.CreationDate", "votes.Id", "votes.PostId", "votes.UserId", "votes.VoteTypeId"], "added": [], "removed": [], "proposed_tokens": 256, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "new_generation_calls": 0}, "320": {"original_tokens": 256, "budget": 320, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["badges.UserId", "users.DisplayName", "users.Id"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["badges.Date", "badges.Id", "badges.Name", "badges.UserId", "comments.UserDisplayName", "comments.UserId", "postHistory.Id", "postHistory.PostId", "postHistory.UserDisplayName", "postHistory.UserId", "posts.LastEditorDisplayName", "posts.LastEditorUserId", "posts.OwnerDisplayName", "posts.OwnerUserId", "posts.Score", "users.AccountId", "users.Age", "users.DisplayName", "users.Id", "votes.BountyAmount", "votes.CreationDate", "votes.Id", "votes.PostId", "votes.UserId", "votes.VoteTypeId"], "added": [], "removed": [], "proposed_tokens": 256, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "new_generation_calls": 0}}, "initial_columns": ["badges.Date", "badges.Id", "badges.Name", "badges.UserId", "comments.UserDisplayName", "comments.UserId", "postHistory.Id", "postHistory.PostId", "postHistory.UserDisplayName", "postHistory.UserId", "posts.LastEditorDisplayName", "posts.LastEditorUserId", "posts.OwnerDisplayName", "posts.OwnerUserId", "posts.Score", "users.AccountId", "users.Age", "users.DisplayName", "users.Id", "votes.BountyAmount", "votes.CreationDate", "votes.Id", "votes.PostId", "votes.UserId", "votes.VoteTypeId"], "archive": [{"label": "Initial query", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "hidden": [], "added": [], "removed": []}, {"label": "Feedback retry", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "hidden": [], "added": [], "removed": []}, {"label": "Ranked expansion", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY COUNT(*) DESC LIMIT 1", "hidden": [], "added": ["comments.PostId", "users.CreationDate", "users.LastAccessDate", "users.Reputation"], "removed": []}, {"label": "Targeted patch", "ordinary_ex": 0, "visible_ex": 0, "sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId GROUP BY T1.DisplayName ORDER BY SUM(T2.Id) DESC LIMIT 1", "hidden": [], "added": ["posts.AnswerCount", "posts.FavoriteCount", "posts.ViewCount", "tags.Count"], "removed": []}], "archived_feedback_error": null}, {"id": "367", "title": "Lexical-only opportunity", "note": "Archived targeted regeneration recovered this answer. The planner retains the original query because it finds no structural reason to edit the schema.", "database": "card_games", "question": "Please provide the names of the artists who illustrated the card art in Phyrexian.", "first_sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "plans": {"224": {"original_tokens": 253, "budget": 224, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.artist", "cards.uuid", "foreign_data.name", "foreign_data.uuid"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "defer", "reason": "original schema exceeds budget", "columns": ["cards.artist", "cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mcmMetaId", "cards.mtgArenaId", "cards.mtgjsonV4Id", "cards.mtgoFoilId", "cards.mtgoId", "cards.name", "cards.printings", "cards.scryfallIllustrationId", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.type", "foreign_data.uuid", "sets.code", "sets.id", "sets.name"], "added": [], "removed": [], "proposed_tokens": 253, "sql": null, "new_generation_calls": 0}, "256": {"original_tokens": 253, "budget": 256, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.artist", "cards.uuid", "foreign_data.name", "foreign_data.uuid"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["cards.artist", "cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mcmMetaId", "cards.mtgArenaId", "cards.mtgjsonV4Id", "cards.mtgoFoilId", "cards.mtgoId", "cards.name", "cards.printings", "cards.scryfallIllustrationId", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.type", "foreign_data.uuid", "sets.code", "sets.id", "sets.name"], "added": [], "removed": [], "proposed_tokens": 253, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "new_generation_calls": 0}, "288": {"original_tokens": 253, "budget": 288, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.artist", "cards.uuid", "foreign_data.name", "foreign_data.uuid"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["cards.artist", "cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mcmMetaId", "cards.mtgArenaId", "cards.mtgjsonV4Id", "cards.mtgoFoilId", "cards.mtgoId", "cards.name", "cards.printings", "cards.scryfallIllustrationId", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.type", "foreign_data.uuid", "sets.code", "sets.id", "sets.name"], "added": [], "removed": [], "proposed_tokens": 253, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "new_generation_calls": 0}, "320": {"original_tokens": 253, "budget": 320, "probe": {"compiled": true, "error": null, "denied": false, "reads": ["cards.artist", "cards.uuid", "foreign_data.name", "foreign_data.uuid"], "table_reads": [], "unresolved": []}, "hidden": [], "uncovered_tables": [], "action": "retain", "reason": "visible physical reads", "columns": ["cards.artist", "cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mcmMetaId", "cards.mtgArenaId", "cards.mtgjsonV4Id", "cards.mtgoFoilId", "cards.mtgoId", "cards.name", "cards.printings", "cards.scryfallIllustrationId", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.type", "foreign_data.uuid", "sets.code", "sets.id", "sets.name"], "added": [], "removed": [], "proposed_tokens": 253, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "new_generation_calls": 0}}, "initial_columns": ["cards.artist", "cards.cardKingdomFoilId", "cards.cardKingdomId", "cards.faceName", "cards.id", "cards.mcmId", "cards.mcmMetaId", "cards.mtgArenaId", "cards.mtgjsonV4Id", "cards.mtgoFoilId", "cards.mtgoId", "cards.name", "cards.printings", "cards.scryfallIllustrationId", "cards.text", "cards.uuid", "foreign_data.id", "foreign_data.name", "foreign_data.type", "foreign_data.uuid", "sets.code", "sets.id", "sets.name"], "archive": [{"label": "Initial query", "ordinary_ex": 0, "visible_ex": 0, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "hidden": [], "added": [], "removed": []}, {"label": "Feedback retry", "ordinary_ex": 0, "visible_ex": 0, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "hidden": [], "added": [], "removed": []}, {"label": "Ranked expansion", "ordinary_ex": 0, "visible_ex": 0, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.name = 'Phyrexian'", "hidden": [], "added": ["cards.originalText", "cards.originalType", "cards.variations", "foreign_data.text"], "removed": []}, {"label": "Targeted patch", "ordinary_ex": 1, "visible_ex": 1, "sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.language = 'Phyrexian'", "hidden": [], "added": ["foreign_data.language", "legalities.id", "rulings.id", "set_translations.id"], "removed": []}], "archived_feedback_error": "OperationalError: interrupted"}]}</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const byId = id => document.getElementById(id);
+const put = (id, value) => { byId(id).textContent = value; };
+const budgetSelect = byId("budget");
+const casesNav = byId("cases");
+const actionLabels = {retain: "Retain existing SQL", reconcile: "Reconcile schema and retain SQL", retry: "Request one generation", defer: "Defer schema edit"};
+let activeCase = data.cases[0];
+for (const budget of data.budgets) {
+  budgetSelect.add(new Option(budget + " tokens", budget, false, budget === data.default_budget));
+}
+function renderPlan() {
+  const plan = activeCase.plans[budgetSelect.value];
+  byId("action").dataset.action = plan.action;
+  put("action", actionLabels[plan.action]);
+  put("reason", plan.reason.charAt(0).toUpperCase() + plan.reason.slice(1) + ".");
+  put("initial-tokens", plan.original_tokens);
+  put("planned-tokens", plan.action === "defer" ? "—" : plan.proposed_tokens);
+  put("calls", plan.action === "retry" ? "1 requested" : "0");
+  put("added", plan.added.join(", ") || "None");
+  put("removed", plan.removed.join(", ") || "None");
+  put("planned-columns", plan.columns.join("\n"));
+  byId("planned-schema-details").hidden = plan.action === "defer";
+  const hint = plan.probe.error || (plan.hidden.length ? "Hidden physical reads " + plan.hidden.join(", ") : "All resolved reads appear in the original schema.");
+  put("diagnostic", hint);
+  put("archived-probe", activeCase.archived_feedback_error ? "Archived first-pass probe reported " + activeCase.archived_feedback_error : "Archived first-pass probe completed.");
+}
+function renderArchive() {
+  const scoreRows = activeCase.archive.map(entry => {
+    const row = document.createElement("tr");
+    for (const [index, value] of [entry.label, entry.ordinary_ex, entry.visible_ex].entries()) {
+      const cell = document.createElement(index ? "td" : "th");
+      if (index) cell.className = "numeric";
+      else cell.scope = "row";
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  });
+  byId("scores").replaceChildren(...scoreRows);
+  const details = activeCase.archive.map(entry => {
+    const disclosure = document.createElement("details");
+    const summary = document.createElement("summary");
+    const fields = document.createElement("p");
+    const sql = document.createElement("pre");
+    summary.textContent = entry.label + " SQL and schema changes";
+    fields.textContent = "Added " + (entry.added.join(", ") || "none") + " · Removed " +
+      (entry.removed.join(", ") || "none") + " · Hidden reads " + (entry.hidden.join(", ") || "none");
+    sql.textContent = entry.sql;
+    disclosure.append(summary, fields, sql);
+    return disclosure;
+  });
+  byId("archive-details").replaceChildren(...details);
+}
+function choose(caseData) {
+  activeCase = caseData;
+  for (const button of casesNav.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.caseId === caseData.id);
+  }
+  put("case-title", caseData.title);
+  put("case-meta", "BIRD " + caseData.id + " · " + caseData.database + " · Qwen2.5-Coder-1.5B");
+  put("question", caseData.question);
+  put("note", caseData.note);
+  put("sql", caseData.first_sql);
+  put("columns", caseData.initial_columns.join("\n"));
+  renderPlan();
+  renderArchive();
+}
+for (const caseData of data.cases) {
+  const button = document.createElement("button");
+  const title = document.createElement("span");
+  const id = document.createElement("span");
+  button.type = "button";
+  button.dataset.caseId = caseData.id;
+  title.textContent = caseData.title;
+  id.className = "case-id";
+  id.textContent = "BIRD " + caseData.id;
+  button.append(title, id);
+  button.addEventListener("click", () => choose(caseData));
+  casesNav.append(button);
+}
+budgetSelect.addEventListener("change", renderPlan);
+choose(activeCase);
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+{
+  "bird": {
+    "question_count": 1534,
+    "database_count": 11,
+    "databases": [
+      {
+        "db_id": "california_schools",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/california_schools/california_schools.sqlite",
+        "exists": true,
+        "size_bytes": 11116544,
+        "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "card_games",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/card_games/card_games.sqlite",
+        "exists": true,
+        "size_bytes": 261820416,
+        "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 7
+      },
+      {
+        "db_id": "codebase_community",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/codebase_community/codebase_community.sqlite",
+        "exists": true,
+        "size_bytes": 481419264,
+        "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 8
+      },
+      {
+        "db_id": "debit_card_specializing",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/debit_card_specializing/debit_card_specializing.sqlite",
+        "exists": true,
+        "size_bytes": 34635776,
+        "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 6
+      },
+      {
+        "db_id": "european_football_2",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/european_football_2/european_football_2.sqlite",
+        "exists": true,
+        "size_bytes": 597754880,
+        "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 8
+      },
+      {
+        "db_id": "financial",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/financial/financial.sqlite",
+        "exists": true,
+        "size_bytes": 71294976,
+        "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 8
+      },
+      {
+        "db_id": "formula_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/formula_1/formula_1.sqlite",
+        "exists": true,
+        "size_bytes": 22360064,
+        "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 14
+      },
+      {
+        "db_id": "student_club",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/student_club/student_club.sqlite",
+        "exists": true,
+        "size_bytes": 2641920,
+        "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 8
+      },
+      {
+        "db_id": "superhero",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/superhero/superhero.sqlite",
+        "exists": true,
+        "size_bytes": 237568,
+        "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 10
+      },
+      {
+        "db_id": "thrombosis_prediction",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/thrombosis_prediction/thrombosis_prediction.sqlite",
+        "exists": true,
+        "size_bytes": 7327744,
+        "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "toxicology",
+        "path": "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_databases/toxicology/toxicology.sqlite",
+        "exists": true,
+        "size_bytes": 2678784,
+        "sha256": "35ef27ae6bdfda530e125ed369666ac0abb8bc8c0bcc0ad09407f547ecb61a93",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      }
+    ],
+    "gold_execution": {
+      "attempted": 1534,
+      "success": 1531,
+      "failures": [
+        {
+          "question_id": "518",
+          "db_id": "card_games",
+          "error": "OperationalError: interrupted"
+        },
+        {
+          "question_id": "701",
+          "db_id": "codebase_community",
+          "error": "OperationalError: interrupted"
+        },
+        {
+          "question_id": "1131",
+          "db_id": "european_football_2",
+          "error": "OperationalError: interrupted"
+        }
+      ]
+    }
+  },
+  "spider": {
+    "question_count": 1034,
+    "database_count": 20,
+    "databases": [
+      {
+        "db_id": "battle_death",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/battle_death/battle_death.sqlite",
+        "exists": true,
+        "size_bytes": 28672,
+        "sha256": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "car_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/car_1/car_1.sqlite",
+        "exists": true,
+        "size_bytes": 65536,
+        "sha256": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 6
+      },
+      {
+        "db_id": "concert_singer",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/concert_singer/concert_singer.sqlite",
+        "exists": true,
+        "size_bytes": 36864,
+        "sha256": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      },
+      {
+        "db_id": "course_teach",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/course_teach/course_teach.sqlite",
+        "exists": true,
+        "size_bytes": 28672,
+        "sha256": "da45fcdde64ac2b9330146506b7653ad4417489d8e496e509045e1b02245d793",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "cre_Doc_Template_Mgt",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/cre_Doc_Template_Mgt/cre_Doc_Template_Mgt.sqlite",
+        "exists": true,
+        "size_bytes": 24576,
+        "sha256": "9c3fdd03d8795ecde60aae782ce50c4fb1d6c03de1401fcdd6dc177342a53df5",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      },
+      {
+        "db_id": "dog_kennels",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/dog_kennels/dog_kennels.sqlite",
+        "exists": true,
+        "size_bytes": 49152,
+        "sha256": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 8
+      },
+      {
+        "db_id": "employee_hire_evaluation",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/employee_hire_evaluation/employee_hire_evaluation.sqlite",
+        "exists": true,
+        "size_bytes": 36864,
+        "sha256": "760fec5cc872ef0cdf99242614f05c93dbd00d422ac9da87ea64fcf555be7373",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      },
+      {
+        "db_id": "flight_2",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/flight_2/flight_2.sqlite",
+        "exists": true,
+        "size_bytes": 77824,
+        "sha256": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "museum_visit",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/museum_visit/museum_visit.sqlite",
+        "exists": true,
+        "size_bytes": 28672,
+        "sha256": "3217aee38d8e3661d374bf025591b7164a1179c568ef5d20f3c338035fc6e1dd",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "network_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/network_1/network_1.sqlite",
+        "exists": true,
+        "size_bytes": 28672,
+        "sha256": "bec92cd9a68d6f23469a0df246429299f44caaf75eab12275784e0bb7d0aa9ca",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "orchestra",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/orchestra/orchestra.sqlite",
+        "exists": true,
+        "size_bytes": 32768,
+        "sha256": "13b64af1cf6fcbd34953a44f951b2bf79bedc000b344549212dac1a9345e2f86",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      },
+      {
+        "db_id": "pets_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/pets_1/pets_1.sqlite",
+        "exists": true,
+        "size_bytes": 16384,
+        "sha256": "8ffe0ea9b3b034ca8860a2f18300a98c7583ce2522ea195726a04803f675e5bb",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "poker_player",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/poker_player/poker_player.sqlite",
+        "exists": true,
+        "size_bytes": 20480,
+        "sha256": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 2
+      },
+      {
+        "db_id": "real_estate_properties",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/real_estate_properties/real_estate_properties.sqlite",
+        "exists": true,
+        "size_bytes": 32768,
+        "sha256": "5d0bd83afa93a843e68f892d8430fe625d7ed2508aae00a341926b0b5b478a29",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 5
+      },
+      {
+        "db_id": "singer",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/singer/singer.sqlite",
+        "exists": true,
+        "size_bytes": 20480,
+        "sha256": "5c1b72755d148c294b26d7b479307e8799b93485ac918720f953e2ab84d59a0a",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 2
+      },
+      {
+        "db_id": "student_transcripts_tracking",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/student_transcripts_tracking/student_transcripts_tracking.sqlite",
+        "exists": true,
+        "size_bytes": 49152,
+        "sha256": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 11
+      },
+      {
+        "db_id": "tvshow",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/tvshow/tvshow.sqlite",
+        "exists": true,
+        "size_bytes": 28672,
+        "sha256": "1212c2e75cf1dcf3aeb4055331a85298b073d8a613ead77975b13bd3346b9fc4",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "voter_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/voter_1/voter_1.sqlite",
+        "exists": true,
+        "size_bytes": 20480,
+        "sha256": "815bf1611b8a32f649d292a6138562f1761a0c10cb256e20f6561199cff31531",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      },
+      {
+        "db_id": "world_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/world_1/world_1.sqlite",
+        "exists": true,
+        "size_bytes": 319488,
+        "sha256": "17b986695f16786d58d66f85e49dba87bdfe72953207ab9b1b49da9d2301ef65",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 4
+      },
+      {
+        "db_id": "wta_1",
+        "path": "/root/fsas/home/xiaotao/xiaotao/spider/database/wta_1/wta_1.sqlite",
+        "exists": true,
+        "size_bytes": 104738816,
+        "sha256": "8f20747456d7748674b4f05432f3de96446ced95b8bd5a6fd01284f6c28f727c",
+        "quick_check": [
+          "ok"
+        ],
+        "user_version": 0,
+        "table_count": 3
+      }
+    ],
+    "gold_execution": {
+      "attempted": 1034,
+      "success": 1032,
+      "failures": [
+        {
+          "question_id": "455",
+          "db_id": "wta_1",
+          "error": "OperationalError: Could not decode to UTF-8 column 'last_name' with text 'Treyes Albarrac��N'"
+        },
+        {
+          "question_id": "456",
+          "db_id": "wta_1",
+          "error": "OperationalError: Could not decode to UTF-8 column 'last_name' with text 'Treyes Albarrac��N'"
+        }
+      ]
+    }
+  },
+  "status": "FAIL"
+}

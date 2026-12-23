@@ -1,0 +1,17 @@
+experiment,dataset,model,condition,n,ex_pct,delta_pp,ci95_low_pp,ci95_high_pp,source
+random_dose,BIRD-dev,Qwen3-0.6B,oracle,1534,19.426336375488916,0.0,0.0,0.0,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+random_dose,BIRD-dev,Qwen3-0.6B,add5,1534,17.731421121251632,-1.694915254237288,-3.194263363754889,-0.2607561929595828,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+random_dose,BIRD-dev,Qwen3-0.6B,drop1,1534,10.234680573663626,-9.191655801825293,-10.75619295958279,-7.561929595827902,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+random_dose,BIRD-dev,Qwen2.5-Coder-1.5B,oracle,1534,38.33116036505867,0.0,0.0,0.0,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+random_dose,BIRD-dev,Qwen2.5-Coder-1.5B,add5,1534,31.747066492829205,-6.584093872229466,-8.476205997392437,-4.563233376792699,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+random_dose,BIRD-dev,Qwen2.5-Coder-1.5B,drop1,1534,24.83702737940026,-13.494132985658409,-15.449804432855279,-11.536831812255551,experiments/01_BIRD_Core_Dose_GRAST/results/dose_summary.json
+hard_distractor,BIRD-dev-B,Qwen3-0.6B,hardadd5,767,14.08083441981747,-5.60625814863103,-7.822685788787484,-3.5202086049543677,experiments/02_Hard_Distractor/results/summary.json
+hard_distractor,BIRD-dev-B,Qwen2.5-Coder-1.5B,hardadd5,767,29.986962190352024,-8.996088657105608,-11.864406779661017,-6.127770534550195,experiments/02_Hard_Distractor/results/summary.json
+cross_family,BIRD-dev,Llama-3.2-3B,oracle,1534,33.89830508474576,0.0,0.0,0.0,experiments/05_Multiseed_and_Llama_Replication/results/dose_core_summary.json
+cross_family,BIRD-dev,Llama-3.2-3B,add5,1534,31.35593220338983,-2.5423728813559325,-4.498044328552804,-0.5867014341590613,experiments/05_Multiseed_and_Llama_Replication/results/dose_core_summary.json
+cross_family,BIRD-dev,Llama-3.2-3B,drop1,1534,19.621903520208605,-14.276401564537158,-16.494458930899608,-12.059973924380705,experiments/05_Multiseed_and_Llama_Replication/results/dose_core_summary.json
+exact_dose_followup,BIRD-dev-B,Llama-3.2-3B,add5-vs-hardadd5,761,33.37713534822602,6.964520367936925,4.125,9.358038025911652,experiments/05_Multiseed_and_Llama_Replication/results/llama_hard_add5_20261206/summary.json
+exact_dose_followup,BIRD-dev-B,Llama-3.2-3B,hardadd5-vs-drop1,761,26.412614980289096,5.650459921156373,1.1544011544011543,9.798657718120806,experiments/05_Multiseed_and_Llama_Replication/results/llama_hard_add5_20261206/summary.json
+exact_dose_followup,BIRD-dev-B,Llama-3.2-3B,add5-vs-drop1,761,33.37713534822602,12.614980289093298,7.009314305866941,17.057291666666668,experiments/05_Multiseed_and_Llama_Replication/results/llama_hard_add5_20261206/summary.json
+e3_unified,BIRD-dev,Qwen3-0.6B,E3@256-vs-GRAST@256,1534,12.451108213820078,0.5867014341590613,-0.2607561929595828,1.4341590612777053,experiments/04_E3_Unified_Rerun/e3_v2_summary.json
+e3_unified,BIRD-dev,Qwen2.5-Coder-1.5B,E3@256-vs-GRAST@256,1534,24.51108213820078,0.7170795306388527,-0.5215123859191656,1.8252933507170794,experiments/04_E3_Unified_Rerun/e3_v2_summary.json

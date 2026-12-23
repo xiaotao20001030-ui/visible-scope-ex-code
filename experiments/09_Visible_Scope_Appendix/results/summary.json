@@ -1,0 +1,467 @@
+{
+  "oracle_exact_dose": {
+    "database_hash_source": "05_Multiseed_and_Llama_Replication/results/llama_hard_add5_20261206/protocol.json",
+    "n": 761,
+    "models": {
+      "qwen3_0_6b": {
+        "n": 761,
+        "dbs": 11,
+        "correct": {
+          "random": 139,
+          "hard": 108,
+          "drop": 22,
+          "oracle": 150
+        },
+        "comparisons": {
+          "random_hard": {
+            "delta": 4.07358738501971,
+            "ci": [
+              1.3119056106534943,
+              6.9154930541554345
+            ],
+            "wins": 51,
+            "losses": 20
+          },
+          "hard_drop": {
+            "delta": 11.300919842312746,
+            "ci": [
+              6.8833236496532315,
+              15.366881981376972
+            ],
+            "wins": 95,
+            "losses": 9
+          },
+          "random_drop": {
+            "delta": 15.374507227332456,
+            "ci": [
+              9.171841825902336,
+              21.07906255140582
+            ],
+            "wins": 125,
+            "losses": 8
+          }
+        },
+        "ordinary_correct": {
+          "oracle": 150,
+          "random": 140,
+          "hard": 108,
+          "drop": 82
+        }
+      },
+      "qwen2_5_coder_1_5b": {
+        "n": 761,
+        "dbs": 11,
+        "correct": {
+          "random": 245,
+          "hard": 230,
+          "drop": 25,
+          "oracle": 298
+        },
+        "comparisons": {
+          "random_hard": {
+            "delta": 1.971090670170828,
+            "ci": [
+              -0.7454113164294233,
+              4.792883840638258
+            ],
+            "wins": 71,
+            "losses": 56
+          },
+          "hard_drop": {
+            "delta": 26.938239159001316,
+            "ci": [
+              18.155537858654174,
+              34.4828691423519
+            ],
+            "wins": 211,
+            "losses": 6
+          },
+          "random_drop": {
+            "delta": 28.909329829172144,
+            "ci": [
+              20.76502732240437,
+              35.91474717098526
+            ],
+            "wins": 229,
+            "losses": 9
+          }
+        },
+        "ordinary_correct": {
+          "oracle": 299,
+          "random": 254,
+          "hard": 230,
+          "drop": 202
+        }
+      },
+      "llama3_2_3b": {
+        "n": 761,
+        "dbs": 11,
+        "correct": {
+          "random": 251,
+          "hard": 201,
+          "drop": 29,
+          "oracle": 266
+        },
+        "comparisons": {
+          "random_hard": {
+            "delta": 6.57030223390276,
+            "ci": [
+              3.9245698279311725,
+              8.842740322096628
+            ],
+            "wins": 87,
+            "losses": 37
+          },
+          "hard_drop": {
+            "delta": 22.601839684625492,
+            "ci": [
+              15.168438861294625,
+              29.419198872009932
+            ],
+            "wins": 180,
+            "losses": 8
+          },
+          "random_drop": {
+            "delta": 29.172141918528254,
+            "ci": [
+              20.15199961592011,
+              36.85517256156791
+            ],
+            "wins": 231,
+            "losses": 9
+          }
+        },
+        "ordinary_correct": {
+          "oracle": 266,
+          "random": 254,
+          "hard": 201,
+          "drop": 158
+        }
+      }
+    }
+  },
+  "fixed_grast_swap": {
+    "qwen3_0_6b": {
+      "n": 548,
+      "databases": 10,
+      "counts_by_database": {
+        "california_schools": 39,
+        "card_games": 94,
+        "codebase_community": 82,
+        "debit_card_specializing": 1,
+        "european_football_2": 53,
+        "financial": 45,
+        "formula_1": 74,
+        "student_club": 31,
+        "superhero": 56,
+        "thrombosis_prediction": 73
+      },
+      "ex": {
+        "correct": {
+          "base": 56,
+          "random_swap": 35,
+          "hard_swap": 35
+        },
+        "pct": {
+          "base": 10.218978102189782,
+          "random_swap": 6.386861313868613,
+          "hard_swap": 6.386861313868613
+        },
+        "contrasts": {
+          "random_swap_minus_hard_swap": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              -1.4151277460045966,
+              1.4331536493682775
+            ],
+            "wins": 8,
+            "losses": 8
+          },
+          "random_swap_minus_base": {
+            "delta_pp": -3.832116788321168,
+            "ci95_pp": [
+              -7.617788100051797,
+              -0.728586397156348
+            ],
+            "wins": 9,
+            "losses": 30
+          },
+          "hard_swap_minus_base": {
+            "delta_pp": -3.832116788321168,
+            "ci95_pp": [
+              -7.216574025686097,
+              -0.5199194219991449
+            ],
+            "wins": 11,
+            "losses": 32
+          }
+        }
+      },
+      "visible_ex": {
+        "correct": {
+          "base": 44,
+          "random_swap": 15,
+          "hard_swap": 20
+        },
+        "pct": {
+          "base": 8.02919708029197,
+          "random_swap": 2.737226277372263,
+          "hard_swap": 3.64963503649635
+        },
+        "contrasts": {
+          "random_swap_minus_hard_swap": {
+            "delta_pp": -0.9124087591240875,
+            "ci95_pp": [
+              -1.8367722088835534,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 5
+          },
+          "random_swap_minus_base": {
+            "delta_pp": -5.291970802919708,
+            "ci95_pp": [
+              -9.06434819342975,
+              -1.9963501152912868
+            ],
+            "wins": 3,
+            "losses": 32
+          },
+          "hard_swap_minus_base": {
+            "delta_pp": -4.37956204379562,
+            "ci95_pp": [
+              -7.834160261895603,
+              -0.8948545861297539
+            ],
+            "wins": 5,
+            "losses": 29
+          }
+        }
+      }
+    },
+    "qwen2_5_coder_1_5b": {
+      "n": 548,
+      "databases": 10,
+      "counts_by_database": {
+        "california_schools": 39,
+        "card_games": 94,
+        "codebase_community": 82,
+        "debit_card_specializing": 1,
+        "european_football_2": 53,
+        "financial": 45,
+        "formula_1": 74,
+        "student_club": 31,
+        "superhero": 56,
+        "thrombosis_prediction": 73
+      },
+      "ex": {
+        "correct": {
+          "base": 112,
+          "random_swap": 73,
+          "hard_swap": 72
+        },
+        "pct": {
+          "base": 20.437956204379564,
+          "random_swap": 13.321167883211679,
+          "hard_swap": 13.138686131386862
+        },
+        "contrasts": {
+          "random_swap_minus_hard_swap": {
+            "delta_pp": 0.18248175182481752,
+            "ci95_pp": [
+              -1.1686143572621035,
+              1.3996889580093312
+            ],
+            "wins": 12,
+            "losses": 11
+          },
+          "random_swap_minus_base": {
+            "delta_pp": -7.116788321167883,
+            "ci95_pp": [
+              -10.758377425044092,
+              -3.287134089359231
+            ],
+            "wins": 7,
+            "losses": 46
+          },
+          "hard_swap_minus_base": {
+            "delta_pp": -7.2992700729927,
+            "ci95_pp": [
+              -11.530815109343937,
+              -2.9142044732494625
+            ],
+            "wins": 8,
+            "losses": 48
+          }
+        }
+      },
+      "visible_ex": {
+        "correct": {
+          "base": 99,
+          "random_swap": 19,
+          "hard_swap": 17
+        },
+        "pct": {
+          "base": 18.065693430656935,
+          "random_swap": 3.4671532846715327,
+          "hard_swap": 3.102189781021898
+        },
+        "contrasts": {
+          "random_swap_minus_hard_swap": {
+            "delta_pp": 0.36496350364963503,
+            "ci95_pp": [
+              -0.30212623005516676,
+              1.160092807424594
+            ],
+            "wins": 3,
+            "losses": 1
+          },
+          "random_swap_minus_base": {
+            "delta_pp": -14.5985401459854,
+            "ci95_pp": [
+              -19.32033813668141,
+              -8.707057246322627
+            ],
+            "wins": 5,
+            "losses": 85
+          },
+          "hard_swap_minus_base": {
+            "delta_pp": -14.963503649635038,
+            "ci95_pp": [
+              -19.709266652168512,
+              -9.302109449295413
+            ],
+            "wins": 3,
+            "losses": 85
+          }
+        }
+      }
+    }
+  },
+  "fresh_holdout_prompt_audit": {
+    "models": {
+      "qwen3_0_6b": {
+        "requests": 360,
+        "unique_exact_messages": 305,
+        "duplicate_message_groups_with_different_output": 0,
+        "archived_variant_reuse": 0,
+        "archived_response_reuse": 0,
+        "prefix_cache_enabled": true,
+        "prefix_cache_hit_rate_in_logs": null,
+        "first": {
+          "ex": 16,
+          "sf_ex": 16
+        },
+        "gate_open_pairs": 41,
+        "arms": {
+          "retry": {
+            "planned_pairs": 0,
+            "added_pairs": 0,
+            "removed_pairs": 0,
+            "added_column_instances": 0,
+            "read_new_column_pairs": 0,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 16,
+            "visible_correct": 16
+          },
+          "expand": {
+            "planned_pairs": 96,
+            "added_pairs": 96,
+            "removed_pairs": 0,
+            "added_column_instances": 384,
+            "read_new_column_pairs": 1,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 16,
+            "visible_correct": 16
+          },
+          "always_patch": {
+            "planned_pairs": 96,
+            "added_pairs": 96,
+            "removed_pairs": 0,
+            "added_column_instances": 384,
+            "read_new_column_pairs": 1,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 16,
+            "visible_correct": 16
+          }
+        }
+      },
+      "qwen2_5_coder_1_5b": {
+        "requests": 360,
+        "unique_exact_messages": 304,
+        "duplicate_message_groups_with_different_output": 0,
+        "archived_variant_reuse": 0,
+        "archived_response_reuse": 0,
+        "prefix_cache_enabled": true,
+        "prefix_cache_hit_rate_in_logs": null,
+        "first": {
+          "ex": 27,
+          "sf_ex": 27
+        },
+        "gate_open_pairs": 46,
+        "arms": {
+          "retry": {
+            "planned_pairs": 0,
+            "added_pairs": 0,
+            "removed_pairs": 0,
+            "added_column_instances": 0,
+            "read_new_column_pairs": 0,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 27,
+            "visible_correct": 27
+          },
+          "expand": {
+            "planned_pairs": 96,
+            "added_pairs": 96,
+            "removed_pairs": 0,
+            "added_column_instances": 384,
+            "read_new_column_pairs": 1,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 27,
+            "visible_correct": 27
+          },
+          "always_patch": {
+            "planned_pairs": 96,
+            "added_pairs": 96,
+            "removed_pairs": 0,
+            "added_column_instances": 384,
+            "read_new_column_pairs": 0,
+            "correct_with_new_column_reads": 0,
+            "ordinary_correct": 27,
+            "visible_correct": 27
+          }
+        }
+      }
+    },
+    "scoring_audit": {
+      "scoring_records": 1200,
+      "unique_scoring_inputs": 305,
+      "changes": [],
+      "remaining_timeouts": [
+        {
+          "question_id": "369",
+          "db_id": "card_games",
+          "sql": "SELECT COUNT(*) FROM cards WHERE isReprint = 1 AND scryfallIllustrationId IN (SELECT scryfallIllustrationId FROM foreign_data WHERE language = 'German')",
+          "ex": 0,
+          "status": "prediction_timeout",
+          "error": "interrupted",
+          "seconds": 30.005383801995777
+        },
+        {
+          "question_id": "610",
+          "db_id": "codebase_community",
+          "sql": "SELECT Name FROM badges WHERE UserId = (SELECT UserId FROM users ORDER BY Reputation DESC LIMIT 1)",
+          "ex": 0,
+          "status": "prediction_timeout",
+          "error": "interrupted",
+          "seconds": 30.003149015945382
+        }
+      ]
+    },
+    "unique_questions_with_additions": {
+      "retry": 0,
+      "expand": 96,
+      "always_patch": 96
+    }
+  }
+}

@@ -1,0 +1,27 @@
+dataset,panel,model,arm,scorer,n,ordinary_pct,visible_pct,ordinary_unified_pct,visible_unified_pct
+BIRD,A_D1,llama3_2_3b,drop1,official,760,18.81578947368421,3.6842105263157894,,
+BIRD,A_D1,qwen2_5_coder_1_5b,drop1,official,760,23.68421052631579,2.6315789473684212,,
+BIRD,A_D1,qwen2_5_coder_7b,drop1,official,760,39.73684210526316,3.289473684210526,,
+BIRD,A_D1,qwen3_0_6b,drop1,official,760,9.868421052631579,1.5789473684210527,,
+BIRD,A_H5,llama3_2_3b,hardadd5,official,760,27.894736842105264,27.894736842105264,,
+BIRD,A_H5,qwen2_5_coder_1_5b,hardadd5,official,760,26.710526315789473,26.710526315789473,,
+BIRD,A_H5,qwen2_5_coder_7b,hardadd5,official,760,54.60526315789474,54.60526315789474,,
+BIRD,A_H5,qwen3_0_6b,hardadd5,official,760,14.078947368421053,14.078947368421053,,
+BIRD,K_llama3_2_3b,llama3_2_3b,k64,official,767,25.945241199478488,25.814863102998697,,
+BIRD,K_qwen2_5_coder_1_5b,qwen2_5_coder_1_5b,k24,official,767,24.11994784876141,22.816166883963493,,
+BIRD,K_qwen3_0_6b,qwen3_0_6b,k32,official,767,12.646675358539765,12.385919165580182,,
+BIRD,explicit,llama3_2_3b,drop1,official,761,19.053876478318003,3.942181340341656,,
+BIRD,explicit,qwen2_5_coder_1_5b,drop1,official,761,26.018396846254927,2.890932982917214,,
+BIRD,explicit,qwen2_5_coder_7b,drop1,official,761,39.2904073587385,4.862023653088042,,
+BIRD,explicit,qwen3_0_6b,drop1,official,761,10.775295663600525,2.4967148488830486,,
+BIRD,order_llama3_2_3b,llama3_2_3b,order_base,official,1534,23.79400260756193,22.88135593220339,,
+BIRD,order_llama3_2_3b,llama3_2_3b,order_shuffle,official,1534,23.79400260756193,23.011734028683183,,
+BIRD,order_qwen2_5_coder_7b,qwen2_5_coder_7b,order_base,official,1534,47.392438070404175,44.91525423728814,,
+BIRD,order_qwen2_5_coder_7b,qwen2_5_coder_7b,order_shuffle,official,1534,47.06649282920469,44.26336375488918,,
+BIRD,swap_qwen2_5_coder_1_5b,qwen2_5_coder_1_5b,k16_nr_hard_swap,official,351,33.61823361823362,33.61823361823362,,
+BIRD,swap_qwen2_5_coder_1_5b,qwen2_5_coder_1_5b,k16_nr_random_swap,official,351,32.763532763532766,32.763532763532766,,
+BIRD,swap_qwen3_0_6b,qwen3_0_6b,k8_nr_hard_swap,official,351,19.943019943019944,19.65811965811966,,
+BIRD,swap_qwen3_0_6b,qwen3_0_6b,k8_nr_random_swap,official,351,19.943019943019944,19.65811965811966,,
+Spider,Spider BM25 hard,llama3_2_3b,H+5,original,958,42.48434237995825,41.8580375782881,59.18580375782881,58.35073068893528
+Spider,Spider BM25 hard,qwen2_5_coder_1_5b,H+5,original,958,45.61586638830898,45.61586638830898,60.33402922755741,59.707724425887264
+Spider,Spider BM25 hard,qwen3_0_6b,H+5,original,958,31.106471816283925,31.106471816283925,41.44050104384134,41.23173277661795

@@ -1,0 +1,81 @@
+{
+  "llama3_2_3b": {
+    "oracle": {
+      "n": 1534,
+      "correct": 520,
+      "ex_pct": 33.89830508474576
+    },
+    "add5": {
+      "n": 1534,
+      "base_ex_pct": 33.89830508474576,
+      "ex_pct": 31.35593220338983,
+      "delta_pp": -2.5423728813559325,
+      "delta_ci95_question_pp": [
+        -4.498044328552804,
+        -0.5867014341590613
+      ],
+      "wins": 100,
+      "losses": 139,
+      "flips": 239,
+      "delta_ci95_database_cluster_pp": [
+        -5.492320136221445,
+        -0.13101503313792692
+      ],
+      "requested": 5,
+      "mean_actual": 4.970013037809648,
+      "saturated": 13
+    },
+    "drop1": {
+      "n": 1534,
+      "base_ex_pct": 33.89830508474576,
+      "ex_pct": 19.621903520208605,
+      "delta_pp": -14.276401564537158,
+      "delta_ci95_question_pp": [
+        -16.494458930899608,
+        -12.059973924380705
+      ],
+      "wins": 54,
+      "losses": 273,
+      "flips": 327,
+      "delta_ci95_database_cluster_pp": [
+        -18.351436135984383,
+        -9.766048029891659
+      ],
+      "requested": 1,
+      "mean_actual": 1,
+      "saturated": 0
+    },
+    "drop1_vs_add5": {
+      "n": 1534,
+      "base_ex_pct": 31.35593220338983,
+      "ex_pct": 19.621903520208605,
+      "delta_pp": -11.734028683181226,
+      "delta_ci95_question_pp": [
+        -14.08083441981747,
+        -9.322033898305085
+      ],
+      "wins": 90,
+      "losses": 270,
+      "flips": 360,
+      "delta_definition": "drop1 EX minus add5 EX",
+      "delta_ci95_database_cluster_pp": [
+        -16.416735255626968,
+        -6.044200070177559
+      ]
+    },
+    "drop1_vs_add5_exact_dose": {
+      "n": 1521,
+      "base_ex_pct": 31.62393162393162,
+      "ex_pct": 19.789612097304403,
+      "delta_pp": -11.834319526627219,
+      "delta_ci95_question_pp": [
+        -14.201183431952662,
+        -9.467455621301776
+      ],
+      "wins": 90,
+      "losses": 270,
+      "flips": 360,
+      "delta_definition": "drop1 EX minus add5 EX"
+    }
+  }
+}

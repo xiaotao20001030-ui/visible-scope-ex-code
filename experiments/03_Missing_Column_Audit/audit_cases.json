@@ -1,0 +1,1524 @@
+[
+  {
+    "question_id": "58",
+    "db_id": "california_schools",
+    "removed_column": "schools.Ext",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the phone number and extension number for the school with the zip code 95203-3704? Indicate the school's name."
+  },
+  {
+    "question_id": "64",
+    "db_id": "california_schools",
+    "removed_column": "schools.MailCity",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the total number of schools with a mailing city in Hickman belonging to the charter number 00D4?"
+  },
+  {
+    "question_id": "90",
+    "db_id": "financial",
+    "removed_column": "account.district_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many accounts who have region in Prague are eligible for loans?"
+  },
+  {
+    "question_id": "107",
+    "db_id": "financial",
+    "removed_column": "district.district_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the gender of the oldest client who opened his/her account in the highest average salary branch?"
+  },
+  {
+    "question_id": "120",
+    "db_id": "financial",
+    "removed_column": "account.date",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance."
+  },
+  {
+    "question_id": "165",
+    "db_id": "financial",
+    "removed_column": "trans.trans_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please list all the transactions made by accounts from district 5."
+  },
+  {
+    "question_id": "167",
+    "db_id": "financial",
+    "removed_column": "disp.disp_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List all the clients' IDs whose junior credit cards were issued after 1996."
+  },
+  {
+    "question_id": "214",
+    "db_id": "toxicology",
+    "removed_column": "molecule.molecule_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What type of label is not on molecules with atoms with tin?"
+  },
+  {
+    "question_id": "235",
+    "db_id": "toxicology",
+    "removed_column": "molecule.molecule_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many molecules are carcinogenic and have the bromine element?"
+  },
+  {
+    "question_id": "238",
+    "db_id": "toxicology",
+    "removed_column": "bond.molecule_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many molecules have a triple bond type?"
+  },
+  {
+    "question_id": "240",
+    "db_id": "toxicology",
+    "removed_column": "atom.molecule_id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List all the elements of the toxicology of the molecule \"TR004\"."
+  },
+  {
+    "question_id": "249",
+    "db_id": "toxicology",
+    "removed_column": "connected.bond_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What are the elements of the atoms of TR144_8_19?"
+  },
+  {
+    "question_id": "278",
+    "db_id": "toxicology",
+    "removed_column": "bond.molecule_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many of the single bond type molecules are non-carcinogenic?"
+  },
+  {
+    "question_id": "279",
+    "db_id": "toxicology",
+    "removed_column": "molecule.label",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the label for bond ID TR001_10_11?"
+  },
+  {
+    "question_id": "299",
+    "db_id": "toxicology",
+    "removed_column": "molecule.molecule_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Is molecule TR124 carcinogenic?"
+  },
+  {
+    "question_id": "302",
+    "db_id": "toxicology",
+    "removed_column": "connected.bond_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Name the elements that comprise the atoms of bond TR001_2_4."
+  },
+  {
+    "question_id": "307",
+    "db_id": "toxicology",
+    "removed_column": "atom.atom_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Name the atoms' elements that form bond TR000_2_3."
+  },
+  {
+    "question_id": "316",
+    "db_id": "toxicology",
+    "removed_column": "molecule.label",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Among the molecules which contain \"c\" element, which of them are not carcinogenic?"
+  },
+  {
+    "question_id": "321",
+    "db_id": "toxicology",
+    "removed_column": "connected.atom_id2",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the molecule of atom id \"TR000_2\" and atom id 2 \"TR000_4\"?"
+  },
+  {
+    "question_id": "322",
+    "db_id": "toxicology",
+    "removed_column": "atom.element",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the element of toxicology for the atom with the ID of TR000_1?"
+  },
+  {
+    "question_id": "342",
+    "db_id": "card_games",
+    "removed_column": "cards.convertedManaCost",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List the card names with value that cost more converted mana."
+  },
+  {
+    "question_id": "348",
+    "db_id": "card_games",
+    "removed_column": "rulings.uuid",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Describe the information about rulings for card named 'Sublime Epiphany' with number 74s."
+  },
+  {
+    "question_id": "358",
+    "db_id": "card_games",
+    "removed_column": "cards.borderColor",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the border color of card \"Ancestor's Chosen\"?"
+  },
+  {
+    "question_id": "362",
+    "db_id": "card_games",
+    "removed_column": "rulings.text",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the description about the ruling of card \"Condemn\"?"
+  },
+  {
+    "question_id": "364",
+    "db_id": "card_games",
+    "removed_column": "cards.name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the status of card \"Cloudchaser Eagle\"?"
+  },
+  {
+    "question_id": "366",
+    "db_id": "card_games",
+    "removed_column": "legalities.format",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the rule of playing card \"Benalish Knight\"?"
+  },
+  {
+    "question_id": "378",
+    "db_id": "card_games",
+    "removed_column": "cards.cardKingdomId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What are the foiled cards that are incredibly powerful when paired with non foiled cards? List the IDs."
+  },
+  {
+    "question_id": "380",
+    "db_id": "card_games",
+    "removed_column": "cards.frameVersion",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "List the edhrecRank for cards with frame version 2015."
+  },
+  {
+    "question_id": "385",
+    "db_id": "card_games",
+    "removed_column": "rulings.text",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Write down the ruling of Beacon of Immortality."
+  },
+  {
+    "question_id": "404",
+    "db_id": "card_games",
+    "removed_column": "set_translations.language",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Indicates the name of all the languages into which the set whose number of cards is 309 is translated."
+  },
+  {
+    "question_id": "424",
+    "db_id": "card_games",
+    "removed_column": "cards.isTextless",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What proportion of cards do not have a text box with a normal layout?"
+  },
+  {
+    "question_id": "425",
+    "db_id": "card_games",
+    "removed_column": "cards.subtypes",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What are the card numbers that don't have multiple faces on a single card and have the subtypes Angel and Wizard?"
+  },
+  {
+    "question_id": "428",
+    "db_id": "card_games",
+    "removed_column": "sets.code",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the name of set number 5 and its translation?"
+  },
+  {
+    "question_id": "438",
+    "db_id": "card_games",
+    "removed_column": "set_translations.id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Point out the language of set id \"174\"?"
+  },
+  {
+    "question_id": "439",
+    "db_id": "card_games",
+    "removed_column": "sets.name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "List out the set name of the set code \"ALL\"."
+  },
+  {
+    "question_id": "442",
+    "db_id": "card_games",
+    "removed_column": "sets.baseSetSize",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Mention the base set size and set code of the set that was in block named \"Masques\" and \"Mirage\"."
+  },
+  {
+    "question_id": "452",
+    "db_id": "card_games",
+    "removed_column": "cards.name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Please list the names of the cards that have a text box."
+  },
+  {
+    "question_id": "455",
+    "db_id": "card_games",
+    "removed_column": "cards.isPromo",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which of the cards that are a promotional painting have multiple faces on the same card? Please list their names."
+  },
+  {
+    "question_id": "458",
+    "db_id": "card_games",
+    "removed_column": "cards.availability",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many artists have designed a card with a black border color and is available in both \"arena\" and \"mtgo\" printing type?"
+  },
+  {
+    "question_id": "470",
+    "db_id": "card_games",
+    "removed_column": "cards.setCode",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "When was the set of cards with \"Ancestor's Chosen\" released?"
+  },
+  {
+    "question_id": "516",
+    "db_id": "card_games",
+    "removed_column": "cards.artist",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many cards did Volkan BaÇµa illustrated whose foreign language is in French?"
+  },
+  {
+    "question_id": "524",
+    "db_id": "card_games",
+    "removed_column": "cards.artist",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "List the artists who illustrated cards with black borders which are available only in arena."
+  },
+  {
+    "question_id": "527",
+    "db_id": "card_games",
+    "removed_column": "rulings.text",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What are the rulings for the card named and designed by Kev Walker? List them in descending order of dates."
+  },
+  {
+    "question_id": "537",
+    "db_id": "codebase_community",
+    "removed_column": "posts.OwnerUserId",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many posts does the user csgillespie own?"
+  },
+  {
+    "question_id": "541",
+    "db_id": "codebase_community",
+    "removed_column": "users.DisplayName",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the display name of the user who is the owner of the most valuable post?"
+  },
+  {
+    "question_id": "542",
+    "db_id": "codebase_community",
+    "removed_column": "users.DisplayName",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the total number of comments of all the posts owned by csgillespie?"
+  },
+  {
+    "question_id": "544",
+    "db_id": "codebase_community",
+    "removed_column": "users.DisplayName",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the display name of the user who last edited the post \"Examples for teaching: Correlation does not mean causation\"?"
+  },
+  {
+    "question_id": "549",
+    "db_id": "codebase_community",
+    "removed_column": "posts.Body",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "From which post is the tag \"bayesian\" excerpted from? Please give the body of the post."
+  },
+  {
+    "question_id": "553",
+    "db_id": "codebase_community",
+    "removed_column": "badges.Date",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Among the badges obtained by csgillespie, how many of them were obtained in the year 2011?"
+  },
+  {
+    "question_id": "562",
+    "db_id": "codebase_community",
+    "removed_column": "posts.Id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "For the post which got 1910 view counts, how many comments does it get?"
+  },
+  {
+    "question_id": "574",
+    "db_id": "codebase_community",
+    "removed_column": "users.WebsiteUrl",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which user has the website URL listed at 'http://stackoverflow.com'"
+  },
+  {
+    "question_id": "579",
+    "db_id": "codebase_community",
+    "removed_column": "comments.PostId",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Write all comments made on the post titled 'How does gentle boosting differ from AdaBoost?'"
+  },
+  {
+    "question_id": "616",
+    "db_id": "codebase_community",
+    "removed_column": "comments.Score",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the comment's rating score of the post which was created on 7/19/2010 7:19:56 PM"
+  },
+  {
+    "question_id": "622",
+    "db_id": "codebase_community",
+    "removed_column": "users.DisplayName",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "State the name of badge that the user whose display name is \"Sharpie\" obtained."
+  },
+  {
+    "question_id": "629",
+    "db_id": "codebase_community",
+    "removed_column": "votes.CreationDate",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Calculate the ratio of votes in 2010 and 2011."
+  },
+  {
+    "question_id": "636",
+    "db_id": "codebase_community",
+    "removed_column": "comments.PostId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many negative comments did Neil McGuigan get in his posts?"
+  },
+  {
+    "question_id": "645",
+    "db_id": "codebase_community",
+    "removed_column": "comments.UserId",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many negative comments were given by user ID 13?"
+  },
+  {
+    "question_id": "653",
+    "db_id": "codebase_community",
+    "removed_column": "posts.OwnerUserId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the owner's display name of the most popular post?"
+  },
+  {
+    "question_id": "661",
+    "db_id": "codebase_community",
+    "removed_column": "users.Age",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How old is the most influential user?"
+  },
+  {
+    "question_id": "671",
+    "db_id": "codebase_community",
+    "removed_column": "badges.UserId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the display name of the user who acquired the first Autobiographer badge?"
+  },
+  {
+    "question_id": "674",
+    "db_id": "codebase_community",
+    "removed_column": "users.DisplayName",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Who has the highest reputation? Please give the display name."
+  },
+  {
+    "question_id": "695",
+    "db_id": "codebase_community",
+    "removed_column": "badges.Name",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many users were awarded with 'Citizen Patrol' badge?"
+  },
+  {
+    "question_id": "698",
+    "db_id": "codebase_community",
+    "removed_column": "posts.AnswerCount",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many comments and answers were left by the users on the post with the title 'Clustering 1D data'?"
+  },
+  {
+    "question_id": "700",
+    "db_id": "codebase_community",
+    "removed_column": "votes.BountyAmount",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Identify the number of posts that offer a bounty amount over 30."
+  },
+  {
+    "question_id": "707",
+    "db_id": "codebase_community",
+    "removed_column": "posts.Id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Among the posts with views ranging from 100 to 150, what is the comment with the highest score?"
+  },
+  {
+    "question_id": "708",
+    "db_id": "codebase_community",
+    "removed_column": "comments.Text",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List the creation date and age of the user that commented with webiste."
+  },
+  {
+    "question_id": "710",
+    "db_id": "codebase_community",
+    "removed_column": "comments.PostId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "In posts with 1 comment, how many of the comments have 0 score?"
+  },
+  {
+    "question_id": "712",
+    "db_id": "codebase_community",
+    "removed_column": "comments.Text",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the post ID and the comments commented in the post titled by \"Group differences on a five point Likert item\"?"
+  },
+  {
+    "question_id": "714",
+    "db_id": "codebase_community",
+    "removed_column": "comments.UserId",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List the comments commented by the user with a username of Harvey Motulsky."
+  },
+  {
+    "question_id": "724",
+    "db_id": "superhero",
+    "removed_column": "superhero.superhero_name",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair."
+  },
+  {
+    "question_id": "733",
+    "db_id": "superhero",
+    "removed_column": "colour.id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many gold-eyed superheroes did Marvel Comics publish?"
+  },
+  {
+    "question_id": "745",
+    "db_id": "superhero",
+    "removed_column": "publisher.id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Give the publisher ID of Star Trek."
+  },
+  {
+    "question_id": "752",
+    "db_id": "superhero",
+    "removed_column": "superhero.superhero_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Give the name of the alien superheroes."
+  },
+  {
+    "question_id": "755",
+    "db_id": "superhero",
+    "removed_column": "race.id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List down at least five full name of Demi-God superheroes."
+  },
+  {
+    "question_id": "760",
+    "db_id": "superhero",
+    "removed_column": "superhero.height_cm",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics?"
+  },
+  {
+    "question_id": "765",
+    "db_id": "superhero",
+    "removed_column": "superpower.power_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many heroes have stealth power?"
+  },
+  {
+    "question_id": "767",
+    "db_id": "superhero",
+    "removed_column": "superhero.skin_colour_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the proportion of superheroes with no skin colour?"
+  },
+  {
+    "question_id": "772",
+    "db_id": "superhero",
+    "removed_column": "gender.gender",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List the eyes, hair and skin colour of all female superheroes published by Dark Horse Comics."
+  },
+  {
+    "question_id": "784",
+    "db_id": "superhero",
+    "removed_column": "race.id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Provide the full names of vampire heroes."
+  },
+  {
+    "question_id": "793",
+    "db_id": "superhero",
+    "removed_column": "superhero.gender_id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Among the superheroes with the race of god/eternal, how many of them are male"
+  },
+  {
+    "question_id": "798",
+    "db_id": "superhero",
+    "removed_column": "publisher.publisher_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the publisher for Hawkman, Karate Kid and Speedy?"
+  },
+  {
+    "question_id": "821",
+    "db_id": "superhero",
+    "removed_column": "superpower.power_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List down Ajax's superpowers."
+  },
+  {
+    "question_id": "826",
+    "db_id": "superhero",
+    "removed_column": "superhero.superhero_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Identify the heaviest superhero in DC Comics."
+  },
+  {
+    "question_id": "832",
+    "db_id": "superhero",
+    "removed_column": "superhero.superhero_name",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Name the tallest superhero."
+  },
+  {
+    "question_id": "833",
+    "db_id": "superhero",
+    "removed_column": "superhero.superhero_name",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Name the superhero, otherwise known as Charles Chandler."
+  },
+  {
+    "question_id": "859",
+    "db_id": "formula_1",
+    "removed_column": "qualifying.driverId",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What's Bruno Senna's Q1 result in the qualifying race No. 354?"
+  },
+  {
+    "question_id": "863",
+    "db_id": "formula_1",
+    "removed_column": "seasons.year",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Show me the season page of year when the race No. 901 took place."
+  },
+  {
+    "question_id": "868",
+    "db_id": "formula_1",
+    "removed_column": "races.circuitId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Where is Malaysian Grand Prix held? Give the location coordinates."
+  },
+  {
+    "question_id": "870",
+    "db_id": "formula_1",
+    "removed_column": "drivers.forename",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What's Lucas di Grassi's Q1 result in the race No. 345?"
+  },
+  {
+    "question_id": "876",
+    "db_id": "formula_1",
+    "removed_column": "races.date",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "For the race happened in 2015/11/29, how many drivers did not finish the race?"
+  },
+  {
+    "question_id": "878",
+    "db_id": "formula_1",
+    "removed_column": "lapTimes.driverId",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Who was the driver that got the best lap time in the race No. 348? Give his full name."
+  },
+  {
+    "question_id": "920",
+    "db_id": "formula_1",
+    "removed_column": "circuits.name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please list all the years that Silverstone Circuit was used in a Formula_1 race."
+  },
+  {
+    "question_id": "923",
+    "db_id": "formula_1",
+    "removed_column": "races.circuitId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many Formula_1 races took place on the circuits in Italy?"
+  },
+  {
+    "question_id": "927",
+    "db_id": "formula_1",
+    "removed_column": "results.fastestLapSpeed",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which driver created the fastest lap speed in a Formula_1 race? Please give both his forename and surname."
+  },
+  {
+    "question_id": "934",
+    "db_id": "formula_1",
+    "removed_column": "races.year",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which driver was in the no. 4 grid formation when starting the race in 1989's Australian Grand Prix? Please give his forename and surname."
+  },
+  {
+    "question_id": "941",
+    "db_id": "formula_1",
+    "removed_column": "drivers.forename",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many points did Lewis Hamilton get in total in all the Formula_1 races he participated?"
+  },
+  {
+    "question_id": "945",
+    "db_id": "formula_1",
+    "removed_column": "circuits.circuitId",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many circuits are there in Adelaide, Australia?"
+  },
+  {
+    "question_id": "960",
+    "db_id": "formula_1",
+    "removed_column": "results.fastestLapSpeed",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the average of fastest lap speed in the 2009 Spanish Grand Prix race?"
+  },
+  {
+    "question_id": "961",
+    "db_id": "formula_1",
+    "removed_column": "results.raceId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which race has the shortest actual finishing time? Please give the name and year."
+  },
+  {
+    "question_id": "965",
+    "db_id": "formula_1",
+    "removed_column": "races.year",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List out the Id number of races which were hold in 2009."
+  },
+  {
+    "question_id": "969",
+    "db_id": "formula_1",
+    "removed_column": "drivers.nationality",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many British drivers who were born in 1980?"
+  },
+  {
+    "question_id": "972",
+    "db_id": "formula_1",
+    "removed_column": "results.fastestLapTime",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which drivers who were born in 1971 and has the fastest lap time on the race? Give id and code of these drivers."
+  },
+  {
+    "question_id": "987",
+    "db_id": "formula_1",
+    "removed_column": "results.rank",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the average fastest lap time of the top 10 drivers in the 2006 United States Grand Prix?"
+  },
+  {
+    "question_id": "995",
+    "db_id": "formula_1",
+    "removed_column": "drivers.driverId",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the average score of Lewis Hamilton among all the Turkish Grand Prix?"
+  },
+  {
+    "question_id": "1001",
+    "db_id": "formula_1",
+    "removed_column": "qualifying.raceId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?"
+  },
+  {
+    "question_id": "1019",
+    "db_id": "formula_1",
+    "removed_column": "races.circuitId",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the average lap time in milliseconds of all the lap records set on the various circuits in Italy?"
+  },
+  {
+    "question_id": "1020",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.player_api_id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which player has the highest overall rating? Indicate the player's api id."
+  },
+  {
+    "question_id": "1021",
+    "db_id": "european_football_2",
+    "removed_column": "Player.height",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the height of the tallest player? Indicate his name."
+  },
+  {
+    "question_id": "1044",
+    "db_id": "european_football_2",
+    "removed_column": "Player.birthday",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List the football players with a birthyear of 1970 and a birthmonth of October."
+  },
+  {
+    "question_id": "1047",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.player_api_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the football player Francois Affolter header's finishing rate on 18/09/2014?"
+  },
+  {
+    "question_id": "1049",
+    "db_id": "european_football_2",
+    "removed_column": "League.id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many matches in the 2015/2016 season were held in Scotland Premier League?"
+  },
+  {
+    "question_id": "1050",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.preferred_foot",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the preferred foot when attacking of the youngest football player?"
+  },
+  {
+    "question_id": "1059",
+    "db_id": "european_football_2",
+    "removed_column": "Player.height",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Please list player names which are higher than 180."
+  },
+  {
+    "question_id": "1066",
+    "db_id": "european_football_2",
+    "removed_column": "Team.team_api_id",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the passing class of CLB team?"
+  },
+  {
+    "question_id": "1089",
+    "db_id": "european_football_2",
+    "removed_column": "Country.id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How many matches in the 2008/2009 season were held in Belgium?"
+  },
+  {
+    "question_id": "1097",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.player_api_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is Aaron Lennox's total crossing score?"
+  },
+  {
+    "question_id": "1098",
+    "db_id": "european_football_2",
+    "removed_column": "Team_Attributes.team_api_id",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is Ajax's highest chance creation passing score and what is it classified as?"
+  },
+  {
+    "question_id": "1101",
+    "db_id": "european_football_2",
+    "removed_column": "Match.country_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the average number of goals made by Parma as the away team while playing in Italy?"
+  },
+  {
+    "question_id": "1104",
+    "db_id": "european_football_2",
+    "removed_column": "Player.player_name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What was the potiential for Francesco Parravicini on 2010/8/30?"
+  },
+  {
+    "question_id": "1105",
+    "db_id": "european_football_2",
+    "removed_column": "Player.player_api_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How was Francesco Migliore's attacking work rate on 2015/5/1?"
+  },
+  {
+    "question_id": "1109",
+    "db_id": "european_football_2",
+    "removed_column": "Team_Attributes.date",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?"
+  },
+  {
+    "question_id": "1116",
+    "db_id": "european_football_2",
+    "removed_column": "Player.player_name",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List down the tallest players' name."
+  },
+  {
+    "question_id": "1121",
+    "db_id": "european_football_2",
+    "removed_column": "Match.home_team_goal",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Calculate the total home team goal scored by home teams whose player 1's age is 30 years old and below."
+  },
+  {
+    "question_id": "1137",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What percentage of players have a strength and stamina score of more than 80?"
+  },
+  {
+    "question_id": "1140",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.sprint_speed",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What are Alexis Blin's latest sprint speed, agility, and acceleration scores?"
+  },
+  {
+    "question_id": "1141",
+    "db_id": "european_football_2",
+    "removed_column": "Team_Attributes.buildUpPlaySpeedClass",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Does the KSV Cercle Brugge team have a slow, balanced or fast speed class?"
+  },
+  {
+    "question_id": "1143",
+    "db_id": "european_football_2",
+    "removed_column": "Match.league_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What was the highest score of the home team in the Netherlands Eredivisie league?"
+  },
+  {
+    "question_id": "1147",
+    "db_id": "european_football_2",
+    "removed_column": "Player_Attributes.player_api_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please name one player whose overall strength is the greatest."
+  },
+  {
+    "question_id": "1162",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Patient.SEX",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many female patients who came at the hospital in 1997 was immediately followed at the outpatient clinic?"
+  },
+  {
+    "question_id": "1178",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Patient.ID",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What was the gender of the first AORTITIS diagnosed patient?"
+  },
+  {
+    "question_id": "1208",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Laboratory.ID",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Provide IDs for male patients with ALT glutamic pylvic transaminase (GPT) that have history of ALT glutamic pylvic transaminase (GPT) exceed the normal range."
+  },
+  {
+    "question_id": "1209",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Patient.ID",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please provide the diagnosis of patients with ALT glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth."
+  },
+  {
+    "question_id": "1210",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Laboratory.LDH",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the average index of the lactate dehydrogenase (LDH) for all patients with lactate dehydrogenase (LDH) within the normal range."
+  },
+  {
+    "question_id": "1253",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Laboratory.IGA",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "For the patient who has the highest Ig A within the normal range, what is his or her diagnosis?"
+  },
+  {
+    "question_id": "1264",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Laboratory.C4",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Among the patients have blood clots in veins, how many of them have a normal level of complement 4?"
+  },
+  {
+    "question_id": "1271",
+    "db_id": "thrombosis_prediction",
+    "removed_column": "Laboratory.SSA",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many patients with a normal anti-SSA came to the hospital before 2000?"
+  },
+  {
+    "question_id": "1312",
+    "db_id": "student_club",
+    "removed_column": "major.major_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What's Angela Sanders's major?"
+  },
+  {
+    "question_id": "1329",
+    "db_id": "student_club",
+    "removed_column": "member.zip",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What county did Sherri Ramsey grew up?"
+  },
+  {
+    "question_id": "1336",
+    "db_id": "student_club",
+    "removed_column": "major.major_id",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What department offers the major that Pierce and Guidi took?"
+  },
+  {
+    "question_id": "1346",
+    "db_id": "student_club",
+    "removed_column": "member.phone",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Tell the phone number of \"Carlo Jacobs\"."
+  },
+  {
+    "question_id": "1354",
+    "db_id": "student_club",
+    "removed_column": "member.position",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "State the major name for the Vice President of the club."
+  },
+  {
+    "question_id": "1356",
+    "db_id": "student_club",
+    "removed_column": "member.link_to_major",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which department was the President of the club in?"
+  },
+  {
+    "question_id": "1362",
+    "db_id": "student_club",
+    "removed_column": "zip_code.county",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many cities are there in Orange County, Virginia?"
+  },
+  {
+    "question_id": "1368",
+    "db_id": "student_club",
+    "removed_column": "major.major_name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What does the person with the phone number \"809-555-3360\" major in?"
+  },
+  {
+    "question_id": "1372",
+    "db_id": "student_club",
+    "removed_column": "member.first_name",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "When did the member, Casey Mason, received the income?"
+  },
+  {
+    "question_id": "1378",
+    "db_id": "student_club",
+    "removed_column": "budget.spent",
+    "models": [
+      "qwen3_0_6b",
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "What is the highest amount of budget spend for an event?"
+  },
+  {
+    "question_id": "1380",
+    "db_id": "student_club",
+    "removed_column": "budget.spent",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What is the total amount of money spent for food?"
+  },
+  {
+    "question_id": "1393",
+    "db_id": "student_club",
+    "removed_column": "member.email",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Provide the full name and email address of the Student_Club's Secretary."
+  },
+  {
+    "question_id": "1397",
+    "db_id": "student_club",
+    "removed_column": "budget.category",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "On average, how much did the Student_Club spend on food for the typical event in the past?"
+  },
+  {
+    "question_id": "1413",
+    "db_id": "student_club",
+    "removed_column": "expense.link_to_member",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Mention the zip code of members who incurred less than 50USD."
+  },
+  {
+    "question_id": "1424",
+    "db_id": "student_club",
+    "removed_column": "member.position",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "Among the members, how many of them have an extra large t-shirt size?"
+  },
+  {
+    "question_id": "1435",
+    "db_id": "student_club",
+    "removed_column": "event.event_name",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "List the names of closed event as \"game\" that was closed from 3/15/2019 to 3/20/2020."
+  },
+  {
+    "question_id": "1440",
+    "db_id": "student_club",
+    "removed_column": "expense.link_to_member",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "List emails of people who paid more than 20 dollars from 9/10/2019 to 11/19/2019."
+  },
+  {
+    "question_id": "1460",
+    "db_id": "student_club",
+    "removed_column": "expense.expense_description",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Write the full name of the member who spent money for water, veggie tray and supplies and include the cost of it."
+  },
+  {
+    "question_id": "1464",
+    "db_id": "student_club",
+    "removed_column": "income.date_received",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Write the full names of students who received funds on the date of 9/9/2019 and include the amount received."
+  },
+  {
+    "question_id": "1465",
+    "db_id": "student_club",
+    "removed_column": "expense.expense_description",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which budget category does the expense 'Posters' fall to?"
+  },
+  {
+    "question_id": "1470",
+    "db_id": "debit_card_specializing",
+    "removed_column": "gasstations.Country",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "How many gas stations in CZE has Premium gas?"
+  },
+  {
+    "question_id": "1474",
+    "db_id": "debit_card_specializing",
+    "removed_column": "customers.Currency",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which customers, paying in CZK, consumed the most gas in 2011?"
+  },
+  {
+    "question_id": "1493",
+    "db_id": "debit_card_specializing",
+    "removed_column": "yearmonth.Date",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "In February 2012, what percentage of customers consumed more than 528.3?"
+  },
+  {
+    "question_id": "1503",
+    "db_id": "debit_card_specializing",
+    "removed_column": "customers.Currency",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Please list the product description of the products bought in transactions in euro."
+  },
+  {
+    "question_id": "1512",
+    "db_id": "debit_card_specializing",
+    "removed_column": "transactions_1k.CustomerID",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which customer paid the most in 2012/8/25? If there is a tie, list any one customer."
+  },
+  {
+    "question_id": "1515",
+    "db_id": "debit_card_specializing",
+    "removed_column": "customers.Segment",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "What segment did the customer have at 2012/8/23 21:20:00?"
+  },
+  {
+    "question_id": "1521",
+    "db_id": "debit_card_specializing",
+    "removed_column": "transactions_1k.Time",
+    "models": [
+      "qwen3_0_6b"
+    ],
+    "question": "For all the transactions happened during 8:00-9:00 in 2012/8/26, how many happened in CZE?"
+  },
+  {
+    "question_id": "1522",
+    "db_id": "debit_card_specializing",
+    "removed_column": "yearmonth.Consumption",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "There's one customer spent 214582.17 in the June of 2013, which currency did he/she use?"
+  },
+  {
+    "question_id": "1523",
+    "db_id": "debit_card_specializing",
+    "removed_column": "transactions_1k.CardID",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which country was the card owner of No.667467 in?"
+  },
+  {
+    "question_id": "1527",
+    "db_id": "debit_card_specializing",
+    "removed_column": "transactions_1k.Price",
+    "models": [
+      "qwen2_5_coder_1_5b"
+    ],
+    "question": "Which gas station has the highest amount of revenue?"
+  }
+]

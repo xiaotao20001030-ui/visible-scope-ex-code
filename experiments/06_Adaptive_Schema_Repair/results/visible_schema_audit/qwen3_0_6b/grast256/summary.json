@@ -1,0 +1,55 @@
+{
+  "model_key": "qwen3_0_6b",
+  "family": "grast256",
+  "definition": "official EX AND no SQLite-authorizer physical read outside visible schema",
+  "read_only": true,
+  "groups": {
+    "all": {
+      "n": 1534,
+      "compile_errors": 893,
+      "official_correct": 182,
+      "official_ex_pct": 11.864406779661017,
+      "schema_faithful_correct": 179,
+      "schema_faithful_ex_pct": 11.66883963494133,
+      "gap_pp": 0.19556714471968709,
+      "official_correct_with_hidden_reads": 3,
+      "hidden_read_prevalence_among_official_correct_pct": 1.6483516483516483
+    },
+    "A": {
+      "n": 767,
+      "compile_errors": 458,
+      "official_correct": 91,
+      "official_ex_pct": 11.864406779661017,
+      "schema_faithful_correct": 90,
+      "schema_faithful_ex_pct": 11.734028683181226,
+      "gap_pp": 0.1303780964797914,
+      "official_correct_with_hidden_reads": 1,
+      "hidden_read_prevalence_among_official_correct_pct": 1.098901098901099
+    },
+    "B": {
+      "n": 767,
+      "compile_errors": 435,
+      "official_correct": 91,
+      "official_ex_pct": 11.864406779661017,
+      "schema_faithful_correct": 89,
+      "schema_faithful_ex_pct": 11.603650586701434,
+      "gap_pp": 0.2607561929595828,
+      "official_correct_with_hidden_reads": 2,
+      "hidden_read_prevalence_among_official_correct_pct": 2.197802197802198
+    }
+  },
+  "hidden_role_counts_among_official_correct": {
+    "gold": 3,
+    "non_gold": 0
+  },
+  "most_frequent_hidden_columns": [
+    [
+      "Team.team_long_name",
+      2
+    ],
+    [
+      "results.time",
+      1
+    ]
+  ]
+}

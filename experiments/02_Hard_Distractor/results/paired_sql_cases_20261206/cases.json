@@ -1,0 +1,332 @@
+[
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "342",
+    "db_id": "card_games",
+    "random_input_tokens": "149",
+    "hard_input_tokens": "150",
+    "hard_minus_random_tokens": "1",
+    "random_ex": "1",
+    "hard_ex": "0",
+    "drop_ex": "0",
+    "question": "List the card names with value that cost more converted mana.",
+    "evidence": "more converted mana refers to Max(ConvertedManaCost);",
+    "reference": {
+      "sql": "SELECT DISTINCT name FROM cards WHERE ConvertedManaCost = (SELECT MAX(ConvertedManaCost) FROM cards)",
+      "rows": 1,
+      "first3": [
+        [
+          "Gleemax"
+        ]
+      ],
+      "reads": [
+        "cards.convertedManaCost",
+        "cards.name"
+      ]
+    },
+    "random": {
+      "rows": 2,
+      "first3": [
+        [
+          "Gleemax"
+        ],
+        [
+          "Gleemax"
+        ]
+      ],
+      "reads": [
+        "cards.convertedManaCost",
+        "cards.name"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT name FROM cards WHERE convertedManaCost = (SELECT MAX(convertedManaCost) FROM cards)",
+      "replay_ex": 1,
+      "added": [
+        "cards.artist",
+        "cards.leadershipSkills",
+        "cards.tcgplayerProductId",
+        "foreign_data.language",
+        "sets.isPartialPreview"
+      ]
+    },
+    "hard": {
+      "rows": 609,
+      "first3": [
+        [
+          "Dusk // Dawn"
+        ],
+        [
+          "Dusk // Dawn"
+        ],
+        [
+          "Commit // Memory"
+        ]
+      ],
+      "reads": [
+        "cards.convertedManaCost",
+        "cards.faceConvertedManaCost",
+        "cards.name"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT name FROM cards WHERE convertedManaCost > faceConvertedManaCost",
+      "replay_ex": 0,
+      "added": [
+        "cards.faceConvertedManaCost",
+        "cards.id",
+        "cards.manaCost",
+        "cards.uuid",
+        "foreign_data.name"
+      ]
+    }
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1001",
+    "db_id": "formula_1",
+    "random_input_tokens": "291",
+    "hard_input_tokens": "291",
+    "hard_minus_random_tokens": "0",
+    "random_ex": "0",
+    "hard_ex": "1",
+    "drop_ex": "0",
+    "question": "What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?",
+    "evidence": "Ranked 1st in the 3rd qualifying race refer to MIN(q3); 2008 is the year of race; full name of racer = forename, surname",
+    "reference": {
+      "sql": "SELECT T2.forename, T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE q3 IS NOT NULL AND T3.year = 2008 AND T3.circuitId IN ( SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit' ) ORDER BY CAST(SUBSTR(q3, 1, INSTR(q3, ':') - 1) AS INTEGER) * 60 + CAST(SUBSTR(q3, INSTR(q3, ':') + 1, INSTR(q3, '.') - INSTR(q3, ':') - 1) AS REAL) + CAST(SUBSTR(q3, INSTR(q3, '.') + 1) AS REAL) / 1000 ASC LIMIT 1",
+      "rows": 1,
+      "first3": [
+        [
+          "Felipe",
+          "Massa"
+        ]
+      ],
+      "reads": [
+        "circuits.circuitId",
+        "circuits.name",
+        "drivers.driverId",
+        "drivers.forename",
+        "drivers.surname",
+        "qualifying.driverId",
+        "qualifying.q3",
+        "qualifying.raceId",
+        "races.circuitId",
+        "races.raceId",
+        "races.year"
+      ]
+    },
+    "random": {
+      "rows": 0,
+      "first3": [],
+      "reads": [
+        "circuits.circuitId",
+        "circuits.name",
+        "drivers.driverId",
+        "drivers.forename",
+        "drivers.surname",
+        "qualifying.driverId",
+        "qualifying.number",
+        "qualifying.q3",
+        "qualifying.raceId",
+        "races.circuitId",
+        "races.raceId",
+        "races.year"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.number = (SELECT MIN(q3) FROM qualifying WHERE raceId = (SELECT raceId FROM races WHERE circuitId = (SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit') AND year = 2008))",
+      "replay_ex": 0,
+      "added": [
+        "drivers.dob",
+        "qualifying.number",
+        "results.constructorId",
+        "results.fastestLapSpeed",
+        "results.statusId"
+      ]
+    },
+    "hard": {
+      "rows": 1,
+      "first3": [
+        [
+          "Felipe",
+          "Massa"
+        ]
+      ],
+      "reads": [
+        "circuits.circuitId",
+        "circuits.name",
+        "drivers.driverId",
+        "drivers.forename",
+        "drivers.surname",
+        "qualifying.driverId",
+        "qualifying.position",
+        "qualifying.q3",
+        "qualifying.raceId",
+        "races.circuitId",
+        "races.raceId",
+        "races.year"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.q3 = (SELECT MIN(q3) FROM qualifying WHERE raceId = (SELECT raceId FROM races WHERE circuitId = (SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit') AND year = 2008) AND position = 1)",
+      "replay_ex": 1,
+      "added": [
+        "driverStandings.driverId",
+        "driverStandings.position",
+        "qualifying.position",
+        "results.position",
+        "results.rank"
+      ]
+    }
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "966",
+    "db_id": "formula_1",
+    "random_input_tokens": "140",
+    "hard_input_tokens": "141",
+    "hard_minus_random_tokens": "1",
+    "random_ex": "1",
+    "hard_ex": "0",
+    "drop_ex": "1",
+    "question": "How many driver participated in race ID number 18?",
+    "evidence": "",
+    "reference": {
+      "sql": "SELECT COUNT(driverId) FROM driverStandings WHERE raceId = 18",
+      "rows": 1,
+      "first3": [
+        [
+          8
+        ]
+      ],
+      "reads": [
+        "driverStandings.driverId",
+        "driverStandings.raceId"
+      ]
+    },
+    "random": {
+      "rows": 1,
+      "first3": [
+        [
+          8
+        ]
+      ],
+      "reads": [
+        "driverStandings.driverId",
+        "driverStandings.raceId"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT COUNT(DISTINCT driverId) FROM driverStandings WHERE raceId = 18;",
+      "replay_ex": 1,
+      "added": [
+        "drivers.surname",
+        "qualifying.constructorId",
+        "qualifying.driverId",
+        "races.circuitId",
+        "races.url"
+      ]
+    },
+    "hard": {
+      "rows": 1,
+      "first3": [
+        [
+          0
+        ]
+      ],
+      "reads": [
+        "qualifying.driverId",
+        "qualifying.raceId"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT COUNT(DISTINCT driverId) FROM qualifying WHERE raceId = 18;",
+      "replay_ex": 0,
+      "added": [
+        "drivers.number",
+        "qualifying.driverId",
+        "qualifying.raceId",
+        "results.driverId",
+        "results.raceId"
+      ]
+    }
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "724",
+    "db_id": "superhero",
+    "random_input_tokens": "216",
+    "hard_input_tokens": "216",
+    "hard_minus_random_tokens": "0",
+    "random_ex": "0",
+    "hard_ex": "1",
+    "drop_ex": "0",
+    "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair.",
+    "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; blond hair refers to colour = 'Blond' and hair_colour_id = colour.id;",
+    "reference": {
+      "sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'",
+      "rows": 90,
+      "first3": [
+        [
+          "Adam Monroe"
+        ],
+        [
+          "Adam Strange"
+        ],
+        [
+          "Agent 13"
+        ]
+      ],
+      "reads": [
+        "colour.colour",
+        "colour.id",
+        "superhero.eye_colour_id",
+        "superhero.hair_colour_id",
+        "superhero.superhero_name"
+      ]
+    },
+    "random": {
+      "rows": 0,
+      "first3": [],
+      "reads": [
+        "superhero.superhero_name"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT superhero_name FROM superhero WHERE superhero_name = 'Blue' AND superhero_name = 'Blond';",
+      "replay_ex": 0,
+      "added": [
+        "alignment.alignment",
+        "alignment.id",
+        "hero_attribute.hero_id",
+        "superhero.alignment_id",
+        "superhero.weight_kg"
+      ]
+    },
+    "hard": {
+      "rows": 90,
+      "first3": [
+        [
+          "Adam Monroe"
+        ],
+        [
+          "Adam Strange"
+        ],
+        [
+          "Agent 13"
+        ]
+      ],
+      "reads": [
+        "colour.colour",
+        "colour.id",
+        "superhero.eye_colour_id",
+        "superhero.hair_colour_id",
+        "superhero.superhero_name"
+      ],
+      "hidden_reads": [],
+      "sql": "SELECT superhero_name FROM superhero WHERE eye_colour_id = (SELECT id FROM colour WHERE colour = 'Blue') AND hair_colour_id = (SELECT id FROM colour WHERE colour = 'Blond');",
+      "replay_ex": 1,
+      "added": [
+        "hero_attribute.hero_id",
+        "race.id",
+        "race.race",
+        "superhero.race_id",
+        "superhero.skin_colour_id"
+      ]
+    }
+  }
+]

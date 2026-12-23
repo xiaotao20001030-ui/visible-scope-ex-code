@@ -1,0 +1,4948 @@
+[
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "202",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "bond.bond_type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "206",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "connected.bond_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "323",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.label"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "356",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.power"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "378",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.cardKingdomId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "379",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "397",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "419",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "422",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "foreign_data.multiverseid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "443",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "450",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "455",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.isPromo"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "485",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "488",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.releaseDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "490",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.mcmId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "526",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "535",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DownVotes"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "540",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "582",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Title"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "589",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Reputation"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "607",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "624",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "627",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "657",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "votes.VoteTypeId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "664",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "669",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "686",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "691",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "697",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "699",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.CreationDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "703",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "tags.Count"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "704",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "tags.TagName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "721",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "colour.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "804",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "813",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.alignment_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "831",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.eye_colour_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "840",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "hero_attribute.attribute_value"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "848",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.circuitId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "858",
+    "db_id": "formula_1",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.constructorId",
+      "results.points",
+      "results.raceId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "913",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.country"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "965",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.year"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "987",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.rank"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1023",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.defensive_work_rate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1043",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_short_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1045",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.player_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1050",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.preferred_foot"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1069",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1132",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1133",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.birthday"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1136",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.crossing"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1187",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1198",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Diagnosis"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1234",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Birthday"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1248",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Birthday"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1361",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.expense_description"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1377",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.position"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1408",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.cost"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1423",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "income.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1470",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "gasstations.Country"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1495",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "yearmonth.CustomerID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen3_0_6b",
+    "question_id": "1504",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "transactions_1k.Date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "102",
+    "db_id": "financial",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "trans.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "108",
+    "db_id": "financial",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "loan.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "141",
+    "db_id": "financial",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "trans.account_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "168",
+    "db_id": "financial",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "client.district_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "202",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "bond.bond_type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "206",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "connected.bond_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "257",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "259",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "266",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "285",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "293",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "295",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "307",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.atom_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "322",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "323",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.label"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "324",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "bond.bond_type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "337",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "344",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "legalities.status"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "356",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.power"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "362",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "rulings.text"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "364",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "367",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "foreign_data.language"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "379",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "380",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.frameVersion"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "395",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "397",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "414",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.baseSetSize"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "419",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "422",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "foreign_data.multiverseid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "438",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "set_translations.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "439",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "443",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "444",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "450",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "452",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "454",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.power"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "458",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.availability"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "466",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.setCode"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "481",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "482",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "foreign_data.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "485",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "488",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.releaseDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "490",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.mcmId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "505",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "set_translations.language"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "510",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.side"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "517",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "legalities.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "519",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "524",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "526",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "535",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DownVotes"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "536",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Views"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "540",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "541",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "542",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "544",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "549",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Body"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "553",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "badges.Date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "561",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Title"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "562",
+    "db_id": "codebase_community",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "568",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "577",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.Text"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "582",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Title"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "589",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Reputation"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "607",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "613",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Location"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "619",
+    "db_id": "codebase_community",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "badges.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "619",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "622",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "624",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "627",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "633",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "645",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.UserId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "648",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "657",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "votes.VoteTypeId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "661",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "664",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "668",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "badges.UserId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "669",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "674",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "686",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "691",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "696",
+    "db_id": "codebase_community",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "697",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "699",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.CreationDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "700",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "votes.BountyAmount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "703",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "tags.Count"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "704",
+    "db_id": "codebase_community",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "704",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "tags.TagName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "721",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "colour.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "727",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.publisher_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "733",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "colour.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "754",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "hero_power.hero_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "765",
+    "db_id": "superhero",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "800",
+    "db_id": "superhero",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.superhero_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "804",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "809",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "812",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.eye_colour_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "813",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.alignment_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "823",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "gender.gender"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "840",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "hero_attribute.attribute_value"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "846",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "drivers.driverRef"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "848",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.circuitId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "851",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructorStandings.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "854",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.lng"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "869",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructors.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "874",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "876",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "878",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "lapTimes.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "879",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "drivers.nationality"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "891",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.year"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "900",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "902",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "driverStandings.raceId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "909",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.raceId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "913",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.country"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "919",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.circuitId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "923",
+    "db_id": "formula_1",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.raceId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "925",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.url"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "943",
+    "db_id": "formula_1",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.time"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "952",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "960",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.fastestLapSpeed"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "976",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "lapTimes.time"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "982",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.statusId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "983",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructorStandings.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "995",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "drivers.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1007",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "pitStops.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1021",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1023",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.defensive_work_rate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1025",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Match.league_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1029",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1043",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_short_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1045",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.player_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1049",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "League.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1051",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.potential"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1059",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1067",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1069",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1081",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "League.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1089",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Country.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1097",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.player_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1098",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1104",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1109",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1110",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1129",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.buildUpPlaySpeedClass"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1130",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_short_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1132",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1133",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.birthday"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1141",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.buildUpPlaySpeedClass"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1145",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Match.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1152",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Admission"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1155",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.LDH"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1187",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1198",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Diagnosis"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1222",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1247",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.FG"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1276",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1288",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1296",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Examination.ANA"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1311",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Examination.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1328",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "major.major_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1333",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.city"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1334",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.state"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1351",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.first_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1353",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.last_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1361",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.expense_description"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1377",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.position"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1380",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.spent"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1393",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.email"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1397",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.category"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1400",
+    "db_id": "student_club",
+    "arm": "oracle",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "event.event_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1400",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "event.event_id",
+      "event.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1408",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.cost"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1410",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.last_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1423",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "income.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1424",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.position"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1435",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "event.event_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1446",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.zip_code"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1462",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1472",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.CustomerID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1495",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "yearmonth.CustomerID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1504",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "transactions_1k.Date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1507",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "gasstations.ChainID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1511",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.CustomerID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1512",
+    "db_id": "debit_card_specializing",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.CustomerID"
+    ],
+    "hidden_tables": [
+      "customers"
+    ],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1515",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.Segment"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1516",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.CustomerID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "qwen2_5_coder_1_5b",
+    "question_id": "1521",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "transactions_1k.Time"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "63",
+    "db_id": "california_schools",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "schools.City"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "102",
+    "db_id": "financial",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "trans.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "202",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "bond.bond_type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "206",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "connected.bond_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "214",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "266",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "284",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "285",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "295",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "307",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.atom_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "322",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "atom.element"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "323",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.label"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "334",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "molecule.molecule_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "336",
+    "db_id": "toxicology",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "bond.bond_type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "345",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "legalities.uuid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "356",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.power"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "379",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "395",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "397",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "414",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.baseSetSize"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "419",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.borderColor"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "422",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "foreign_data.multiverseid"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "439",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "443",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "444",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "449",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.type"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "471",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "set_translations.translation"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "488",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.releaseDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "490",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "sets.mcmId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "498",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "set_translations.setCode"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "505",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "set_translations.language"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "516",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "517",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "legalities.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "524",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist",
+      "cards.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "526",
+    "db_id": "card_games",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "cards.artist"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "535",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DownVotes"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "536",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Views"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "540",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "542",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "544",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "561",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Title"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "582",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Title"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "583",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.LastEditorUserId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "589",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Reputation"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "602",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "613",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Location"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "619",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "622",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "624",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "627",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "636",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "comments.PostId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "647",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Location"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "648",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "657",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "votes.VoteTypeId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "664",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.Score"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "669",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.DisplayName"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "686",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "posts.ViewCount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "691",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.Age"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "699",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "users.CreationDate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "700",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "votes.BountyAmount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "703",
+    "db_id": "codebase_community",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "tags.Count"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "721",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "colour.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "733",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "colour.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "793",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.gender_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "798",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "publisher.publisher_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "804",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "806",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.eye_colour_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "813",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.alignment_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "823",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "gender.gender"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "826",
+    "db_id": "superhero",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.superhero_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "837",
+    "db_id": "superhero",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "superhero.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "851",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructorStandings.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "858",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructorResults.raceId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "863",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "seasons.year"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "869",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "constructors.constructorId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "878",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "lapTimes.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "879",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "drivers.nationality"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "900",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "913",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "circuits.country"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "938",
+    "db_id": "formula_1",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.points"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "960",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.fastestLapSpeed"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "969",
+    "db_id": "formula_1",
+    "arm": "random",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "results.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "995",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "drivers.driverId"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1003",
+    "db_id": "formula_1",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "races.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1021",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1023",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.defensive_work_rate"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1043",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_short_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1051",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.potential"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1059",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1066",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1069",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.height"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1081",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "League.name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1097",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player_Attributes.player_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1098",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.team_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1104",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1105",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_api_id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1109",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1129",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team_Attributes.buildUpPlaySpeedClass"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1130",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Team.team_short_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1132",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.player_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1133",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Player.birthday"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1145",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Match.id"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1146",
+    "db_id": "european_football_2",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Match.away_team_goal"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1152",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Admission"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1198",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.Diagnosis"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1209",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1222",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1246",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1253",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.IGA"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1271",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.SSA"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1274",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1276",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Laboratory.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1288",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Patient.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1293",
+    "db_id": "thrombosis_prediction",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "Examination.ID"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1333",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.city"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1334",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.state"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1347",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "zip_code.county"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1361",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.expense_description"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1375",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.first_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1380",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.spent"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1393",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.email"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1397",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.category"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1408",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.cost"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1410",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "member.last_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1435",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "event.event_name"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1460",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "expense.expense_description"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1462",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "budget.amount"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1464",
+    "db_id": "student_club",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "income.date_received"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1503",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.Currency"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1504",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "transactions_1k.Date"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1505",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "customers.Currency"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  },
+  {
+    "model": "llama3_2_3b",
+    "question_id": "1521",
+    "db_id": "debit_card_specializing",
+    "arm": "drop",
+    "visible_ex": 0,
+    "official_ex": 1,
+    "hidden_columns": [
+      "transactions_1k.Time"
+    ],
+    "hidden_tables": [],
+    "compile_error": null
+  }
+]

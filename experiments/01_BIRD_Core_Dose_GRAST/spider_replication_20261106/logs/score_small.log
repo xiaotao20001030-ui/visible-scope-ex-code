@@ -1,0 +1,8 @@
+scored qwen3_0_6b/oracle: 521/1034
+scored qwen3_0_6b/add5: 455/1034
+scored qwen3_0_6b/add10: 422/1034
+scored qwen3_0_6b/add20: 394/1034
+scored qwen3_0_6b/add50: 378/1034
+scored qwen3_0_6b/drop1: 250/1034
+scored qwen3_0_6b/drop2: 211/1034
+scored qwen3_0_6b/drop4: 172/1034

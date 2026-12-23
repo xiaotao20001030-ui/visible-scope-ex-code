@@ -1,0 +1,26 @@
+{
+  "sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_1534_20251106.json": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/split_and_labels.json": "db70bcdee93be0e9470eb1faace11fc716780ad43689121132c8250fd3ee2a6a",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/grast_e38_20261103/rankings/runA.jsonl": "d7f9176be1935d8410f3e9f996521297fff6f5e29458d901ca1bc8d277f27d3c",
+    "/root/fsas/home/xiaotao/xiaotao/grast-sql-main/data/bird_dev_samples_graph.pkl": "03fc7f78962c0b20431134e3c62fc82af5b72ab98ad80d3948b67afd6be864b8",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/hard_distractor_20261108/hard.jsonl": "ca349d7aee618db56f3fbb9d0fd4935ab5f3f171dded808eb2bfb3b21ab04c98",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/hard_distractor_20261108/prepare_hard.py": "dc67496578937be34c0467e48338fb0c1cd347adb1ff5885b01de2f43ff2ca6b",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/hard_distractor_20261108/generate_hard.py": "6217ef84c1bf48bed02bf50bb8cd38d4ef2d6f31d575cfe8ac3cb62510fda3c0",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/hard_distractor_20261108/PROTOCOL.md": "17598bb64f7fd2991e7a3bc1447a9e52e1ca5c1a775595303baac523ae49f494"
+  },
+  "rows": 7670,
+  "questions": 767,
+  "families": [
+    "hardadd10",
+    "hardadd20",
+    "hardadd5",
+    "hardadd50",
+    "lowadd10",
+    "lowadd5",
+    "sameadd10",
+    "sameadd20",
+    "sameadd5",
+    "sameadd50"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "qwen3_0_6b": {
+    "k8": {
+      "n": 767,
+      "correct": 95,
+      "ex_pct": 12.385919165580182,
+      "mean_columns": 8,
+      "mean_distractors": 4.191655801825293,
+      "gold_recall_pct": 72.4454365079365
+    }
+  },
+  "qwen2_5_coder_1_5b": {
+    "k16": {
+      "n": 767,
+      "correct": 182,
+      "ex_pct": 23.728813559322035,
+      "mean_columns": 15.524119947848762,
+      "mean_distractors": 11.073011734028682,
+      "gold_recall_pct": 84.67261904761905
+    }
+  }
+}

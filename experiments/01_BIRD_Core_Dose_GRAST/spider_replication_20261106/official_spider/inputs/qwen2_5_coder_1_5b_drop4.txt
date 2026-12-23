@@ -1,0 +1,1034 @@
+SELECT count(*) FROM singer	concert_singer
+SELECT count(*) FROM singer	concert_singer
+SELECT name, country, age FROM singer ORDER BY age DESC	concert_singer
+SELECT name, country, age FROM singer ORDER BY age DESC	concert_singer
+SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE country = 'France'	concert_singer
+SELECT avg(age) ,  min(age) ,  max(age) FROM singer WHERE nationality = 'French'	concert_singer
+SELECT T1.name, T1.release_year FROM singer AS T1 INNER JOIN song AS T2 ON T1.id = T2.singer_id ORDER BY T1.age ASC LIMIT 1	concert_singer
+SELECT T1.name, T1.release_year FROM singer AS T1 INNER JOIN song AS T2 ON T1.id = T2.singer_id ORDER BY T1.age ASC LIMIT 1	concert_singer
+SELECT DISTINCT T1.country FROM singer AS T1 INNER JOIN country AS T2 ON T1.country_id = T2.country_id WHERE T1.age > 20	concert_singer
+SELECT DISTINCT country FROM singer WHERE age > 20	concert_singer
+SELECT country, COUNT(*) FROM singer GROUP BY country	concert_singer
+SELECT country, COUNT(*) FROM singer GROUP BY country	concert_singer
+SELECT song_name FROM singer WHERE age > (SELECT avg(age) FROM singer)	concert_singer
+SELECT song_name FROM singer WHERE age > (SELECT AVG(age) FROM singer)	concert_singer
+SELECT location, name FROM stadium WHERE capacity BETWEEN 5000 AND 10000	concert_singer
+SELECT location, name FROM stadium WHERE capacity BETWEEN 5000 AND 10000	concert_singer
+SELECT avg(capacity) ,  max(capacity) FROM stadium	concert_singer
+SELECT avg(capacity) ,  max(capacity) FROM stadium	concert_singer
+SELECT name, capacity FROM stadium ORDER BY avg_attendance DESC LIMIT 1	concert_singer
+SELECT name, capacity FROM stadium ORDER BY avg_attendance DESC LIMIT 1	concert_singer
+SELECT count(*) FROM concert WHERE YEAR(date) IN (2014, 2015)	concert_singer
+SELECT count(*) FROM concert WHERE YEAR(date) IN (2014, 2015)	concert_singer
+SELECT stadium.name, COUNT(*) FROM stadium JOIN concert ON stadium.id = concert.stadium_id GROUP BY stadium.name	concert_singer
+SELECT stadium.name, COUNT(concert.id) FROM stadium JOIN concert ON stadium.id = concert.stadium_id GROUP BY stadium.name	concert_singer
+SELECT stadium.name, stadium.capacity FROM stadium JOIN concert ON stadium.id = concert.stadium_id WHERE concert.year >= '2014' GROUP BY stadium.name ORDER BY COUNT(*) DESC LIMIT 1	concert_singer
+SELECT stadium.Name, stadium.Capacity FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.Year > 2013 GROUP BY stadium.Stadium_ID ORDER BY COUNT(*) DESC LIMIT 1	concert_singer
+SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1	concert_singer
+SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1	concert_singer
+SELECT name FROM stadium EXCEPT SELECT stadium_id FROM concert	concert_singer
+SELECT name FROM stadium WHERE name NOT IN (SELECT stadium FROM concert)	concert_singer
+SELECT DISTINCT country FROM singer WHERE age > 40 INTERSECT SELECT DISTINCT country FROM singer WHERE age < 30	concert_singer
+SELECT name FROM stadium WHERE name NOT IN (SELECT stadium FROM concert WHERE YEAR(date) != 2014)	concert_singer
+SELECT name FROM stadium WHERE id NOT IN (SELECT stadium_id FROM concert WHERE year = 2014)	concert_singer
+SELECT concert.name, concert.theme, COUNT(singer_in_concert.singer_id) FROM concert JOIN singer_in_concert ON concert.id = singer_in_concert.concert_id GROUP BY concert.name, concert.theme	concert_singer
+SELECT c.name, c.theme, COUNT(si.concert_id) AS num_singers FROM concert c JOIN singer_in_concert si ON c.id = si.concert_id GROUP BY c.name, c.theme	concert_singer
+SELECT singer.name, COUNT(singer_in_concert.concert_id) FROM singer JOIN singer_in_concert ON singer.id = singer_in_concert.singer_id GROUP BY singer.name	concert_singer
+SELECT singer.name, COUNT(singer_in_concert.concert_id) FROM singer JOIN singer_in_concert ON singer.id = singer_in_concert.singer_id GROUP BY singer.name	concert_singer
+SELECT T1.Name FROM singer AS T1 INNER JOIN singer_in_concert AS T2 ON T1.Name = T2.Singer_ID WHERE T2.Year = 2014	concert_singer
+SELECT T2.Singer_Name FROM singer AS T1 INNER JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T2.Concert_Date LIKE '2014%'	concert_singer
+SELECT T1.name, T1.nation FROM singer AS T1 INNER JOIN song AS T2 ON T1.id = T2.singer_id WHERE T2.name LIKE '%Hey%'	concert_singer
+SELECT T1.name, T1.country FROM singer AS T1 INNER JOIN song AS T2 ON T1.id = T2.singer_id WHERE T2.title LIKE '%Hey%'	concert_singer
+SELECT T2.name, T2.location FROM stadium AS T2 JOIN concert AS T1 ON T2.id = T1.stadium_id WHERE T1.year IN ('2014', '2015')	concert_singer
+SELECT stadium.Name, stadium.Location FROM stadium JOIN concert ON stadium.Stadium_ID = concert.Stadium_ID WHERE concert.Year IN (2014, 2015)	concert_singer
+SELECT COUNT(*) FROM concert WHERE stadium_id = (SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1)	concert_singer
+SELECT COUNT(*) FROM concert WHERE stadium_id = (SELECT stadium_id FROM stadium ORDER BY capacity DESC LIMIT 1)	concert_singer
+SELECT COUNT(*) FROM Pets WHERE weight > 10	pets_1
+SELECT COUNT(*) FROM Pets WHERE weight > 10	pets_1
+SELECT weight FROM Pets ORDER BY age ASC LIMIT 1	pets_1
+SELECT weight FROM Pets ORDER BY age ASC LIMIT 1	pets_1
+SELECT MAX(weight) ,  type FROM Pets GROUP BY type	pets_1
+SELECT type, MAX(weight) FROM Pets GROUP BY type	pets_1
+SELECT COUNT(T1.PetID) FROM Has_Pet AS T1 INNER JOIN Student AS T2 ON T1.StudentID = T2.StudentID WHERE T2.Age > 20	pets_1
+SELECT COUNT(*) FROM Has_Pet WHERE Student.age > 20	pets_1
+SELECT COUNT(*) FROM Has_Pet AS H JOIN Pets AS P ON H.PetID = P.PetID JOIN Student AS S ON H.StuID = S.StuID WHERE S.Sex = 'F' AND P.PetType = 'Dog'	pets_1
+SELECT COUNT(*) FROM Has_Pet AS H JOIN Pets AS P ON H.PetID = P.PetID JOIN Student AS S ON H.StuID = S.StuID WHERE P.PetType = 'Dog' AND S.Gender = 'Female'	pets_1
+SELECT count(DISTINCT type) FROM Pets	pets_1
+SELECT count(DISTINCT type) FROM Pets	pets_1
+SELECT T1.StuID, T1.FirstName FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetName IN ('Cat', 'Dog')	pets_1
+SELECT T1.Fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StudentID = T2.StudentID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'Cat' OR T3.PetType = 'Dog'	pets_1
+SELECT T1.StudentName FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StudentID = T2.StudentID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetName = 'cat' INTERSECT SELECT T1.StudentName FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StudentID = T2.StudentID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetName = 'dog'	pets_1
+SELECT T1.Fname FROM Has_Pet AS T1 INNER JOIN Pets AS T2 ON T1.StuID = T2.StuID WHERE T2.PetType = 'Cat' INTERSECT SELECT T1.Fname FROM Has_Pet AS T1 INNER JOIN Pets AS T2 ON T1.StuID = T2.StuID WHERE T2.PetType = 'Dog'	pets_1
+SELECT T2.Major, T1.Age FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID WHERE T2.PetID NOT IN (SELECT PetID FROM Pets WHERE Type = 'Cat')	pets_1
+SELECT T2.Major, T1.StuID FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID WHERE T2.PetType != 'Cat'	pets_1
+SELECT StuID FROM Has_Pet WHERE PetID NOT IN (SELECT PetID FROM Pets WHERE Type = 'Cat')	pets_1
+SELECT StuID FROM Has_Pet WHERE StuID NOT IN (SELECT StuID FROM Pets WHERE PetType = 'Cat')	pets_1
+SELECT T1.FirstName, T1.Age FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StudentID = T2.StudentID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'Dog' AND T3.PetID NOT IN (SELECT PetID FROM Has_Pet WHERE PetType = 'Cat')	pets_1
+SELECT T1.Fname FROM Student AS T1 INNER JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID INNER JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'Dog' AND T3.PetType != 'Cat'	pets_1
+SELECT type, weight FROM Pets ORDER BY age ASC LIMIT 1	pets_1
+SELECT type, weight FROM Pets ORDER BY age ASC LIMIT 1	pets_1
+SELECT id, weight FROM Pets WHERE age > 1	pets_1
+SELECT id, weight FROM Pets WHERE age > 1	pets_1
+SELECT type, AVG(age) AS avg_age, MAX(age) AS max_age FROM Pets GROUP BY type	pets_1
+SELECT pet_type, AVG(age) AS average_age, MAX(age) AS maximum_age FROM Pets GROUP BY pet_type	pets_1
+SELECT PetType, AVG(Weight) FROM Pets GROUP BY PetType	pets_1
+SELECT type, AVG(weight) FROM Pets GROUP BY type	pets_1
+SELECT T1.first_name, T1.age FROM Has_Pet AS T1 INNER JOIN Student AS T2 ON T1.student_id = T2.student_id	pets_1
+SELECT T1.first_name, T1.age FROM Has_Pet AS T1 INNER JOIN Student AS T2 ON T1.student_id = T2.student_id	pets_1
+SELECT T1.id FROM Has_Pet AS T1 INNER JOIN Student AS T2 ON T1.student_id = T2.id WHERE T2.last_name = 'Smith'	pets_1
+SELECT T1.id FROM Has_Pet AS T1 INNER JOIN Student AS T2 ON T1.student_id = T2.id WHERE T2.last_name = 'Smith'	pets_1
+SELECT COUNT(T1.Pet_ID) AS Pet_Count, T2.Student_ID FROM Has_Pet AS T1 JOIN Student AS T2 ON T1.Student_ID = T2.Student_ID GROUP BY T2.Student_ID	pets_1
+SELECT T1.student_id, COUNT(T2.pet_id) AS pet_count FROM Has_Pet AS T1 JOIN Student AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id	pets_1
+SELECT T1.first_name, T1.gender FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(*) > 1	pets_1
+SELECT T1.first_name, T1.gender FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING COUNT(*) > 1	pets_1
+SELECT T2.LastName FROM Has_Pet AS T1 INNER JOIN Pets AS T2 ON T1.PetID = T2.PetID WHERE T2.pet_age = 3	pets_1
+SELECT T2.LName FROM Has_Pet AS T1 INNER JOIN Pets AS T2 ON T1.PetID = T2.PetID WHERE T2.PetType = 'Cat' AND T2.Age = 3	pets_1
+SELECT AVG(T2.age) FROM Student AS T1 LEFT JOIN Has_Pet AS T2 ON T1.id = T2.student_id WHERE T2.student_id IS NULL	pets_1
+SELECT AVG(T2.age) FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.id = T2.student_id WHERE T2.pet_id IS NULL	pets_1
+SELECT count(*) FROM continents	car_1
+SELECT count(*) FROM continents	car_1
+SELECT continents.id, continents.name, COUNT(countries.id) FROM continents JOIN countries ON continents.id = countries.continent_id GROUP BY continents.id	car_1
+SELECT continents.id, continents.name, COUNT(countries.id) FROM continents JOIN countries ON continents.id = countries.continent_id GROUP BY continents.id	car_1
+SELECT count(*) FROM countries	car_1
+SELECT count(*) FROM countries	car_1
+SELECT car_makers.full_name, car_makers.id, COUNT(model_list.id) FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.id	car_1
+SELECT car_makers.id, car_makers.name, COUNT(model_list.id) FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.id	car_1
+SELECT model FROM cars_data WHERE horsepower = (SELECT MIN(horsepower) FROM cars_data)	car_1
+SELECT model FROM cars_data WHERE horsepower = (SELECT MIN(horsepower) FROM cars_data)	car_1
+SELECT model FROM cars_data WHERE weight < (SELECT avg(weight) FROM cars_data)	car_1
+SELECT model FROM cars_data WHERE weight < (SELECT avg(weight) FROM cars_data)	car_1
+SELECT DISTINCT T1.Make FROM car_makers AS T1 INNER JOIN car_names AS T2 ON T1.MakeId = T2.MakeId INNER JOIN cars_data AS T3 ON T2.ModelId = T3.ModelId WHERE T3.Year = 1970	car_1
+SELECT DISTINCT T1.Maker FROM car_makers AS T1 INNER JOIN cars_data AS T2 ON T1.Id = T2.Maker WHERE T2.Year = 1970	car_1
+SELECT make, production_time FROM cars_data ORDER BY production_time ASC LIMIT 1	car_1
+SELECT maker, MIN(year) FROM cars_data GROUP BY maker	car_1
+SELECT DISTINCT model FROM cars_data WHERE YEAR > 1980	car_1
+SELECT DISTINCT Model FROM cars_data WHERE Year > 1980	car_1
+SELECT continents.Continent, COUNT(car_makers.Car_Maker) FROM continents JOIN car_makers ON continents.Continent = car_makers.Continent GROUP BY continents.Continent	car_1
+SELECT continents.Continent, COUNT(car_makers.Car_Maker) FROM continents JOIN car_makers ON continents.Continent = car_makers.Continent GROUP BY continents.Continent	car_1
+SELECT T2.name FROM countries AS T1 JOIN car_makers AS T2 ON T1.id = T2.country_id GROUP BY T2.name ORDER BY COUNT(*) DESC LIMIT 1	car_1
+SELECT T2.name FROM car_makers AS T1 JOIN countries AS T2 ON T1.country_id = T2.id ORDER BY COUNT(*) DESC LIMIT 1	car_1
+SELECT COUNT(*) ,  car_makers.name FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.name	car_1
+SELECT COUNT(model_list.id) AS model_count, car_makers.id, car_makers.full_name FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.id	car_1
+SELECT accelerate FROM cars_data WHERE make = 'amc' AND model = 'hornet sportabout' AND trim = 'sw'	car_1
+SELECT SUM(cars_data.acceleration) FROM cars_data WHERE cars_data.car_name = 'amc hornet sportabout (sw)'	car_1
+SELECT COUNT(*) FROM car_makers WHERE country_id IN (SELECT id FROM countries WHERE name = 'France')	car_1
+SELECT COUNT(*) FROM car_makers WHERE country_id IN (SELECT id FROM countries WHERE name = 'France')	car_1
+SELECT COUNT(*) FROM model_list WHERE Maker IN (SELECT Maker FROM car_makers WHERE Country = 'USA')	car_1
+SELECT COUNT(*) FROM model_list WHERE CountryName = 'United States'	car_1
+SELECT AVG(mpg) FROM cars_data WHERE cylinders = 4	car_1
+SELECT AVG(miles_per_gallon) FROM cars_data WHERE cylinders = 4	car_1
+SELECT MIN(weight) FROM cars_data WHERE cylinders = 8 AND year = 1974	car_1
+SELECT MIN(weight) FROM cars_data WHERE cylinders = 8 AND year = 1974	car_1
+SELECT DISTINCT maker, model FROM model_list	car_1
+SELECT maker, model FROM model_list	car_1
+SELECT countries.name, countries.id FROM countries WHERE countries.id IN (SELECT country_id FROM car_makers)	car_1
+SELECT countries.name, countries.id FROM countries JOIN car_makers ON countries.id = car_makers.country_id GROUP BY countries.id HAVING COUNT(car_makers.id) > 0	car_1
+SELECT COUNT(*) FROM cars_data WHERE horsepower > 150	car_1
+SELECT COUNT(*) FROM cars_data WHERE horsepower > 150	car_1
+SELECT strftime('%Y', cars_data.year) AS year, AVG(cars_data.weight) AS average_weight FROM cars_data GROUP BY strftime('%Y', cars_data.year);	car_1
+SELECT AVG(weight) ,  YEAR(year) FROM cars_data GROUP BY YEAR(year)	car_1
+SELECT DISTINCT T2.Country FROM car_makers AS T1 INNER JOIN countries AS T2 ON T1.Continent = T2.Continent WHERE T2.Continent = 'Europe' GROUP BY T2.Country HAVING COUNT(*) >= 3	car_1
+SELECT DISTINCT T1.Country FROM car_makers AS T1 INNER JOIN countries AS T2 ON T1.Country = T2.Country INNER JOIN continents AS T3 ON T2.Continent = T3.Continent WHERE T3.Continent = 2 GROUP BY T1.Country HAVING COUNT(*) >= 3	car_1
+SELECT MAX(horsepower), make FROM cars_data WHERE cylinders = 3	car_1
+SELECT MAX(Horsepower) AS Max_Horsepower, Make FROM cars_data WHERE Cylinders = 3	car_1
+SELECT model FROM cars_data WHERE miles_per_gallon = (SELECT MAX(miles_per_gallon) FROM cars_data)	car_1
+SELECT wmodel FROM cars_data ORDER BY mpg DESC LIMIT 1	car_1
+SELECT AVG(horsepower) FROM cars_data WHERE year < 1980	car_1
+SELECT AVG(horsepower) FROM cars_data WHERE year < 1980	car_1
+SELECT AVG(edispl) FROM cars_data WHERE model = 'volvo'	car_1
+SELECT AVG(edispl) FROM cars_data WHERE make = 'Volvo'	car_1
+SELECT cylinders, MAX(accelerate) FROM cars_data GROUP BY cylinders	car_1
+SELECT MAX(accelerate) FROM cars_data	car_1
+SELECT model FROM car_names GROUP BY model ORDER BY COUNT(*) DESC LIMIT 1	car_1
+SELECT model FROM car_names GROUP BY model ORDER BY COUNT(DISTINCT version) DESC LIMIT 1	car_1
+SELECT COUNT(*) FROM cars_data WHERE cylinders > 4	car_1
+SELECT COUNT(*) FROM cars_data WHERE cylinders > 4	car_1
+SELECT COUNT(*) FROM cars_data WHERE YEAR = 1980	car_1
+SELECT COUNT(*) FROM cars_data WHERE YEAR = 1980	car_1
+SELECT COUNT(*) FROM model_list WHERE maker_id IN (SELECT id FROM car_makers WHERE name = 'American Motor Company')	car_1
+SELECT COUNT(*) FROM model_list WHERE car_maker_id = (SELECT id FROM car_makers WHERE name = 'American Motor Company')	car_1
+SELECT car_makers.full_name, car_makers.id FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.id HAVING COUNT(model_list.id) > 3	car_1
+SELECT car_makers.name, car_makers.id FROM car_makers JOIN model_list ON car_makers.id = model_list.car_maker_id GROUP BY car_makers.id HAVING COUNT(model_list.id) > 3	car_1
+SELECT DISTINCT T2.Model FROM car_names AS T1 INNER JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T1.FullName = 'General Motors' OR T2.Weight > 3500	car_1
+SELECT DISTINCT T2.Model FROM car_makers AS T1 INNER JOIN model_list AS T2 ON T1.Maker = T2.Maker WHERE T1.FullName = 'General Motors' OR T2.Weight > 3500	car_1
+SELECT strftime('%Y', production_date) FROM cars_data WHERE weight BETWEEN 3000 AND 4000	car_1
+SELECT DISTINCT YEAR FROM cars_data WHERE WEIGHT < 4000 INTERSECT SELECT DISTINCT YEAR FROM cars_data WHERE WEIGHT > 3000	car_1
+SELECT horsepower FROM cars_data ORDER BY accelerate DESC LIMIT 1	car_1
+SELECT horsepower FROM cars_data ORDER BY accelerate DESC LIMIT 1	car_1
+SELECT COUNT(*) FROM cars_data WHERE model = 'volvo' AND Accelerate = (SELECT MIN(Accelerate) FROM cars_data WHERE model = 'volvo')	car_1
+SELECT COUNT(*) FROM cars_data WHERE Model = 'Volvo' ORDER BY Acceleration ASC LIMIT 1	car_1
+SELECT COUNT(*) FROM cars_data WHERE accelerate > (SELECT MAX(horsepower) FROM cars_data)	car_1
+SELECT COUNT(*) FROM cars_data WHERE accelerate > (SELECT MAX(horsepower) FROM cars_data)	car_1
+SELECT COUNT(DISTINCT country_id) FROM car_makers GROUP BY country_id HAVING COUNT(DISTINCT car_maker_id) > 2	car_1
+SELECT COUNT(DISTINCT country_id) FROM car_makers GROUP BY country_id HAVING COUNT(*) > 2	car_1
+SELECT COUNT(*) FROM cars_data WHERE cylinders > 6	car_1
+SELECT COUNT(*) FROM cars_data WHERE cylinders > 6	car_1
+SELECT T1.Model FROM cars_data AS T1 INNER JOIN car_names AS T2 ON T1.Model = T2.Model WHERE T1.Cylinders = 4 ORDER BY T1.Horsepower DESC LIMIT 1	car_1
+SELECT model FROM cars_data WHERE horsepower = (SELECT MAX(horsepower) FROM cars_data WHERE cylinders = 4)	car_1
+SELECT DISTINCT T1.MakeId, T1.MakeName FROM car_names AS T1 INNER JOIN cars_data AS T2 ON T1.MakeId = T2.MakeId WHERE T2.Horsepower > (SELECT MIN(Horsepower) FROM cars_data) AND T2.Cylinders <= 3	car_1
+SELECT MakeId, Name FROM car_names WHERE MakeId NOT IN (SELECT MakeId FROM cars_data WHERE Horsepower = (SELECT MIN(Horsepower) FROM cars_data)) AND Cylinders < 4	car_1
+SELECT MAX(mpg) FROM cars_data WHERE cylinders = 8 OR year < 1980	car_1
+SELECT MAX(mpg) FROM cars_data WHERE cylinders = 8 OR year < 1980	car_1
+SELECT Model FROM car_names WHERE Model NOT IN (SELECT Model FROM car_names WHERE MakeId IN (SELECT MakeId FROM car_makers WHERE MakeName = 'Ford Motor Company')) AND Weight < 3500	car_1
+SELECT DISTINCT T2.Model FROM cars_data AS T1 INNER JOIN model_list AS T2 ON T1.ModelId = T2.Id WHERE T1.Weight < 3500 AND T1.CarMakerId NOT IN (SELECT Id FROM car_makers WHERE FullName = 'Ford Motor Company')	car_1
+SELECT name FROM countries WHERE name NOT IN (SELECT country FROM car_makers)	car_1
+SELECT name FROM countries WHERE name NOT IN (SELECT country FROM car_makers)	car_1
+SELECT DISTINCT T1.id, T1.Maker FROM car_makers AS T1 JOIN car_names AS T2 ON T1.id = T2.Maker JOIN model_list AS T3 ON T2.id = T3.Maker GROUP BY T1.id, T1.Maker HAVING COUNT(T3.Model) >= 2 AND COUNT(T1.id) > 3	car_1
+SELECT maker, COUNT(*) FROM car_makers WHERE maker IN (SELECT maker FROM model_list GROUP BY maker HAVING COUNT(*) >= 2) AND maker IN (SELECT maker FROM car_names GROUP BY maker HAVING COUNT(*) > 3) GROUP BY maker	car_1
+SELECT T1.CountryName, T1.CountryID FROM countries AS T1 INNER JOIN car_makers AS T2 ON T1.CountryID = T2.CountryID WHERE T2.CountryID IN (SELECT CountryID FROM car_makers GROUP BY CountryID HAVING COUNT(*) > 3) OR T2.Model = 'fiat'	car_1
+SELECT countries.Id, countries.Name FROM countries WHERE countries.Id IN (SELECT country_id FROM car_makers GROUP BY country_id HAVING COUNT(*) > 3) OR countries.Name LIKE '%Fiat%'	car_1
+SELECT country FROM airlines WHERE name = 'JetBlue Airways'	flight_2
+SELECT country FROM airlines WHERE name = 'Jetblue Airways'	flight_2
+SELECT abbreviation FROM airlines WHERE name = 'JetBlue Airways'	flight_2
+SELECT abbreviation FROM airlines WHERE name = 'Jetblue Airways'	flight_2
+SELECT name, abbreviation FROM airlines WHERE country = 'USA'	flight_2
+SELECT name, abbreviation FROM airlines WHERE country = 'USA'	flight_2
+SELECT airport_code, airport_name FROM airports WHERE city = 'Anthony'	flight_2
+SELECT airport_code, airport_name FROM airports WHERE city = 'Anthony'	flight_2
+SELECT count(*) FROM airlines	flight_2
+SELECT count(*) FROM airlines	flight_2
+SELECT count(*) FROM airports	flight_2
+SELECT count(*) FROM airports	flight_2
+SELECT count(*) FROM flights	flight_2
+SELECT count(*) FROM flights	flight_2
+SELECT name FROM airlines WHERE abbreviation = 'UAL'	flight_2
+SELECT * FROM airlines WHERE abbreviation = 'UAL'	flight_2
+SELECT COUNT(*) FROM airlines WHERE country = 'USA'	flight_2
+SELECT count(*) FROM airlines WHERE country = 'USA'	flight_2
+SELECT city, country FROM airports WHERE airport = 'Alton'	flight_2
+SELECT city, country FROM airports WHERE airport_name = 'Alton'	flight_2
+SELECT airport_name FROM airports WHERE airport_code = 'AKO'	flight_2
+SELECT name FROM airports WHERE code = 'AKO'	flight_2
+SELECT name FROM airports WHERE city = 'Aberdeen'	flight_2
+SELECT name FROM airports WHERE city = 'Aberdeen'	flight_2
+SELECT count(*) FROM flights WHERE origin = 'APG'	flight_2
+SELECT count(*) FROM flights WHERE origin = 'APG'	flight_2
+SELECT COUNT(*) FROM flights WHERE destination = 'ATO'	flight_2
+SELECT count(*) FROM flights WHERE destination = 'ATO'	flight_2
+SELECT COUNT(*) FROM flights WHERE origin = 'City Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE origin = 'Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE destination = 'Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE destination = 'Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE origin = 'Aberdeen' AND destination = 'Ashley'	flight_2
+SELECT COUNT(*) FROM flights WHERE origin = 'Aberdeen' AND destination = 'Ashley'	flight_2
+SELECT COUNT(*) FROM flights WHERE airline_id = (SELECT id FROM airlines WHERE name = 'JetBlue Airways')	flight_2
+SELECT COUNT(*) FROM flights WHERE airline = 'Jetblue Airways'	flight_2
+SELECT COUNT(*) FROM flights WHERE airline = 'United Airlines' AND destination = 'ASY'	flight_2
+SELECT COUNT(*) FROM flights WHERE airline = 'United Airlines' AND destination = 'ASY Airport'	flight_2
+SELECT COUNT(*) FROM flights WHERE airline = 'United Airlines' AND origin = 'AHD'	flight_2
+SELECT COUNT(*) FROM flights WHERE airline = 'United Airlines' AND origin = 'AHD'	flight_2
+SELECT COUNT(*) FROM flights WHERE Airline = 'United Airlines' AND City = 'Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE Airline = 1 AND City = 'Aberdeen'	flight_2
+SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.id = T2.origin JOIN flights AS T3 ON T1.id = T3.destination GROUP BY T1.city ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.iata_code = T2.destination_airport GROUP BY T1.city ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT T1.city FROM airports AS T1 JOIN flights AS T2 ON T1.id = T2.origin JOIN cities AS T3 ON T3.id = T2.origin_city GROUP BY T3.city ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT city FROM airports WHERE airport_id IN (SELECT source_airport FROM flights GROUP BY source_airport ORDER BY COUNT(*) DESC LIMIT 1)	flight_2
+SELECT T1.code FROM airports AS T1 JOIN flights AS T2 ON T1.code = T2.origin JOIN flights AS T3 ON T1.code = T3.destination GROUP BY T1.code ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT airport_code FROM airports WHERE airport_code = (SELECT airport_code FROM flights GROUP BY airport_code ORDER BY COUNT(*) DESC LIMIT 1)	flight_2
+SELECT code FROM airports WHERE code = (SELECT airport_code FROM flights GROUP BY airport_code ORDER BY COUNT(*) ASC LIMIT 1)	flight_2
+SELECT airport_id FROM airports ORDER BY COUNT(*) ASC LIMIT 1	flight_2
+SELECT airlines.name FROM airlines JOIN flights ON airlines.id = flights.airline_id GROUP BY airlines.name ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT airlines.name FROM airlines JOIN flights ON airlines.id = flights.airline_id GROUP BY airlines.name ORDER BY COUNT(*) DESC LIMIT 1	flight_2
+SELECT T1.Abbreviation, T1.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.Country = T2.Country GROUP BY T1.Country ORDER BY COUNT(*) ASC LIMIT 1	flight_2
+SELECT T1.Airline, T2.Country FROM airlines AS T1 JOIN flights AS T2 ON T1.Airline = T2.Airline GROUP BY T1.Airline ORDER BY COUNT(*) ASC LIMIT 1	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'AHD'	flight_2
+SELECT DISTINCT T1.name FROM airlines AS T1 INNER JOIN flights AS T2 ON T1.id = T2.airline_id WHERE T2.source_airport = 'AHD'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.arrival_airport = 'AHD'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.destination_airport = 'AHD'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'APG' INTERSECT SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'CVO'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'APG' INTERSECT SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'CVO'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'CVO' AND f.destination != 'APG'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id WHERE f.origin = 'CVO' AND f.destination != 'APG'	flight_2
+SELECT DISTINCT a.name FROM airlines a JOIN flights f ON a.id = f.airline_id GROUP BY a.name HAVING COUNT(*) >= 10	flight_2
+SELECT name FROM airlines WHERE id IN (SELECT airline_id FROM flights GROUP BY airline_id HAVING COUNT(*) >= 10)	flight_2
+SELECT name FROM airlines WHERE id NOT IN (SELECT airline_id FROM flights GROUP BY airline_id HAVING COUNT(*) >= 200)	flight_2
+SELECT name FROM airlines WHERE id NOT IN (SELECT airline_id FROM flights GROUP BY airline_id HAVING COUNT(*) >= 200)	flight_2
+SELECT DISTINCT T2.flight_number FROM airlines AS T1 INNER JOIN flights AS T2 ON T1.airline_id = T2.airline_id WHERE T1.airline_name = 'United Airlines'	flight_2
+SELECT DISTINCT T2.flight_number FROM airlines AS T1 INNER JOIN flights AS T2 ON T1.airline_id = T2.airline_id WHERE T1.airline_name = 'United Airlines'	flight_2
+SELECT flight_number FROM flights WHERE departure_airport = 'APG'	flight_2
+SELECT flight_number FROM flights WHERE origin = 'APG'	flight_2
+SELECT flight_number FROM flights WHERE destination = 'APG'	flight_2
+SELECT flight_number FROM flights WHERE destination = 'APG'	flight_2
+SELECT DISTINCT T2.flight_number FROM airports AS T1 INNER JOIN flights AS T2 ON T1.airport_id = T2.origin_airport_id WHERE T1.city = 'Aberdeen'	flight_2
+SELECT flight_number FROM flights WHERE origin = 'Aberdeen'	flight_2
+SELECT DISTINCT T2.flight_number FROM airports AS T1 INNER JOIN flights AS T2 ON T1.airport_id = T2.origin_airport_id WHERE T1.city = 'Aberdeen'	flight_2
+SELECT flight_number FROM flights WHERE destination = 'Aberdeen'	flight_2
+SELECT COUNT(*) FROM flights WHERE destination = 'Aberdeen' OR destination = 'Abilene'	flight_2
+SELECT COUNT(*) FROM flights WHERE destination = 'Aberdeen' OR destination = 'Abilene'	flight_2
+SELECT name FROM airports WHERE id NOT IN (SELECT airport_id FROM flights)	flight_2
+SELECT DISTINCT airport_id FROM airports WHERE airport_id NOT IN (SELECT DISTINCT airport_id FROM flights WHERE flight_type = 'departing') INTERSECT SELECT DISTINCT airport_id FROM airports WHERE airport_id NOT IN (SELECT DISTINCT airport_id FROM flights WHERE flight_type = 'arriving')	flight_2
+SELECT count(*) FROM employee	employee_hire_evaluation
+SELECT count(*) FROM employee	employee_hire_evaluation
+SELECT name FROM employee ORDER BY age ASC	employee_hire_evaluation
+SELECT name FROM employee ORDER BY age ASC	employee_hire_evaluation
+SELECT city, COUNT(*) FROM employee GROUP BY city	employee_hire_evaluation
+SELECT city, COUNT(*) FROM employee GROUP BY city	employee_hire_evaluation
+SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING count(*) > 1	employee_hire_evaluation
+SELECT city FROM employee WHERE age < 30 GROUP BY city HAVING COUNT(*) > 1	employee_hire_evaluation
+SELECT location, COUNT(*) FROM shop GROUP BY location	employee_hire_evaluation
+SELECT location, COUNT(*) FROM shop GROUP BY location	employee_hire_evaluation
+SELECT manager_name, district FROM shop ORDER BY count(*) DESC LIMIT 1	employee_hire_evaluation
+SELECT T1.manager_name, T1.district FROM shop AS T1 JOIN product AS T2 ON T1.id = T2.shop_id GROUP BY T1.id ORDER BY COUNT(T2.id) DESC LIMIT 1	employee_hire_evaluation
+SELECT min(products) ,  max(products) FROM shop	employee_hire_evaluation
+SELECT min(products) ,  max(products) FROM shop	employee_hire_evaluation
+SELECT name, location, district FROM shop ORDER BY count(*) DESC	employee_hire_evaluation
+SELECT name, location, district FROM shop ORDER BY count(*) DESC	employee_hire_evaluation
+SELECT name FROM shop WHERE number_products > (SELECT avg(number_products) FROM shop)	employee_hire_evaluation
+SELECT name FROM shop WHERE number_products > (SELECT avg(number_products) FROM shop)	employee_hire_evaluation
+SELECT e.name FROM employee e JOIN evaluation e2 ON e.id = e2.employee_id GROUP BY e.name ORDER BY COUNT(*) DESC LIMIT 1	employee_hire_evaluation
+SELECT e.name FROM employee e JOIN evaluation e2 ON e.id = e2.employee_id GROUP BY e.name ORDER BY COUNT(*) DESC LIMIT 1	employee_hire_evaluation
+SELECT e.name FROM employee e JOIN evaluation e2 ON e.id = e2.employee_id ORDER BY e2.bonus DESC LIMIT 1	employee_hire_evaluation
+SELECT e.name FROM employee e JOIN evaluation e2 ON e.id = e2.employee_id ORDER BY e2.bonus DESC LIMIT 1	employee_hire_evaluation
+SELECT name FROM employee WHERE name NOT IN (SELECT employee_id FROM evaluation)	employee_hire_evaluation
+SELECT name FROM employee WHERE name NOT IN (SELECT employee_id FROM evaluation)	employee_hire_evaluation
+SELECT T2.name FROM hiring AS T1 JOIN shop AS T2 ON T1.shop_id = T2.id GROUP BY T2.name ORDER BY COUNT(*) DESC LIMIT 1	employee_hire_evaluation
+SELECT shop.name FROM hiring JOIN shop ON hiring.shop_id = shop.id GROUP BY shop.name ORDER BY COUNT(*) DESC LIMIT 1	employee_hire_evaluation
+SELECT name FROM shop WHERE name NOT IN (SELECT shop_id FROM hiring)	employee_hire_evaluation
+SELECT name FROM shop WHERE id NOT IN (SELECT shop_id FROM hiring)	employee_hire_evaluation
+SELECT shop.name, COUNT(hiring.employee_id) FROM hiring JOIN shop ON hiring.shop_id = shop.id GROUP BY shop.name	employee_hire_evaluation
+SELECT COUNT(*) AS employee_count, shop_name FROM hiring JOIN shop ON hiring.shop_id = shop.id GROUP BY shop_name	employee_hire_evaluation
+SELECT SUM(bonus) FROM evaluation	employee_hire_evaluation
+SELECT SUM(bonus) FROM evaluation	employee_hire_evaluation
+SELECT * FROM hiring	employee_hire_evaluation
+SELECT * FROM hiring	employee_hire_evaluation
+SELECT T1.district FROM shop AS T1 INNER JOIN shop AS T2 ON T1.district = T2.district WHERE T1.product_count < 3000 INTERSECT SELECT T1.district FROM shop AS T1 INNER JOIN shop AS T2 ON T1.district = T2.district WHERE T1.product_count > 10000	employee_hire_evaluation
+SELECT DISTINCT T1.district FROM shop AS T1 INNER JOIN shop AS T2 ON T1.district = T2.district WHERE T1.product_count < 3000 INTERSECT SELECT DISTINCT T1.district FROM shop AS T1 INNER JOIN shop AS T2 ON T1.district = T2.district WHERE T1.product_count > 10000	employee_hire_evaluation
+SELECT count(DISTINCT location) FROM shop	employee_hire_evaluation
+SELECT count(DISTINCT location) FROM shop	employee_hire_evaluation
+SELECT count(*) FROM Documents	cre_Doc_Template_Mgt
+SELECT count(*) FROM Documents	cre_Doc_Template_Mgt
+SELECT document_id, document_name, document_description FROM Documents	cre_Doc_Template_Mgt
+SELECT id, name, description FROM Documents	cre_Doc_Template_Mgt
+SELECT document_name, template_id FROM Documents WHERE description LIKE '%w%'	cre_Doc_Template_Mgt
+SELECT name, template_id FROM Documents WHERE description LIKE '%w%'	cre_Doc_Template_Mgt
+SELECT document_id, template_id, description FROM Documents WHERE name = 'Robbin CV'	cre_Doc_Template_Mgt
+SELECT document_id, template_id, description FROM Documents WHERE name = 'Robbin CV'	cre_Doc_Template_Mgt
+SELECT COUNT(DISTINCT template) FROM Documents	cre_Doc_Template_Mgt
+SELECT count(DISTINCT template) FROM Documents	cre_Doc_Template_Mgt
+SELECT COUNT(*) FROM Documents WHERE TemplateID IN (SELECT TemplateID FROM Templates WHERE TypeCode = 'PPT')	cre_Doc_Template_Mgt
+SELECT COUNT(*) FROM Documents WHERE TemplateID = (SELECT TemplateID FROM Templates WHERE TemplateType = 'PPT')	cre_Doc_Template_Mgt
+SELECT template_id, COUNT(*) FROM Documents GROUP BY template_id	cre_Doc_Template_Mgt
+SELECT template_id, COUNT(*) FROM Documents GROUP BY template_id	cre_Doc_Template_Mgt
+SELECT T2.id, T2.type_code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.id GROUP BY T2.id ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT T2.id, T2.type_code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.id GROUP BY T2.id ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT DISTINCT T1.id FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.id GROUP BY T1.id HAVING COUNT(*) > 1	cre_Doc_Template_Mgt
+SELECT DISTINCT T1.template_id FROM Documents AS T1 JOIN Documents AS T2 ON T1.template_id = T2.template_id GROUP BY T1.template_id HAVING COUNT(*) > 1	cre_Doc_Template_Mgt
+SELECT id FROM Templates WHERE id NOT IN (SELECT template_id FROM Documents)	cre_Doc_Template_Mgt
+SELECT id FROM Templates WHERE id NOT IN (SELECT template_id FROM Documents)	cre_Doc_Template_Mgt
+SELECT count(*) FROM templates	cre_Doc_Template_Mgt
+SELECT count(*) FROM templates	cre_Doc_Template_Mgt
+SELECT template_id, version_number, template_type_code FROM Templates	cre_Doc_Template_Mgt
+SELECT id, version, type_code FROM Templates	cre_Doc_Template_Mgt
+SELECT DISTINCT template_type_code FROM templates	cre_Doc_Template_Mgt
+SELECT DISTINCT template_type_code FROM Templates	cre_Doc_Template_Mgt
+SELECT id FROM Templates WHERE template_type_code IN ('PP', 'PPT')	cre_Doc_Template_Mgt
+SELECT id FROM Templates WHERE code LIKE 'PP%' OR code LIKE 'PPT%'	cre_Doc_Template_Mgt
+SELECT count(*) FROM templates WHERE template_type_code = 'CV'	cre_Doc_Template_Mgt
+SELECT count(*) FROM templates WHERE type = 'CV'	cre_Doc_Template_Mgt
+SELECT version_number, template_type_code FROM Templates WHERE version_number > 5	cre_Doc_Template_Mgt
+SELECT version_number, template_type_code FROM Templates WHERE version_number > 5	cre_Doc_Template_Mgt
+SELECT type_code, COUNT(*) FROM templates GROUP BY type_code	cre_Doc_Template_Mgt
+SELECT DISTINCT template_type_code, COUNT(*) FROM Templates GROUP BY template_type_code	cre_Doc_Template_Mgt
+SELECT T1.template_type_code FROM templates AS T1 JOIN (SELECT template_type_code, COUNT(*) AS template_count FROM templates GROUP BY template_type_code ORDER BY template_count DESC LIMIT 1) AS T2 ON T1.template_type_code = T2.template_type_code	cre_Doc_Template_Mgt
+SELECT type_code FROM Templates GROUP BY type_code ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT template_type_code FROM Templates GROUP BY template_type_code HAVING count(*) < 3	cre_Doc_Template_Mgt
+SELECT code FROM Templates GROUP BY code HAVING count(*) < 3	cre_Doc_Template_Mgt
+SELECT MIN(version_number), template_type_code FROM Templates	cre_Doc_Template_Mgt
+SELECT MIN(version_number), template_type_code FROM Templates	cre_Doc_Template_Mgt
+SELECT T2.template_type_code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.name = 'Data base'	cre_Doc_Template_Mgt
+SELECT T2.template_type_code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_name = 'Data base'	cre_Doc_Template_Mgt
+SELECT T1.name FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.id WHERE T2.type_code = 'BK'	cre_Doc_Template_Mgt
+SELECT T1.name FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.id WHERE T2.code = 'BK'	cre_Doc_Template_Mgt
+SELECT T2.type_code, COUNT(*) FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id GROUP BY T2.type_code	cre_Doc_Template_Mgt
+SELECT T2.template_type_code, COUNT(*) FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id GROUP BY T2.template_type_code	cre_Doc_Template_Mgt
+SELECT T2.template_type_code FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id GROUP BY T2.template_type_code ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT T2.template_type FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.template_id = T2.template_id GROUP BY T2.template_type ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT T2.template_type_code FROM Templates AS T1 LEFT JOIN Documents AS T2 ON T1.template_type_code = T2.template_type_code WHERE T2.template_type_code IS NULL	cre_Doc_Template_Mgt
+SELECT T2.code FROM Templates AS T1 JOIN Documents AS T2 ON T1.id = T2.template_id WHERE T2.id IS NULL	cre_Doc_Template_Mgt
+SELECT Template_Type_Code, Template_Type_Description FROM Ref_Template_Types	cre_Doc_Template_Mgt
+SELECT Type_Code, Description FROM Ref_Template_Types	cre_Doc_Template_Mgt
+SELECT Template_Type_Description FROM Ref_Template_Types WHERE Template_Type_Code = 'AD'	cre_Doc_Template_Mgt
+SELECT Template_Type_Description FROM Ref_Template_Types WHERE Template_Type_Code = 'AD'	cre_Doc_Template_Mgt
+SELECT Template_Type_Code FROM Ref_Template_Types WHERE Template_Type_Description = 'Book'	cre_Doc_Template_Mgt
+SELECT type_code FROM Ref_Template_Types WHERE description = 'Book'	cre_Doc_Template_Mgt
+SELECT DISTINCT T2.Template_Type_Description FROM Documents AS T1 INNER JOIN Ref_Template_Types AS T2 ON T1.Template_ID = T2.Template_ID	cre_Doc_Template_Mgt
+SELECT DISTINCT T2.Description FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_Type_Code = T2.Template_Type_Code	cre_Doc_Template_Mgt
+SELECT T1.Template_ID FROM Ref_Template_Types AS T1 INNER JOIN Templates AS T2 ON T1.Template_Type_ID = T2.Template_Type_ID WHERE T1.Template_Type_Description = 'Presentation'	cre_Doc_Template_Mgt
+SELECT T1.id FROM Ref_Template_Types AS T1 INNER JOIN Templates AS T2 ON T1.id = T2.template_type_id WHERE T2.description = 'Presentation'	cre_Doc_Template_Mgt
+SELECT count(*) FROM paragraphs	cre_Doc_Template_Mgt
+SELECT count(*) FROM paragraphs	cre_Doc_Template_Mgt
+SELECT COUNT(*) FROM Paragraphs WHERE DocumentID = (SELECT ID FROM Documents WHERE Name = 'Summer Show')	cre_Doc_Template_Mgt
+SELECT COUNT(*) FROM Paragraphs WHERE DocumentID = (SELECT ID FROM Documents WHERE Name = 'Summer Show')	cre_Doc_Template_Mgt
+SELECT * FROM Paragraphs WHERE text = 'Korea'	cre_Doc_Template_Mgt
+SELECT * FROM Paragraphs WHERE text LIKE '%Korea%'	cre_Doc_Template_Mgt
+SELECT Paragraph_ID, Paragraph_Text FROM Paragraphs WHERE Document_ID = (SELECT Document_ID FROM Documents WHERE Document_Name = 'Welcome to NY')	cre_Doc_Template_Mgt
+SELECT T2.Paragraph_ID, T2.Paragraph_Text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Title = 'Welcome to NY'	cre_Doc_Template_Mgt
+SELECT T2.text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.id = T2.document_id WHERE T1.title = 'Customer reviews'	cre_Doc_Template_Mgt
+SELECT T2.text FROM Documents AS T1 INNER JOIN Paragraphs AS T2 ON T1.id = T2.document_id WHERE T1.name = 'Customer reviews'	cre_Doc_Template_Mgt
+SELECT document_id, COUNT(*) FROM Paragraphs GROUP BY document_id ORDER BY document_id	cre_Doc_Template_Mgt
+SELECT document_id, COUNT(*) FROM Paragraphs GROUP BY document_id ORDER BY document_id	cre_Doc_Template_Mgt
+SELECT Documents.id, Documents.name, COUNT(Paragraphs.id) FROM Documents JOIN Paragraphs ON Documents.id = Paragraphs.document_id GROUP BY Documents.id	cre_Doc_Template_Mgt
+SELECT Documents.id, Documents.name, COUNT(Paragraphs.id) FROM Documents JOIN Paragraphs ON Documents.id = Paragraphs.document_id GROUP BY Documents.id, Documents.name	cre_Doc_Template_Mgt
+SELECT DISTINCT document_id FROM paragraphs GROUP BY document_id HAVING COUNT(*) >= 2	cre_Doc_Template_Mgt
+SELECT DISTINCT T1.id FROM Paragraphs AS T1 JOIN Paragraphs AS T2 ON T1.id = T2.id GROUP BY T1.id HAVING COUNT(*) >= 2	cre_Doc_Template_Mgt
+SELECT Documents.id, Documents.name FROM Documents JOIN Paragraphs ON Documents.id = Paragraphs.document_id GROUP BY Documents.id, Documents.name ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT Documents.id, Documents.name FROM Documents JOIN Paragraphs ON Documents.id = Paragraphs.document_id GROUP BY Documents.id ORDER BY COUNT(*) DESC LIMIT 1	cre_Doc_Template_Mgt
+SELECT document_id FROM paragraphs GROUP BY document_id ORDER BY count(*) ASC LIMIT 1	cre_Doc_Template_Mgt
+SELECT id FROM Paragraphs ORDER BY count(*) ASC LIMIT 1	cre_Doc_Template_Mgt
+SELECT document_id FROM paragraphs WHERE id BETWEEN 1 AND 2	cre_Doc_Template_Mgt
+SELECT id FROM Paragraphs WHERE id IN (SELECT id FROM Paragraphs GROUP BY id HAVING COUNT(*) BETWEEN 1 AND 2)	cre_Doc_Template_Mgt
+SELECT document_id FROM paragraphs WHERE paragraph_text = 'Brazil' OR paragraph_text = 'Ireland'	cre_Doc_Template_Mgt
+SELECT DISTINCT T1.id FROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.id WHERE T1.text LIKE '%Brazil%' AND T1.text LIKE '%Ireland%'	cre_Doc_Template_Mgt
+SELECT count(*) FROM teacher	course_teach
+SELECT count(*) FROM teacher	course_teach
+SELECT name FROM teacher ORDER BY age ASC	course_teach
+SELECT name FROM teacher ORDER BY age ASC	course_teach
+SELECT age, hometown FROM teacher	course_teach
+SELECT age, hometown FROM teacher	course_teach
+SELECT name FROM teacher WHERE hometown != 'Little Lever Urban District'	course_teach
+SELECT name FROM teacher WHERE hometown != 'Little Lever Urban District'	course_teach
+SELECT name FROM teacher WHERE age IN (32, 33)	course_teach
+SELECT name FROM teacher WHERE age IN (32, 33)	course_teach
+SELECT hometown FROM teacher ORDER BY age ASC LIMIT 1	course_teach
+SELECT T1.address FROM teacher AS T1 INNER JOIN (SELECT teacher_id, MIN(age) AS youngest_age FROM teacher GROUP BY teacher_id) AS T2 ON T1.teacher_id = T2.teacher_id ORDER BY T1.age ASC LIMIT 1	course_teach
+SELECT hometown, COUNT(*) FROM teacher GROUP BY hometown	course_teach
+SELECT hometown, COUNT(*) FROM teacher GROUP BY hometown	course_teach
+SELECT hometown FROM teacher GROUP BY hometown ORDER BY COUNT(*) DESC LIMIT 1	course_teach
+SELECT hometown FROM teacher GROUP BY hometown ORDER BY COUNT(*) DESC LIMIT 1	course_teach
+SELECT hometown FROM teacher GROUP BY hometown HAVING count(*)  >=  2	course_teach
+SELECT town FROM teacher GROUP BY town HAVING count(*)  >=  2	course_teach
+SELECT T1.Name, T2.Course_ID FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID	course_teach
+SELECT T2.Teacher_Name, T1.Course_Name FROM teacher AS T1 INNER JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID	course_teach
+SELECT T1.Name, T2.Course_Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID ORDER BY T1.Name ASC	course_teach
+SELECT T1.Teacher_Name, T2.Course_Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID ORDER BY T1.Teacher_Name ASC	course_teach
+SELECT T1.Teacher FROM teacher AS T1 INNER JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID INNER JOIN course AS T3 ON T2.Course_ID = T3.Course WHERE T3.Course = 'Math'	course_teach
+SELECT T1.Name FROM teacher AS T1 INNER JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID INNER JOIN course AS T3 ON T2.Course_ID = T3.Course_ID WHERE T3.Course_Name = 'Math'	course_teach
+SELECT T1.name, COUNT(T2.course_id) FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T1.teacher_id	course_teach
+SELECT T1.name, COUNT(T2.course_id) FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.teacher_id = T2.teacher_id GROUP BY T1.teacher_id	course_teach
+SELECT T1.name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.id = T2.teacher_id GROUP BY T1.id HAVING COUNT(*) >= 2	course_teach
+SELECT T1.name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.id = T2.teacher_id GROUP BY T1.id HAVING COUNT(*) >= 2	course_teach
+SELECT name FROM teacher WHERE name NOT IN (SELECT teacher FROM course_arrange)	course_teach
+SELECT T1.name FROM teacher AS T1 WHERE T1.id NOT IN (SELECT T2.teacher_id FROM course_arrange AS T2)	course_teach
+SELECT COUNT(*) FROM visitor WHERE age < 30	museum_visit
+SELECT name FROM visitor WHERE membership_level > 4 ORDER BY membership_level DESC	museum_visit
+SELECT AVG(age) FROM visitor WHERE membership_level <= 4	museum_visit
+SELECT name, membership_level FROM visitor WHERE membership_level > 4 ORDER BY age DESC	museum_visit
+SELECT id, name FROM museum ORDER BY staff DESC LIMIT 1	museum_visit
+SELECT AVG(staff) FROM museum WHERE open_date < '2009-01-01'	museum_visit
+SELECT opening_year, staff_number FROM museum WHERE name = 'Plaza Museum'	museum_visit
+SELECT name FROM museum WHERE staff > (SELECT min(staff) FROM museum WHERE opened > '2010-01-01')	museum_visit
+SELECT v.id, v.name, v.age FROM visitor v JOIN visit v2 ON v.id = v2.visitor_id GROUP BY v.id HAVING COUNT(DISTINCT v2.museum_id) > 1	museum_visit
+SELECT v.id, v.name, v.Level_of_membership FROM visitor v JOIN visit vi ON v.id = vi.visitor_id GROUP BY v.id, v.name, v.Level_of_membership ORDER BY SUM(vi.amount) DESC LIMIT 1	museum_visit
+SELECT museum.id, museum.name FROM museum JOIN visit ON museum.id = visit.museum_id GROUP BY museum.id ORDER BY COUNT(*) DESC LIMIT 1	museum_visit
+SELECT name FROM museum WHERE museum_id NOT IN (SELECT museum_id FROM visit)	museum_visit
+SELECT T2.Name, T2.Age FROM visitor AS T1 INNER JOIN visit AS T2 ON T1.Num_of_Ticket = (SELECT MAX(Num_of_Ticket) FROM visit)	museum_visit
+SELECT avg(tickets) ,  max(tickets) FROM visit	museum_visit
+SELECT SUM(ticket_expense) FROM visitor WHERE membership_level = 1	museum_visit
+SELECT T2.Name FROM visit AS T1 INNER JOIN visitor AS T2 ON T1.Visitor_ID = T2.ID WHERE T1.Museum_ID IN (SELECT Museum_ID FROM museum WHERE Open_Year < '2009' UNION SELECT Museum_ID FROM museum WHERE Open_Year > '2011')	museum_visit
+SELECT COUNT(*) FROM visitor WHERE visitor_id NOT IN (SELECT visitor_id FROM visit WHERE museum_id IN (SELECT museum_id FROM museum WHERE Open_Year > '2010'))	museum_visit
+SELECT COUNT(*) FROM museum WHERE opened > 2013 OR opened < 2008	museum_visit
+SELECT count(*) FROM players	wta_1
+SELECT count(*) FROM players	wta_1
+SELECT count(*) FROM matches	wta_1
+SELECT count(*) FROM matches	wta_1
+SELECT first_name, birth_date FROM players WHERE country_code = 'USA'	wta_1
+SELECT first_name, birth_date FROM players WHERE country = 'USA'	wta_1
+SELECT AVG(CASE WHEN winner = 'L' THEN age ELSE 0 END) + AVG(CASE WHEN winner = 'W' THEN age ELSE 0 END) / 2 FROM matches	wta_1
+SELECT AVG(loser_age) AS avg_losers, AVG(winner_age) AS avg_winners FROM matches	wta_1
+SELECT AVG(rank) FROM matches	wta_1
+SELECT AVG(rank) FROM matches WHERE winner = 1	wta_1
+SELECT MAX(rank) FROM matches	wta_1
+SELECT MAX(rank) FROM matches	wta_1
+SELECT count(DISTINCT country_code) FROM players	wta_1
+SELECT count(DISTINCT country) FROM players	wta_1
+SELECT count(DISTINCT loser) FROM matches	wta_1
+SELECT count(DISTINCT loser) FROM matches	wta_1
+SELECT T1.name FROM matches AS T1 JOIN tournaments AS T2 ON T1.tournament_id = T2.id GROUP BY T2.name HAVING COUNT(*) > 10	wta_1
+SELECT tournament_name FROM matches GROUP BY tournament_name HAVING COUNT(*) > 10	wta_1
+SELECT DISTINCT T1.name FROM matches AS T1 INNER JOIN matches AS T2 ON T1.id = T2.id WHERE T1.year = 2013 AND T2.year = 2016	wta_1
+SELECT DISTINCT T1.player_name FROM matches AS T1 INNER JOIN matches AS T2 ON T1.player_name = T2.player_name WHERE T1.year = 2013 AND T2.year = 2016	wta_1
+SELECT count(*) FROM matches WHERE YEAR(date) IN (2013, 2016)	wta_1
+SELECT COUNT(*) FROM matches WHERE YEAR(date) IN (2013, 2016);	wta_1
+SELECT T2.country_code, T1.first_name FROM players AS T1 INNER JOIN matches AS T2 ON T1.player_id = T2.player_id WHERE T2.tournament_name = 'WTA Championships' INTERSECT SELECT T2.country_code, T1.first_name FROM players AS T1 INNER JOIN matches AS T2 ON T1.player_id = T2.player_id WHERE T2.tournament_name = 'Australian Open'	wta_1
+SELECT DISTINCT T1.first_name, T2.country_code FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.wta_championship = 1 AND T1.australian_open = 1	wta_1
+SELECT first_name, country_code FROM players ORDER BY age ASC LIMIT 1	wta_1
+SELECT first_name, country_code FROM players ORDER BY age ASC LIMIT 1	wta_1
+SELECT first_name, last_name FROM players ORDER BY birth_date	wta_1
+SELECT first_name, last_name FROM players ORDER BY birth_date	wta_1
+SELECT first_name, last_name FROM players WHERE hand = 'L' ORDER BY birth_date	wta_1
+SELECT first_name, last_name FROM players WHERE handedness = 'left' ORDER BY birth_date	wta_1
+SELECT T1.first_name, T1.country_code FROM players AS T1 JOIN rankings AS T2 ON T1.id = T2.player_id ORDER BY T2.tours DESC LIMIT 1	wta_1
+SELECT T1.first_name, T1.country_code FROM players AS T1 INNER JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY COUNT(*) DESC LIMIT 1	wta_1
+SELECT strftime('%Y', date) AS year, COUNT(*) AS match_count FROM matches GROUP BY strftime('%Y', date) ORDER BY match_count DESC LIMIT 1	wta_1
+SELECT strftime('%Y', date) AS year, COUNT(*) AS matches FROM matches GROUP BY strftime('%Y', date) ORDER BY matches DESC LIMIT 1	wta_1
+SELECT name, rank_points FROM matches WHERE wins = (SELECT MAX(wins) FROM matches)	wta_1
+SELECT winner, SUM(rank_points) AS total_rank_points FROM matches GROUP BY winner ORDER BY total_rank_points DESC LIMIT 1	wta_1
+SELECT T1.name FROM matches AS T1 INNER JOIN players AS T2 ON T1.winner_id = T2.id WHERE T1.tourney = 'Australian Open' ORDER BY T1.rank_points DESC LIMIT 1	wta_1
+SELECT T1.name FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.id WHERE T1.tournament = 'Australian Open' ORDER BY T2.rank_points DESC LIMIT 1	wta_1
+SELECT T1.player1, T1.player2 FROM matches AS T1 JOIN matches AS T2 ON T1.match_id = T2.match_id GROUP BY T1.match_id ORDER BY COUNT(*) DESC LIMIT 1	wta_1
+SELECT winner, loser FROM matches ORDER BY duration DESC LIMIT 1	wta_1
+SELECT p.first_name, AVG(r.rank) AS average_rank FROM players p JOIN rankings r ON p.player_id = r.player_id GROUP BY p.player_id	wta_1
+SELECT T1.first_name, AVG(T2.rankings) FROM players AS T1 JOIN rankings AS T2 ON T1.player_id = T2.player_id GROUP BY T1.first_name	wta_1
+SELECT p.first_name, SUM(r.points) AS total_ranking_points FROM players p JOIN rankings r ON p.player_id = r.player_id GROUP BY p.player_id	wta_1
+SELECT players.first_name, SUM(rankings.points) FROM players JOIN rankings ON players.id = rankings.player_id GROUP BY players.first_name	wta_1
+SELECT country, COUNT(*) FROM players GROUP BY country	wta_1
+SELECT country, COUNT(*) FROM players GROUP BY country	wta_1
+SELECT country_code FROM players GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 1	wta_1
+SELECT country_code FROM players GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 1	wta_1
+SELECT country_code FROM players GROUP BY country_code HAVING COUNT(*) > 50	wta_1
+SELECT country_code FROM players GROUP BY country_code HAVING COUNT(*) > 50	wta_1
+SELECT ranking_date, COUNT(*) FROM rankings GROUP BY ranking_date	wta_1
+SELECT ranking_date, COUNT(*) FROM rankings GROUP BY ranking_date	wta_1
+SELECT strftime('%Y', date) AS year, COUNT(*) AS match_count FROM matches GROUP BY strftime('%Y', date)	wta_1
+SELECT strftime('%Y', date) AS year, COUNT(*) AS matches_played FROM matches GROUP BY strftime('%Y', date)	wta_1
+SELECT name, rank FROM winners ORDER BY age ASC LIMIT 3	wta_1
+SELECT name, rank FROM matches ORDER BY age ASC LIMIT 3	wta_1
+SELECT COUNT(DISTINCT winner) FROM matches WHERE gender = 'L' AND tournament = 'WTA Championships'	wta_1
+SELECT COUNT(*) FROM matches WHERE winner = 'LH' AND tournament = 'WTA Championships'	wta_1
+SELECT T1.first_name, T1.country_code, T1.birth_date FROM players AS T1 INNER JOIN matches AS T2 ON T1.player_id = T2.winner_id ORDER BY T2.rank_points DESC LIMIT 1	wta_1
+SELECT T1.first_name, T1.country_code, T1.birth_date FROM players AS T1 INNER JOIN (SELECT winner_id, SUM(winner_rank_points) AS total_points FROM matches GROUP BY winner_id ORDER BY total_points DESC LIMIT 1) AS T2 ON T1.player_id = T2.winner_id	wta_1
+SELECT hand_type, COUNT(*) FROM players GROUP BY hand_type	wta_1
+SELECT hand_type, COUNT(*) FROM players GROUP BY hand_type	wta_1
+SELECT COUNT(*) FROM ship WHERE status = 'Captured'	battle_death
+SELECT name, tonnage FROM ship ORDER BY name DESC	battle_death
+SELECT name, date, result FROM battle	battle_death
+SELECT max(death_toll) ,  min(death_toll) FROM death	battle_death
+SELECT AVG(injuries) FROM death	battle_death
+SELECT T1.killed, T2.tonnage FROM death AS T1 INNER JOIN ship AS T2 ON T1.killed = T2.tonnage WHERE T2.tonnage = 't'	battle_death
+SELECT name, results FROM battle WHERE commander != 'Boril'	battle_death
+SELECT DISTINCT T1.id, T1.name FROM battle AS T1 INNER JOIN ship AS T2 ON T1.id = T2.battle_id WHERE T2.type = 'Brig'	battle_death
+SELECT b.id, b.name FROM battle b JOIN death d ON b.id = d.battle_id GROUP BY b.id, b.name HAVING SUM(d.killed) > 10	battle_death
+SELECT ship.id, ship.name FROM death JOIN ship ON death.ship_id = ship.id GROUP BY ship.id, ship.name ORDER BY SUM(death.injuries) DESC LIMIT 1	battle_death
+SELECT DISTINCT battle_name FROM battle WHERE commander LIKE 'Kaloyan%' AND commander LIKE '%Baldwin I%'	battle_death
+SELECT count(DISTINCT result) FROM battle	battle_death
+SELECT COUNT(*) FROM battle WHERE battle.id NOT IN (SELECT ship.battle_id FROM ship WHERE ship.tonnage = '225')	battle_death
+SELECT T1.name, T1.date FROM battle AS T1 INNER JOIN ship AS T2 ON T1.id = T2.battle_id WHERE T2.name = 'Lettice' OR T2.name = 'HMS Atalanta'	battle_death
+SELECT T1.name, T1.result, T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.battle_id WHERE T2.location != 'English Channel'	battle_death
+SELECT notes FROM death WHERE notes LIKE '%East%'	battle_death
+SELECT line1, line2 FROM Addresses	student_transcripts_tracking
+SELECT line1, line2 FROM addresses LIMIT 2	student_transcripts_tracking
+SELECT count(*) FROM Courses	student_transcripts_tracking
+SELECT count(*) FROM Courses	student_transcripts_tracking
+SELECT description FROM Courses WHERE name = 'Math'	student_transcripts_tracking
+SELECT description FROM Courses WHERE course_id IN (SELECT course_id FROM Courses WHERE course_name LIKE 'Math%')	student_transcripts_tracking
+SELECT zip_code FROM addresses WHERE city = 'Port Chelsea'	student_transcripts_tracking
+SELECT zip_code FROM addresses WHERE city = 'Port Chelsea'	student_transcripts_tracking
+SELECT T2.department_name, T2.department_id FROM Degree_Programs AS T1 JOIN Departments AS T2 ON T1.department_id = T2.department_id GROUP BY T2.department_id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T2.department_name FROM Departments AS T1 JOIN Degree_Programs AS T2 ON T1.department_id = T2.department_id GROUP BY T1.department_id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT count(DISTINCT department) FROM Degree_Programs	student_transcripts_tracking
+SELECT count(DISTINCT department) FROM Degree_Programs	student_transcripts_tracking
+SELECT count(DISTINCT degree_name) FROM Degree_Programs	student_transcripts_tracking
+SELECT count(DISTINCT degree) FROM Degree_Programs	student_transcripts_tracking
+SELECT COUNT(DISTINCT Degree_Programs.Degree) FROM Degree_Programs INNER JOIN Departments ON Degree_Programs.Department_ID = Departments.Department_ID WHERE Departments.Department_Name = 'Engineering'	student_transcripts_tracking
+SELECT COUNT(*) FROM Degree_Programs WHERE Department_ID = (SELECT Department_ID FROM Departments WHERE Department_Name = 'Engineering')	student_transcripts_tracking
+SELECT name, description FROM sections	student_transcripts_tracking
+SELECT name, description FROM sections	student_transcripts_tracking
+SELECT T1.name, T1.id FROM Courses AS T1 JOIN Sections AS T2 ON T1.id = T2.course_id GROUP BY T1.id HAVING COUNT(T2.id) <= 2	student_transcripts_tracking
+SELECT name, id FROM Courses WHERE id NOT IN (SELECT course_id FROM Sections GROUP BY course_id HAVING count(*) >= 2)	student_transcripts_tracking
+SELECT section_name FROM sections ORDER BY section_name DESC	student_transcripts_tracking
+SELECT name FROM sections ORDER BY name DESC	student_transcripts_tracking
+SELECT T1.SemesterName, T1.SemesterID FROM Semesters AS T1 JOIN Student_Enrolment AS T2 ON T1.SemesterID = T2.SemesterID GROUP BY T1.SemesterID ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.name, T1.id FROM Semesters AS T1 JOIN Student_Enrolment AS T2 ON T1.id = T2.semester_id GROUP BY T1.id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT description FROM departments WHERE name LIKE '%computer%'	student_transcripts_tracking
+SELECT description FROM Departments WHERE name LIKE "%computer%"	student_transcripts_tracking
+SELECT T1.first_name, T1.middle_name, T1.last_name, T1.id FROM Students AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.id = T2.student_id WHERE T2.degree_program = '2 degree programs' AND T2.semester = 1	student_transcripts_tracking
+SELECT T1.first_name, T1.middle_name, T1.last_name, T1.id FROM Students AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.id = T2.student_id WHERE T2.degree_program = '2 degree programs' AND T2.semester = 'one semester'	student_transcripts_tracking
+SELECT T1.first_name, T1.middle_name, T1.last_name FROM Students AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id INNER JOIN Degree_Programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_program_id = 1	student_transcripts_tracking
+SELECT T1.last_name, T1.first_name, T1.middle_name FROM Students AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id INNER JOIN Degree_Programs AS T3 ON T2.degree_program_id = T3.degree_program_id WHERE T3.degree_program_name = 'Bachelors'	student_transcripts_tracking
+SELECT T1.degree_program_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_program_name ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.degree_summary_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id = T2.degree_program_id GROUP BY T1.degree_summary_name ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.id, T1.summary FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.id = T2.degree_program_id GROUP BY T1.id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.program_id, T1.summary FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.program_id = T2.degree_program_id GROUP BY T1.program_id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.student_id, T1.first_name, T1.middle_name, T1.last_name, COUNT(T1.student_id) AS num_enrollments FROM Student_Enrolment AS T1 JOIN Students AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id ORDER BY num_enrollments DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.first_name, T1.middle_name, T1.last_name, T1.id, COUNT(T2.id) FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.id = T2.student_id GROUP BY T1.id ORDER BY COUNT(T2.id) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.Semester FROM Semesters AS T1 LEFT JOIN Student_Enrolment AS T2 ON T1.Semester = T2.Semester WHERE T2.Student_ID IS NULL	student_transcripts_tracking
+SELECT name FROM semesters WHERE id NOT IN (SELECT semester_id FROM student_enrolment)	student_transcripts_tracking
+SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id	student_transcripts_tracking
+SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id	student_transcripts_tracking
+SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_name ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT T2.last_name FROM Addresses AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.state_province_county = T2.state_province_county WHERE T1.state_province_county = 'North Carolina' AND T2.degree_program IS NULL	student_transcripts_tracking
+SELECT T2.last_name FROM Addresses AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.address_id = T2.address_id WHERE T1.city = 'North Carolina' AND T2.degree_program_id IS NULL	student_transcripts_tracking
+SELECT T1.date, T1.id FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id = T2.id GROUP BY T1.date, T1.id HAVING COUNT(T2.course_id) >= 2	student_transcripts_tracking
+SELECT T2.date, T2.id FROM Transcripts AS T1 INNER JOIN Transcript_Contents AS T2 ON T1.id = T2.transcript_id GROUP BY T1.id HAVING COUNT(T1.id) >= 2	student_transcripts_tracking
+SELECT phone_number FROM Students WHERE first_name = 'Timmothy' AND last_name = 'Ward'	student_transcripts_tracking
+SELECT mobile FROM Students WHERE name = 'Timothy Ward'	student_transcripts_tracking
+SELECT first_name, middle_name, last_name FROM Students ORDER BY registration_date ASC LIMIT 1	student_transcripts_tracking
+SELECT first_name, middle_name, last_name FROM Students ORDER BY registration_date ASC LIMIT 1	student_transcripts_tracking
+SELECT first_name, middle_name, last_name FROM Students ORDER BY graduation_date ASC LIMIT 1	student_transcripts_tracking
+SELECT T1.first_name, T1.middle_name, T1.last_name FROM Students AS T1 INNER JOIN Graduates AS T2 ON T1.student_id = T2.student_id ORDER BY T2.graduation_date ASC LIMIT 1	student_transcripts_tracking
+SELECT T1.first_name FROM Students AS T1 INNER JOIN Students AS T2 ON T1.student_id = T2.student_id WHERE T1.permanent_address != T2.current_address	student_transcripts_tracking
+SELECT T1.first_name FROM Students AS T1 INNER JOIN Students AS T2 ON T1.student_id = T2.student_id WHERE T1.permanent_address != T2.current_address	student_transcripts_tracking
+SELECT a.address_id, a.address_line1, a.address_line2, a.address_line3, a.city, a.state, a.zip_code FROM addresses a JOIN students s ON a.address_id = s.address_id GROUP BY a.address_id ORDER BY COUNT(s.student_id) DESC LIMIT 1	student_transcripts_tracking
+SELECT a.id, a.line1, a.line2 FROM Addresses a JOIN Students s ON a.id = s.address_id ORDER BY COUNT(*) DESC LIMIT 1	student_transcripts_tracking
+SELECT AVG(printed) FROM Transcripts	student_transcripts_tracking
+SELECT avg(date) FROM transcripts	student_transcripts_tracking
+SELECT date, details FROM Transcripts ORDER BY date ASC LIMIT 1	student_transcripts_tracking
+SELECT MIN(ReleaseDate) AS EarliestReleaseDate, * FROM Transcripts	student_transcripts_tracking
+SELECT count(*) FROM transcripts	student_transcripts_tracking
+SELECT count(*) FROM transcripts	student_transcripts_tracking
+SELECT MAX(ReleaseDate) FROM Transcripts	student_transcripts_tracking
+SELECT MAX(ReleaseDate) FROM Transcripts	student_transcripts_tracking
+SELECT COUNT(DISTINCT T1.course_enrollment_id) AS max_count, T1.course_enrollment_id FROM Transcript_Contents AS T1 INNER JOIN Transcript_Contents AS T2 ON T1.course_enrollment_id = T2.course_enrollment_id GROUP BY T1.course_enrollment_id ORDER BY max_count DESC LIMIT 1	student_transcripts_tracking
+SELECT MAX(T2.enrollment_id) AS max_enrollment_id, T1.course_id FROM Transcript_Contents AS T1 INNER JOIN Enrollment AS T2 ON T1.course_id = T2.course_id GROUP BY T1.course_id	student_transcripts_tracking
+SELECT T2.date, T1.id FROM Transcripts AS T1 INNER JOIN Transcript_Contents AS T2 ON T1.id = T2.transcript_id GROUP BY T2.date ORDER BY COUNT(*) ASC LIMIT 1	student_transcripts_tracking
+SELECT T2.date, T2.id FROM Transcripts AS T1 INNER JOIN Transcript_Contents AS T2 ON T1.id = T2.transcript_id ORDER BY T2.result_count ASC LIMIT 1	student_transcripts_tracking
+SELECT T1.Semester FROM Degree_Programs AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.Degree_Program_ID = T2.Degree_Program_ID WHERE T2.Student_Type = 'Master' INTERSECT SELECT T1.Semester FROM Degree_Programs AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.Degree_Program_ID = T2.Degree_Program_ID WHERE T2.Student_Type = 'Bachelor'	student_transcripts_tracking
+SELECT T1.id FROM Degree_Programs AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.id = T2.degree_program_id WHERE T2.degree = 'Masters' INTERSECT SELECT T1.id FROM Degree_Programs AS T1 INNER JOIN Student_Enrolment AS T2 ON T1.id = T2.degree_program_id WHERE T2.degree = 'Bachelors'	student_transcripts_tracking
+SELECT COUNT(DISTINCT address) FROM Students	student_transcripts_tracking
+SELECT DISTINCT address FROM Students	student_transcripts_tracking
+SELECT * FROM Students ORDER BY name DESC	student_transcripts_tracking
+SELECT * FROM Students ORDER BY name DESC	student_transcripts_tracking
+SELECT * FROM Sections WHERE name = 'h'	student_transcripts_tracking
+SELECT description FROM Sections WHERE name = 'h'	student_transcripts_tracking
+SELECT first_name FROM Students WHERE country = 'Haiti' OR cell_phone_number = '09700166582'	student_transcripts_tracking
+SELECT T1.first_name FROM Addresses AS T1 INNER JOIN Students AS T2 ON T1.address_id = T2.address_id WHERE T1.country = 'Haiti' OR T2.cell_phone_number = '09700166582'	student_transcripts_tracking
+SELECT title FROM cartoon ORDER BY title ASC	tvshow
+SELECT title FROM cartoon ORDER BY title ASC	tvshow
+SELECT title FROM Cartoon WHERE director = 'Ben Jones'	tvshow
+SELECT name FROM Cartoon WHERE director = 'Ben Jones'	tvshow
+SELECT COUNT(*) FROM Cartoon WHERE Writer = 'Joseph Kuhr'	tvshow
+SELECT COUNT(*) FROM Cartoon WHERE Author = 'Joseph Kuhr'	tvshow
+SELECT title, director FROM Cartoon ORDER BY air_date	tvshow
+SELECT name, directors FROM cartoon ORDER BY air_date	tvshow
+SELECT title FROM Cartoon WHERE director = 'Ben Jones' OR director = 'Brandon Vietti'	tvshow
+SELECT title FROM Cartoon WHERE director = 'Ben Jones' OR director = 'Brandon Vietti'	tvshow
+SELECT T1.Country, COUNT(T1.ChannelID) FROM TV_Channel AS T1 JOIN Country AS T2 ON T1.CountryID = T2.CountryID GROUP BY T1.Country ORDER BY COUNT(T1.ChannelID) DESC LIMIT 1	tvshow
+SELECT T2.Country, COUNT(T1.ChannelID) FROM TV_Channel AS T1 INNER JOIN Country AS T2 ON T1.CountryID = T2.CountryID GROUP BY T2.Country ORDER BY COUNT(T1.ChannelID) DESC LIMIT 1	tvshow
+SELECT count(DISTINCT series_name) ,  count(DISTINCT contents) FROM TV_Channel	tvshow
+SELECT count(DISTINCT series) ,  count(DISTINCT contents) FROM TV_Channel	tvshow
+SELECT content FROM TV_Channel WHERE serial_name = 'Sky Radio'	tvshow
+SELECT content FROM TV_Channel WHERE name = 'Sky Radio'	tvshow
+SELECT PackageOption FROM TV_Channel WHERE SerialName = 'Sky Radio'	tvshow
+SELECT PackageOptions FROM TV_Channel WHERE SeriesName = 'Sky Radio'	tvshow
+SELECT count(*) FROM TV_Channel WHERE language = 'English'	tvshow
+SELECT COUNT(*) FROM TV_Channel WHERE Language = 'English'	tvshow
+SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC LIMIT 1	tvshow
+SELECT T1.Language, COUNT(T1.ChannelID) FROM TV_Channel AS T1 JOIN TV_Channel AS T2 ON T1.Language = T2.Language GROUP BY T1.Language ORDER BY COUNT(T1.ChannelID) ASC LIMIT 1	tvshow
+SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language	tvshow
+SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language	tvshow
+SELECT T2.series_name FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.channel_id = T2.channel_id WHERE T1.title = 'The Rise of the Blue Beetle!';	tvshow
+SELECT T2.Series_Name FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.Cartoon_ID = T2.Cartoon_ID WHERE T1.Cartoon_Name = 'The Rise of the Blue Beetle'	tvshow
+SELECT T1.title FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.channel_id = T2.channel_id WHERE T2.series_name = 'Sky Radio'	tvshow
+SELECT T1.title FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.id = T2.cartoon_id WHERE T2.series_name = 'Sky Radio'	tvshow
+SELECT Episode FROM TV_series ORDER BY Rating	tvshow
+SELECT * FROM TV_series ORDER BY ratings	tvshow
+SELECT T1.Episode, T1.Rating FROM TV_series AS T1 ORDER BY T1.Rating DESC LIMIT 3	tvshow
+SELECT episode_id, rating FROM TV_series ORDER BY rating DESC LIMIT 3	tvshow
+SELECT min(share) ,  max(share) FROM TV_series	tvshow
+SELECT max(share) ,  min(share) FROM TV_series	tvshow
+SELECT air_date FROM TV_series WHERE episode = 'A Love of a Lifetime'	tvshow
+SELECT airdate FROM TV_series WHERE title = 'A Love of a Lifetime'	tvshow
+SELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime'	tvshow
+SELECT T1.weekly_rank FROM TV_series AS T1 INNER JOIN episodes AS T2 ON T1.id = T2.series_id WHERE T2.title = 'A Love of a Lifetime'	tvshow
+SELECT T1.ChannelName, T2.SeriesName FROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.ChannelID = T2.ChannelID WHERE T2.Episode = 'A Love of a Lifetime'	tvshow
+SELECT T2.Series_Name FROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.Channel_ID = T2.Channel_ID WHERE T2.Episode_Name = 'A Love of a Lifetime'	tvshow
+SELECT T2.Episode FROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.ChannelID = T2.ChannelID WHERE T2.SeriesName = 'Sky Radio'	tvshow
+SELECT T2.episode FROM TV_series AS T1 INNER JOIN TV_Channel AS T2 ON T1.channel_id = T2.channel_id WHERE T1.series_name = 'Sky Radio'	tvshow
+SELECT director, COUNT(*) FROM Cartoon GROUP BY director	tvshow
+SELECT director, COUNT(*) FROM Cartoon GROUP BY director	tvshow
+SELECT production_code, channel FROM cartoon ORDER BY aired DESC LIMIT 1	tvshow
+SELECT production_code, channel FROM cartoon ORDER BY date DESC LIMIT 1	tvshow
+SELECT package_choice, series_name FROM TV_Channel WHERE high_definition_tv = 'Yes'	tvshow
+SELECT DISTINCT T2.package_option, T1.name FROM TV_Channel AS T1 INNER JOIN TV_Channel_Package AS T2 ON T1.id = T2.channel_id WHERE T1.supports_high_definition = 1	tvshow
+SELECT DISTINCT T2.Country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.ChannelID = T2.ChannelID WHERE T1.Writer = 'Todd Casey'	tvshow
+SELECT DISTINCT T1.Country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.CartoonID = T2.CartoonID WHERE T2.Writer = 'Todd Casey'	tvshow
+SELECT T2.Country FROM TV_Channel AS T1 JOIN Cartoon AS T2 ON T1.ChannelID = T2.ChannelID WHERE T2.Writer != 'Todd Casey'	tvshow
+SELECT DISTINCT T2.Country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.ChannelID = T2.ChannelID WHERE T1.Writer != 'Todd Casey'	tvshow
+SELECT T2.series_name, T1.country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.series_id = T2.series_id WHERE T1.director = 'Ben Jones' AND T1.director = 'Michael Chang'	tvshow
+SELECT T2.series_name, T2.country FROM Cartoon AS T1 INNER JOIN TV_Channel AS T2 ON T1.id = T2.id WHERE T1.director = 'Ben Jones' OR T1.director = 'Michael Chang'	tvshow
+SELECT Pixel_Aspect_Ratio, Nation FROM TV_Channel WHERE Language != 'English'	tvshow
+SELECT Pixel_Aspect_Ratio, Country FROM TV_Channel WHERE Language != 'English'	tvshow
+SELECT id FROM TV_Channel WHERE country IN (SELECT country FROM TV_Channel GROUP BY country HAVING count(*) > 2)	tvshow
+SELECT id FROM TV_Channel GROUP BY id HAVING count(*)  >  2	tvshow
+SELECT id FROM TV_Channel WHERE id NOT IN (SELECT channel_id FROM Cartoon WHERE director = 'Ben Jones')	tvshow
+SELECT id FROM TV_Channel WHERE id NOT IN (SELECT channel_id FROM Cartoon WHERE director = 'Ben Jones')	tvshow
+SELECT package_option FROM TV_Channel WHERE channel_id NOT IN (SELECT channel_id FROM Cartoon WHERE director = 'Ben Jones')	tvshow
+SELECT DISTINCT T2.package_option FROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.channel_id = T2.channel_id WHERE T2.director != 'Ben Jones'	tvshow
+SELECT count(*) FROM poker_player	poker_player
+SELECT count(*) FROM poker_player	poker_player
+SELECT earnings FROM poker_player ORDER BY earnings DESC	poker_player
+SELECT earnings FROM poker_player ORDER BY earnings DESC	poker_player
+SELECT T1.final_table, T2.best_finish FROM poker_player AS T1 INNER JOIN poker_player AS T2 ON T1.final_table = T2.final_table	poker_player
+SELECT final_table, best_finish FROM poker_player	poker_player
+SELECT AVG(earnings) FROM poker_player	poker_player
+SELECT avg(earnings) FROM poker_player	poker_player
+SELECT money_rank FROM poker_player ORDER BY earnings DESC LIMIT 1	poker_player
+SELECT money_rank FROM poker_player ORDER BY earnings DESC LIMIT 1	poker_player
+SELECT MAX(T2.final_tables) FROM poker_player AS T1 INNER JOIN final_tables AS T2 ON T1.player_id = T2.player_id WHERE T1.earnings < 200000	poker_player
+SELECT MAX(final_tables) FROM poker_player WHERE earnings < 200000	poker_player
+SELECT name FROM poker_player	poker_player
+SELECT name FROM poker_player	poker_player
+SELECT T1.name FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.person_id = T2.id WHERE T1.earnings > 300000	poker_player
+SELECT T1.name FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.person_id = T2.id WHERE T1.earnings > 300000	poker_player
+SELECT T1.name FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.person_id = T2.id ORDER BY T1.final_tables ASC	poker_player
+SELECT name FROM poker_player ORDER BY count(*) ASC	poker_player
+SELECT T1.birth_date FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.person_id = T2.person_id ORDER BY T1.earnings ASC LIMIT 1	poker_player
+SELECT T1.birth_date FROM poker_player AS T1 INNER JOIN people AS T2 ON T1.person_id = T2.person_id ORDER BY T1.earnings ASC LIMIT 1	poker_player
+SELECT money_rank FROM poker_player ORDER BY height DESC LIMIT 1	poker_player
+SELECT money_rank FROM poker_player ORDER BY height DESC LIMIT 1	poker_player
+SELECT AVG(poker_player.earnings) FROM poker_player WHERE poker_player.height > 200	poker_player
+SELECT AVG(poker_player.earnings) FROM poker_player WHERE poker_player.height > 200	poker_player
+SELECT name FROM poker_player ORDER BY earnings DESC	poker_player
+SELECT name FROM poker_player ORDER BY earnings DESC	poker_player
+SELECT nationality, COUNT(*) FROM people GROUP BY nationality	poker_player
+SELECT nationality, COUNT(*) FROM people GROUP BY nationality	poker_player
+SELECT nationality FROM people GROUP BY nationality ORDER BY COUNT(*) DESC LIMIT 1	poker_player
+SELECT nationality FROM people GROUP BY nationality ORDER BY COUNT(*) DESC LIMIT 1	poker_player
+SELECT T1.nationality FROM people AS T1 JOIN people AS T2 ON T1.nationality = T2.nationality GROUP BY T1.nationality HAVING COUNT(*) >= 2	poker_player
+SELECT nationality FROM people GROUP BY nationality HAVING COUNT(*) >= 2	poker_player
+SELECT name, birth_date FROM people ORDER BY name ASC	poker_player
+SELECT name, birth_date FROM people ORDER BY name ASC	poker_player
+SELECT name FROM people WHERE nationality != "Russia"	poker_player
+SELECT name FROM people WHERE country != 'Russia'	poker_player
+SELECT name FROM people EXCEPT SELECT name FROM poker_player	poker_player
+SELECT name FROM people WHERE name NOT IN (SELECT name FROM poker_player)	poker_player
+SELECT count(DISTINCT nationality) FROM people	poker_player
+SELECT count(DISTINCT nationality) FROM people	poker_player
+SELECT count(*) FROM AREA_CODE_STATE	voter_1
+SELECT contestant_number, contestant_name FROM CONTESTANTS ORDER BY contestant_name DESC	voter_1
+SELECT VOTE_ID, PHONE_NUMBER, STATE FROM VOTES	voter_1
+SELECT max(area_code) ,  min(area_code) FROM AREA_CODE_STATE	voter_1
+SELECT MAX(VOTEDATE) FROM VOTES WHERE STATE = 'CA'	voter_1
+SELECT name FROM CONTESTANTS WHERE name != 'Jessie Alloway'	voter_1
+SELECT DISTINCT state, created_at FROM VOTES	voter_1
+SELECT T1.CONTESTANT_NUMBER, T1.CONTESTANT_NAME FROM CONTESTANTS AS T1 INNER JOIN VOTES AS T2 ON T1.CONTESTANT_NUMBER = T2.CONTESTANT_NUMBER GROUP BY T1.CONTESTANT_NUMBER HAVING COUNT(*) >= 2	voter_1
+SELECT contestant_number, contestant_name FROM CONTESTANTS WHERE contestant_number = (SELECT contestant_number FROM VOTES GROUP BY contestant_number ORDER BY COUNT(*) ASC LIMIT 1)	voter_1
+SELECT COUNT(*) FROM VOTES WHERE state IN ('NY', 'CA');	voter_1
+SELECT COUNT(*) FROM CONTESTANTS WHERE contestant_id NOT IN (SELECT contestant_id FROM VOTES)	voter_1
+SELECT T1.area_code FROM AREA_CODE_STATE AS T1 JOIN VOTES AS T2 ON T1.area_code = T2.area_code GROUP BY T1.area_code ORDER BY COUNT(*) DESC LIMIT 1	voter_1
+SELECT T1.created, T1.state, T2.phone_number FROM VOTES AS T1 INNER JOIN CONTESTANTS AS T2 ON T1.contestant_id = T2.id WHERE T2.name = 'Tabatha Gehling'	voter_1
+SELECT DISTINCT T1.area_code FROM AREA_CODE_STATE AS T1 INNER JOIN VOTES AS T2 ON T1.state = T2.state WHERE T2.contestant_number = (SELECT contestant_number FROM CONTESTANTS WHERE name = 'Tabatha Gehling') INTERSECT SELECT DISTINCT T1.area_code FROM AREA_CODE_STATE AS T1 INNER JOIN VOTES AS T2 ON T1.state = T2.state WHERE T2.contestant_number = (SELECT contestant_number FROM CONTESTANTS WHERE name = 'Kelly Clauss')	voter_1
+SELECT name FROM CONTESTANTS WHERE name LIKE '%Al%'	voter_1
+SELECT name FROM country WHERE independence_year > 1950	world_1
+SELECT name FROM country WHERE founded > 1950	world_1
+SELECT COUNT(*) FROM country WHERE form_of_government = 'republic'	world_1
+SELECT COUNT(*) FROM country WHERE government = 'republic'	world_1
+SELECT SUM(surface_area) FROM country WHERE region = 'Caribbean'	world_1
+SELECT SUM(surface_area) FROM country WHERE continent = 'Caribbean'	world_1
+SELECT continent FROM country WHERE name = 'Anguilla'	world_1
+SELECT continent FROM country WHERE name = 'Anguilla'	world_1
+SELECT T2.region FROM city AS T1 INNER JOIN country AS T2 ON T1.country_id = T2.id WHERE T1.name = 'Kabul'	world_1
+SELECT T2.region FROM city AS T1 INNER JOIN country AS T2 ON T1.country_id = T2.id WHERE T1.name = 'Kabul'	world_1
+SELECT T2.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Code = 'AR' ORDER BY T2.Percentage DESC LIMIT 1	world_1
+SELECT T2.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T1.CountryName = 'Aruba'	world_1
+SELECT population, life_expectancy FROM country WHERE name = 'Brazil'	world_1
+SELECT population, life_expectancy FROM country WHERE name = 'Brazil'	world_1
+SELECT region, population FROM country WHERE name = 'Angola'	world_1
+SELECT region, population FROM country WHERE name = 'Angola'	world_1
+SELECT AVG(expected_life_expectancy) FROM country WHERE region = 'Central Africa'	world_1
+SELECT AVG(life_expectancy) FROM country WHERE continent = 'Central Africa'	world_1
+SELECT name FROM country WHERE continent = 'Asia' ORDER BY life_expectancy ASC LIMIT 1	world_1
+SELECT name FROM country WHERE continent = 'Asia' ORDER BY life_expectancy ASC LIMIT 1	world_1
+SELECT SUM(population) AS total_population, MAX(GNP) AS max_gnp FROM country WHERE continent = 'Asia'	world_1
+SELECT COUNT(*) AS num_people, MAX(gnp) AS largest_gnp FROM country WHERE continent = 'Asia'	world_1
+SELECT AVG(life_expectancy) FROM country WHERE continent = 'Africa' AND government_form = 'Republic'	world_1
+SELECT AVG(life_expectancy) FROM country WHERE continent = 'Africa' AND region = 'Republic'	world_1
+SELECT SUM(surface_area) FROM country WHERE continent IN ('Asia', 'Europe');	world_1
+SELECT SUM(surface_area) FROM country WHERE continent IN ('Asia', 'Europe');	world_1
+SELECT COUNT(*) FROM city WHERE district = 'Gelderland'	world_1
+SELECT SUM(population) FROM city WHERE district = 'Gelderland'	world_1
+SELECT AVG(GNP) ,  SUM(TotalPopulation) FROM country WHERE Government = 'US Territory'	world_1
+SELECT AVG(GNP) ,  SUM(TotalPopulation) FROM country WHERE Territory = 'US'	world_1
+SELECT count(DISTINCT language) FROM countrylanguage	world_1
+SELECT count(DISTINCT language) FROM countrylanguage	world_1
+SELECT count(DISTINCT government_type) FROM country WHERE continent = 'Africa'	world_1
+SELECT COUNT(DISTINCT government) FROM country WHERE continent = 'Africa'	world_1
+SELECT COUNT(DISTINCT T2.language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Aruba'	world_1
+SELECT COUNT(DISTINCT T2.language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Aruba'	world_1
+SELECT COUNT(DISTINCT T2.language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Afghanistan'	world_1
+SELECT COUNT(DISTINCT T2.language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.name = 'Afghanistan'	world_1
+SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY COUNT(*) DESC LIMIT 1	world_1
+SELECT T1.name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name ORDER BY COUNT(*) DESC LIMIT 1	world_1
+SELECT continent FROM countrylanguage GROUP BY continent ORDER BY COUNT(DISTINCT language) DESC LIMIT 1	world_1
+SELECT continent FROM countrylanguage GROUP BY continent ORDER BY COUNT(*) DESC LIMIT 1	world_1
+SELECT COUNT(DISTINCT T1.name) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT COUNT(DISTINCT T1.name) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Dutch'	world_1
+SELECT COUNT(DISTINCT T1.name) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT COUNT(DISTINCT T1.name) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Dutch'	world_1
+SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'	world_1
+SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'	world_1
+SELECT T1.Name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' INTERSECT SELECT T1.Name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'French'	world_1
+SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' INTERSECT SELECT T1.name FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'French'	world_1
+SELECT COUNT(DISTINCT T1.continent) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Chinese'	world_1
+SELECT COUNT(DISTINCT T1.continent) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Chinese'	world_1
+SELECT DISTINCT T1.region FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'English' OR T2.language = 'Dutch'	world_1
+SELECT DISTINCT T1.region FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language = 'Dutch' OR T2.language = 'English'	world_1
+SELECT Name FROM country WHERE Code IN (SELECT CountryCode FROM countrylanguage WHERE Language IN ('English', 'Dutch'))	world_1
+SELECT Name FROM countrylanguage WHERE Language IN ('English', 'Dutch')	world_1
+SELECT T2.language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent = 'Asia' ORDER BY T2.percentage DESC LIMIT 1	world_1
+SELECT T2.language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.continent = 'Asia' GROUP BY T2.language ORDER BY COUNT(*) DESC LIMIT 1	world_1
+SELECT T2.language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.republic = 1 GROUP BY T2.language HAVING COUNT(*) = 1	world_1
+SELECT T2.language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T1.government = 'republic' GROUP BY T2.language HAVING COUNT(T1.code) = 1	world_1
+SELECT T1.Name FROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' ORDER BY T1.Population DESC LIMIT 1	world_1
+SELECT T1.Name FROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode WHERE T2.Language = 'English' ORDER BY T1.Population DESC LIMIT 1	world_1
+SELECT name, population, (SurfaceArea / 1000000) * 70 AS expected_life_length FROM country WHERE continent = 'Asia' ORDER BY SurfaceArea DESC LIMIT 1	world_1
+SELECT Name, Population, LifeExpectancy FROM country WHERE Continent = 'Asia' ORDER BY Area DESC LIMIT 1	world_1
+SELECT AVG(T2.LifeExpectancy) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.IsOfficial != 'Yes'	world_1
+SELECT AVG(T2.LifeExpectancy) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English'	world_1
+SELECT SUM(T1.Population) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language != 'English'	world_1
+SELECT COUNT(*) FROM country WHERE CountryCode NOT IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')	world_1
+SELECT T2.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.HeadOfState = 'Beatrix'	world_1
+SELECT T2.Language FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.HeadOfState = 'Beatrix'	world_1
+SELECT COUNT(DISTINCT T2.OfficialLanguage) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.IndepYear < 1930	world_1
+SELECT COUNT(DISTINCT T2.Language) FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T1.Founded < 1930	world_1
+SELECT name FROM country WHERE surface_area > (SELECT MAX(surface_area) FROM country WHERE continent = 'Europe')	world_1
+SELECT name FROM country WHERE area > (SELECT MAX(area) FROM country WHERE continent = 'Europe')	world_1
+SELECT name FROM country WHERE continent = 'Africa' AND population < (SELECT MIN(population) FROM country WHERE continent = 'Asia')	world_1
+SELECT name FROM country WHERE continent = 'Africa' AND population < (SELECT MIN(population) FROM country WHERE continent = 'Asia')	world_1
+SELECT name FROM country WHERE continent = 'Asia' AND population > (SELECT MAX(population) FROM country WHERE continent = 'Africa')	world_1
+SELECT name FROM country WHERE continent = 'Asia' AND population > (SELECT MAX(population) FROM country WHERE continent = 'Africa')	world_1
+SELECT countrycode FROM countrylanguage WHERE language != 'English'	world_1
+SELECT countrycode FROM countrylanguage WHERE language != 'English'	world_1
+SELECT countrycode FROM countrylanguage WHERE language != 'English'	world_1
+SELECT countrycode FROM countrylanguage WHERE language != 'English'	world_1
+SELECT T1.code FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode WHERE T2.language != 'English' AND T1.governmentform != 'Republic'	world_1
+SELECT code FROM country WHERE code NOT IN (SELECT countrycode FROM countrylanguage WHERE language = 'English') AND governmenttype != 'Republic'	world_1
+SELECT T1.Name FROM city AS T1 INNER JOIN country AS T2 ON T1.CountryCode = T2.Code INNER JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T2.Name = 'Europe' AND T3.Language != 'English'	world_1
+SELECT T1.Name FROM city AS T1 INNER JOIN country AS T2 ON T1.CountryCode = T2.Code INNER JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T3.Language != 'English' AND T2.Continent = 'Europe'	world_1
+SELECT DISTINCT T1.Name FROM city AS T1 INNER JOIN country AS T2 ON T1.CountryCode = T2.Code INNER JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T3.Language = 'Chinese' AND T2.Region = 'Asia'	world_1
+SELECT DISTINCT T1.Name FROM city AS T1 INNER JOIN country AS T2 ON T1.CountryCode = T2.Code INNER JOIN countrylanguage AS T3 ON T2.Code = T3.CountryCode WHERE T2.Continent = 'Asia' AND T3.Language = 'Chinese'	world_1
+SELECT name, independence_year, surface_area FROM country ORDER BY population ASC LIMIT 1	world_1
+SELECT name, year_of_independence, surface_area FROM country ORDER BY population ASC LIMIT 1	world_1
+SELECT T1.population, T1.name, T1.leader FROM country AS T1 INNER JOIN country AS T2 ON T1.area < T2.area ORDER BY T2.area DESC LIMIT 1	world_1
+SELECT name, population, head_of_state FROM country ORDER BY area DESC LIMIT 1	world_1
+SELECT T1.name, COUNT(T2.countrycode) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING COUNT(T2.countrycode) >= 3	world_1
+SELECT T1.name, COUNT(T2.language) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.code = T2.countrycode GROUP BY T1.name HAVING COUNT(T2.language) > 2	world_1
+SELECT district, COUNT(*) FROM city WHERE population > (SELECT AVG(population) FROM city) GROUP BY district	world_1
+SELECT T1.district, COUNT(*) FROM city AS T1 JOIN (SELECT district, AVG(population) AS avg_pop FROM city GROUP BY district) AS T2 ON T1.district = T2.district WHERE T1.population > T2.avg_pop GROUP BY T1.district	world_1
+SELECT T1.form_name, SUM(T1.population) AS total_population FROM country AS T1 JOIN (     SELECT form_name, AVG(life_expectancy) AS avg_life_expectancy     FROM country     GROUP BY form_name     HAVING avg_life_expectancy > 72 ) AS T2 ON T1.form_name = T2.form_name	world_1
+SELECT government_form, SUM(population) FROM country WHERE government_form IN (SELECT government_form FROM country WHERE avg_life_expectancy > 72) GROUP BY government_form	world_1
+SELECT continent, AVG(life_expectancy) AS avg_life_expectancy, SUM(population) AS total_population FROM country GROUP BY continent HAVING AVG(life_expectancy) < 72	world_1
+SELECT continent, SUM(population) AS total_population, AVG(life_expectancy) AS average_life_expectancy FROM country WHERE continent NOT IN (     SELECT continent     FROM country     GROUP BY continent     HAVING AVG(life_expectancy) >= 72 ) GROUP BY continent	world_1
+SELECT name, area FROM country ORDER BY area DESC LIMIT 5	world_1
+SELECT name, surface_area FROM country ORDER BY surface_area DESC LIMIT 5	world_1
+SELECT name FROM country ORDER BY population DESC LIMIT 3	world_1
+SELECT name FROM country ORDER BY population DESC LIMIT 3	world_1
+SELECT name FROM country ORDER BY population LIMIT 3	world_1
+SELECT name FROM country ORDER BY population LIMIT 3	world_1
+SELECT count(*) FROM country WHERE continent = 'Asia'	world_1
+SELECT count(*) FROM country WHERE continent = 'Asia'	world_1
+SELECT name FROM country WHERE continent = 'Europe' AND population = 80000	world_1
+SELECT name FROM country WHERE continent = 'Europe' AND population = 80000	world_1
+SELECT SUM(population) AS total_population, AVG(area) AS average_area FROM country WHERE continent = 'North America' AND area > 3000	world_1
+SELECT SUM(population) ,  AVG(surface_area) FROM country WHERE continent = 'North America' AND surface_area > 3000	world_1
+SELECT name FROM city WHERE population BETWEEN 160000 AND 900000	world_1
+SELECT name FROM city WHERE population BETWEEN 160000 AND 900000	world_1
+SELECT language FROM countrylanguage GROUP BY language ORDER BY COUNT(*) DESC LIMIT 1	world_1
+SELECT language FROM countrylanguage GROUP BY language ORDER BY count(*) DESC LIMIT 1	world_1
+SELECT country, language, CAST(SUM(percent) AS REAL) / COUNT(*) AS percentage FROM countrylanguage GROUP BY country, language ORDER BY percentage DESC LIMIT 1	world_1
+SELECT countrycode, language FROM countrylanguage ORDER BY percent DESC LIMIT 1	world_1
+SELECT COUNT(*) FROM countrylanguage WHERE language = 'Spanish' ORDER BY percentage DESC LIMIT 1	world_1
+SELECT COUNT(*) FROM countrylanguage WHERE language = 'Spanish'	world_1
+SELECT countrycode FROM countrylanguage WHERE language = 'Spanish' ORDER BY percent DESC LIMIT 1	world_1
+SELECT countrycode FROM countrylanguage WHERE language = 'Spanish'	world_1
+SELECT count(*) FROM conductor	orchestra
+SELECT count(*) FROM conductor	orchestra
+SELECT name FROM conductor ORDER BY age ASC	orchestra
+SELECT name FROM conductor ORDER BY age	orchestra
+SELECT name FROM conductor WHERE nationality != "USA"	orchestra
+SELECT name FROM conductor WHERE nationality != "USA"	orchestra
+SELECT record_company FROM orchestra ORDER BY founded DESC	orchestra
+SELECT company FROM orchestra ORDER BY founded DESC	orchestra
+SELECT AVG(attendance) FROM show	orchestra
+SELECT avg(attendance) FROM show	orchestra
+SELECT max(share) ,  min(share) FROM performance WHERE type != "Live final"	orchestra
+SELECT max(shares), min(shares) FROM performance WHERE type != "Live final"	orchestra
+SELECT count(DISTINCT nationality) FROM conductor	orchestra
+SELECT count(DISTINCT nationality) FROM conductor	orchestra
+SELECT name FROM conductor ORDER BY years_of_work DESC	orchestra
+SELECT name FROM conductor ORDER BY years DESC	orchestra
+SELECT name FROM conductor ORDER BY years DESC LIMIT 1	orchestra
+SELECT name FROM conductor ORDER BY years DESC LIMIT 1	orchestra
+SELECT conductor.name, orchestra.name FROM conductor JOIN orchestra ON conductor.id = orchestra.conductor_id	orchestra
+SELECT conductor.name, orchestra.name FROM conductor JOIN orchestra ON conductor.id = orchestra.conductor_id	orchestra
+SELECT name FROM conductor WHERE conductor_id IN (SELECT conductor_id FROM orchestra GROUP BY conductor_id HAVING COUNT(*) > 1)	orchestra
+SELECT DISTINCT c.name FROM conductor c JOIN orchestra o ON c.id = o.conductor_id GROUP BY c.name HAVING COUNT(DISTINCT o.id) > 1	orchestra
+SELECT c.name FROM conductor c JOIN orchestra o ON c.id = o.conductor_id GROUP BY c.id ORDER BY COUNT(o.id) DESC LIMIT 1	orchestra
+SELECT c.name FROM conductor c JOIN orchestra o ON c.id = o.conductor_id GROUP BY c.id ORDER BY COUNT(o.id) DESC LIMIT 1	orchestra
+SELECT c.name FROM conductor c JOIN orchestra o ON c.id = o.conductor_id WHERE o.founded > 2008	orchestra
+SELECT c.name FROM conductor c JOIN orchestra o ON c.id = o.conductor_id WHERE o.founded > 2008	orchestra
+SELECT company, COUNT(*) FROM orchestra GROUP BY company	orchestra
+SELECT company, COUNT(*) FROM orchestra GROUP BY company	orchestra
+SELECT format FROM orchestra ORDER BY count ASC	orchestra
+SELECT major_record_format FROM orchestra GROUP BY major_record_format ORDER BY COUNT(*) DESC	orchestra
+SELECT record_company FROM orchestra GROUP BY record_company ORDER BY count(*) DESC LIMIT 1	orchestra
+SELECT record_company FROM orchestra GROUP BY record_company ORDER BY count(*) DESC LIMIT 1	orchestra
+SELECT name FROM orchestra WHERE name NOT IN (SELECT orchestra FROM performance)	orchestra
+SELECT orchestra_name FROM orchestra WHERE orchestra_name NOT IN (SELECT orchestra_name FROM performance)	orchestra
+SELECT DISTINCT company FROM orchestra WHERE founded < 2003 INTERSECT SELECT DISTINCT company FROM orchestra WHERE founded > 2003	orchestra
+SELECT DISTINCT record_company FROM orchestra WHERE founded < 2003 INTERSECT SELECT DISTINCT record_company FROM orchestra WHERE founded >= 2003	orchestra
+SELECT COUNT(*) FROM orchestra WHERE record_format IN ('CD', 'DVD');	orchestra
+SELECT COUNT(*) FROM orchestra WHERE record_format IN ('CD', 'DVD');	orchestra
+SELECT DISTINCT YEAR FROM orchestra WHERE orchestra_id IN (SELECT orchestra_id FROM performance GROUP BY orchestra_id HAVING COUNT(*) > 1)	orchestra
+SELECT T1.founding_year FROM orchestra AS T1 JOIN performance AS T2 ON T1.id = T2.orchestra_id GROUP BY T1.id HAVING COUNT(T2.id) > 1	orchestra
+SELECT count(*) FROM Highschooler	network_1
+SELECT count(*) FROM Highschooler	network_1
+SELECT name, grade FROM Highschooler	network_1
+SELECT name, grade FROM Highschooler	network_1
+SELECT grade FROM Highschooler	network_1
+SELECT grade FROM Highschooler	network_1
+SELECT grade FROM Highschooler WHERE name = 'Kyle'	network_1
+SELECT grade FROM Highschooler WHERE name = 'Kyle'	network_1
+SELECT name FROM Highschooler WHERE grade = 10	network_1
+SELECT name FROM Highschooler WHERE grade = 10	network_1
+SELECT ID FROM Highschooler WHERE Name = 'Kyle'	network_1
+SELECT id FROM Highschooler WHERE name = 'Kyle'	network_1
+SELECT count(*) FROM Highschooler WHERE grade IN (9, 10)	network_1
+SELECT count(*) FROM Highschooler WHERE grade IN (9, 10)	network_1
+SELECT grade, COUNT(*) FROM Highschooler GROUP BY grade	network_1
+SELECT grade, COUNT(*) FROM Highschooler GROUP BY grade	network_1
+SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1	network_1
+SELECT grade FROM Highschooler GROUP BY grade ORDER BY count(*) DESC LIMIT 1	network_1
+SELECT grade FROM Highschooler GROUP BY grade HAVING count(*) >= 4	network_1
+SELECT grade FROM Highschooler GROUP BY grade HAVING count(*) >= 4	network_1
+SELECT student_id, COUNT(*) FROM Friend GROUP BY student_id	network_1
+SELECT COUNT(*) FROM Friend	network_1
+SELECT Highschooler.name, COUNT(Friend.friend_id) FROM Highschooler JOIN Friend ON Highschooler.id = Friend.highschooler_id GROUP BY Highschooler.name	network_1
+SELECT Highschooler.name, COUNT(Friend.friend_id) FROM Highschooler JOIN Friend ON Highschooler.highschooler_id = Friend.highschooler_id GROUP BY Highschooler.name	network_1
+SELECT T2.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id GROUP BY T2.id ORDER BY COUNT(*) DESC LIMIT 1	network_1
+SELECT T2.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.id ORDER BY COUNT(*) DESC LIMIT 1	network_1
+SELECT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.id HAVING COUNT(*) >= 3	network_1
+SELECT T2.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.id HAVING COUNT(*) >= 3	network_1
+SELECT T1.name FROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id WHERE T2.name = 'Kyle'	network_1
+SELECT T1.name FROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id WHERE T2.name = 'Kyle'	network_1
+SELECT COUNT(*) FROM Friend WHERE Highschooler = 'Kyle'	network_1
+SELECT COUNT(T1.friend_id) FROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.highschooler_id = T2.highschooler_id WHERE T2.name = 'Kyle'	network_1
+SELECT id FROM Highschooler WHERE id NOT IN (SELECT friend_id FROM Friend)	network_1
+SELECT id FROM Highschooler WHERE id NOT IN (SELECT friend_id FROM Friend)	network_1
+SELECT name FROM Highschooler WHERE name NOT IN (SELECT friend FROM Friend)	network_1
+SELECT name FROM Highschooler WHERE name NOT IN (SELECT friend FROM Friend)	network_1
+SELECT DISTINCT T1.id FROM Friend AS T1 JOIN Likes AS T2 ON T1.id = T2.friend_id	network_1
+SELECT DISTINCT T1.id FROM Friend AS T1 JOIN Likes AS T2 ON T1.id = T2.friend_id	network_1
+SELECT T1.name FROM Friend AS T1 JOIN Likes AS T2 ON T1.id = T2.friend_id	network_1
+SELECT DISTINCT T1.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.highschooler_id JOIN Likes AS T3 ON T2.id = T3.friend_id	network_1
+SELECT student_id, COUNT(*) FROM Likes GROUP BY student_id	network_1
+SELECT student_id, COUNT(*) FROM Likes GROUP BY student_id	network_1
+SELECT H.name, COUNT(L.highschooler_id) AS likes_count FROM Highschooler H JOIN Likes L ON H.id = L.highschooler_id GROUP BY H.name	network_1
+SELECT H.name, COUNT(L.id) FROM Highschooler H JOIN Likes L ON H.id = L.highschooler_id GROUP BY H.name	network_1
+SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.id ORDER BY COUNT(*) DESC LIMIT 1	network_1
+SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.id ORDER BY COUNT(*) DESC LIMIT 1	network_1
+SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.name HAVING COUNT(*) >= 2	network_1
+SELECT T1.name FROM Highschooler AS T1 JOIN Likes AS T2 ON T1.id = T2.highschooler_id GROUP BY T1.name HAVING COUNT(*) >= 2	network_1
+SELECT T1.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id WHERE T1.grade > 5 AND T1.friend_count >= 2	network_1
+SELECT T2.name FROM Highschooler AS T1 JOIN Friend AS T2 ON T1.id = T2.highschooler_id WHERE T1.grade > 5 AND T2.friend_count >= 2	network_1
+SELECT COUNT(*) FROM Likes WHERE Highschooler = 'Kyle'	network_1
+SELECT COUNT(*) FROM Likes WHERE Highschooler = 'Kyle'	network_1
+SELECT AVG(T1.grade) FROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id	network_1
+SELECT AVG(T2.grade) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.highschooler_id = T2.id	network_1
+SELECT MIN(grade) FROM Highschooler WHERE student_id NOT IN (SELECT friend_id FROM Friend)	network_1
+SELECT MIN(grade) FROM Highschooler WHERE student_id NOT IN (SELECT friend_id FROM Friend)	network_1
+SELECT DISTINCT T1.state FROM Owners AS T1 JOIN Professionals AS T2 ON T1.state = T2.state	dog_kennels
+SELECT DISTINCT T1.state FROM Owners AS T1 JOIN Professionals AS T2 ON T1.state = T2.state	dog_kennels
+SELECT AVG(Dogs.age) FROM Dogs JOIN Treatments ON Dogs.id = Treatments.dog_id	dog_kennels
+SELECT AVG(Dogs.age) FROM Dogs JOIN Treatments ON Dogs.id = Treatments.dog_id	dog_kennels
+SELECT p.professional_id, p.last_name, p.cell_phone FROM Professionals p JOIN Treatments t ON p.professional_id = t.professional_id WHERE p.state = 'Indiana' OR COUNT(*) > 2	dog_kennels
+SELECT professional_id, last_name, cell_phone FROM Professionals WHERE state = 'Indiana' OR professional_id IN (SELECT professional_id FROM Treatments GROUP BY professional_id HAVING COUNT(*) > 2)	dog_kennels
+SELECT T1.name FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.id = T2.dog_id WHERE T2.cost <= 1000	dog_kennels
+SELECT D.name FROM Dogs D JOIN Treatments T ON D.id = T.dog_id WHERE T.amount > 1000	dog_kennels
+SELECT DISTINCT T1.first_name FROM Owners AS T1 EXCEPT SELECT DISTINCT T2.first_name FROM Dogs AS T2 INTERSECT SELECT DISTINCT T3.first_name FROM Professionals AS T3	dog_kennels
+SELECT DISTINCT T1.first_name FROM Owners AS T1 EXCEPT SELECT DISTINCT T2.first_name FROM Dogs AS T2	dog_kennels
+SELECT p.id, p.role, p.email FROM Professionals p WHERE p.id NOT IN (SELECT t.professional_id FROM Treatments t WHERE t.animal_type = 'dog')	dog_kennels
+SELECT p.id, p.role, p.email FROM Professionals p WHERE p.id NOT IN (SELECT t.professional_id FROM Treatments t WHERE t.animal_type = 'dog')	dog_kennels
+SELECT o.OwnerID, o.FirstName, o.LastName FROM Owners o JOIN Dogs d ON o.OwnerID = d.OwnerID GROUP BY o.OwnerID ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT o.OwnerID, o.FirstName, o.LastName FROM Owners o JOIN Dogs d ON o.OwnerID = d.OwnerID GROUP BY o.OwnerID ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT T1.id, T1.role, T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id GROUP BY T1.id HAVING COUNT(*) >= 2	dog_kennels
+SELECT T1.id, T1.role, T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id GROUP BY T1.id HAVING COUNT(T2.id) >= 2	dog_kennels
+SELECT T1.name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.id = T2.breed_id GROUP BY T1.name ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_id = T2.breed_id GROUP BY T1.breed_name ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT o.owner_id, o.last_name FROM Owners o JOIN Treatments t ON o.owner_id = t.owner_id GROUP BY o.owner_id ORDER BY SUM(t.price) DESC LIMIT 1	dog_kennels
+SELECT T1.owner_id, T2.last_name FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id INNER JOIN Treatments AS T3 ON T2.dog_id = T3.dog_id GROUP BY T1.owner_id ORDER BY SUM(T3.amount) DESC LIMIT 1	dog_kennels
+SELECT T1.Description FROM Treatment_Types AS T1 INNER JOIN Treatments AS T2 ON T1.Type_ID = T2.Type_ID ORDER BY T2.Total_Cost ASC LIMIT 1	dog_kennels
+SELECT T1.Description FROM Treatment_Types AS T1 INNER JOIN Treatments AS T2 ON T1.Type_ID = T2.Type_ID ORDER BY T2.Total_Cost ASC LIMIT 1	dog_kennels
+SELECT T1.owner_id, T1.zip_code FROM Owners AS T1 INNER JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id GROUP BY T1.owner_id ORDER BY SUM(T2.cost_of_treatment) DESC LIMIT 1	dog_kennels
+SELECT o.owner_id, o.zip_code FROM Owners o JOIN Treatments t ON o.owner_id = t.owner_id GROUP BY o.owner_id ORDER BY SUM(t.price) DESC LIMIT 1	dog_kennels
+SELECT T1.professional_id, T1.cell_phone FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING COUNT(DISTINCT T2.treatment_type) >= 2	dog_kennels
+SELECT T1.id, T1.cell_phone FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id GROUP BY T1.id HAVING COUNT(DISTINCT T2.type) >= 2	dog_kennels
+SELECT T1.first_name, T1.last_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id WHERE T2.cost < (SELECT AVG(cost) FROM Treatments)	dog_kennels
+SELECT T1.first_name, T1.last_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id WHERE T2.cost < (SELECT AVG(cost) FROM Treatments)	dog_kennels
+SELECT T2.date, T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.professional_id	dog_kennels
+SELECT T2.date, T1.first_name FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.id = T2.operating_professional_id	dog_kennels
+SELECT T1.cost, T2.description FROM Treatments AS T1 INNER JOIN Treatment_Types AS T2 ON T1.treatment_type_id = T2.id	dog_kennels
+SELECT T1.cost, T2.treatment_type_description FROM Treatment_Types AS T1 JOIN Treatments AS T2 ON T1.treatment_type_id = T2.treatment_type_id	dog_kennels
+SELECT o.first_name, o.last_name, d.size_code FROM Owners o JOIN Dogs d ON o.owner_id = d.owner_id	dog_kennels
+SELECT Owners.first_name, Owners.last_name, Dogs.size FROM Owners JOIN Dogs ON Owners.id = Dogs.owner_id	dog_kennels
+SELECT Owners.FirstName, Dogs.Name FROM Owners JOIN Dogs ON Owners.OwnerID = Dogs.OwnerID	dog_kennels
+SELECT Owners.first_name, Dogs.name FROM Owners JOIN Dogs ON Owners.id = Dogs.owner_id	dog_kennels
+SELECT D.name, T.date FROM Dogs D JOIN Treatments T ON D.breed_code = T.breed_code ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT D.dog_id, D.dog_name, T.treatment_date FROM Dogs D JOIN Treatments T ON D.dog_id = T.dog_id GROUP BY D.dog_id, D.dog_name ORDER BY COUNT(*) DESC LIMIT 1	dog_kennels
+SELECT Owners.first_name, Dogs.name FROM Owners JOIN Dogs ON Owners.id = Dogs.owner_id WHERE Owners.address LIKE '%Virginia%'	dog_kennels
+SELECT o.first_name, d.name FROM Owners o JOIN Dogs d ON o.id = d.owner_id WHERE o.address LIKE '%Virginia%'	dog_kennels
+SELECT T1.arriving_date, T1.departing_date FROM Dogs AS T1 INNER JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id	dog_kennels
+SELECT T1.arriving_date, T2.departing_date FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id	dog_kennels
+SELECT T2.lastname FROM Dogs AS T1 INNER JOIN Owners AS T2 ON T1.owner_id = T2.id ORDER BY T1.age ASC LIMIT 1	dog_kennels
+SELECT T2.last_name FROM Dogs AS T1 INNER JOIN Owners AS T2 ON T1.owner_id = T2.id ORDER BY T1.age ASC LIMIT 1	dog_kennels
+SELECT email FROM Professionals WHERE state = 'Hawaii' OR state = 'Wisconsin'	dog_kennels
+SELECT email FROM Professionals WHERE state = 'Hawaii' OR state = 'Wisconsin'	dog_kennels
+SELECT ArrivalDate, DepartureDate FROM Dogs	dog_kennels
+SELECT ArrivalDate, DepartureDate FROM Dogs	dog_kennels
+SELECT COUNT(*) FROM Treatments	dog_kennels
+SELECT COUNT(*) FROM Treatments	dog_kennels
+SELECT COUNT(DISTINCT T1.professional_id) FROM treatments AS T1 INNER JOIN dogs AS T2 ON T1.dog_id = T2.dog_id	dog_kennels
+SELECT COUNT(DISTINCT professional_id) FROM Treatments WHERE treatment_type = 'dog'	dog_kennels
+SELECT role, street, city, state FROM Professionals WHERE city LIKE '%West%'	dog_kennels
+SELECT role, street, city, state FROM Professionals WHERE city LIKE '%West%'	dog_kennels
+SELECT T1.first_name, T1.last_name, T1.email FROM Owners AS T1 INNER JOIN Addresses AS T2 ON T1.address_id = T2.id WHERE T2.state LIKE '%North%'	dog_kennels
+SELECT first_name, last_name, email FROM Owners WHERE state LIKE '%North%'	dog_kennels
+SELECT COUNT(*) FROM Dogs WHERE age < (SELECT AVG(age) FROM Dogs)	dog_kennels
+SELECT COUNT(*) FROM Dogs WHERE age < (SELECT AVG(age) FROM Dogs)	dog_kennels
+SELECT MAX(cost) FROM Treatments	dog_kennels
+SELECT cost FROM Treatments ORDER BY date DESC LIMIT 1	dog_kennels
+SELECT COUNT(*) FROM Dogs WHERE DogID NOT IN (SELECT DogID FROM Treatments)	dog_kennels
+SELECT COUNT(DISTINCT DogID) FROM Treatments	dog_kennels
+SELECT COUNT(*) FROM Owners WHERE OwnerID NOT IN (SELECT OwnerID FROM Dogs)	dog_kennels
+SELECT COUNT(*) FROM Owners WHERE OwnerID NOT IN (SELECT OwnerID FROM Dogs)	dog_kennels
+SELECT COUNT(*) FROM Professionals WHERE ProfessionalID NOT IN (SELECT ProfessionalID FROM Treatments WHERE TreatmentType = 'Dog')	dog_kennels
+SELECT COUNT(*) FROM Professionals WHERE ProfessionalID NOT IN (SELECT ProfessionalID FROM Treatments WHERE TreatmentType = 'Dog')	dog_kennels
+SELECT name, age, weight FROM Dogs WHERE abandoned = 1	dog_kennels
+SELECT name, age, weight FROM Dogs WHERE abandoned = 1	dog_kennels
+SELECT AVG(Age) FROM Dogs	dog_kennels
+SELECT AVG(Age) FROM Dogs	dog_kennels
+SELECT MAX(age) FROM Dogs	dog_kennels
+SELECT MAX(age) FROM Dogs	dog_kennels
+SELECT ChargeType, SUM(Amount) FROM Charges GROUP BY ChargeType	dog_kennels
+SELECT charge_type, amount FROM Charges	dog_kennels
+SELECT MAX(amount) FROM Charges	dog_kennels
+SELECT MAX(amount) FROM Charges	dog_kennels
+SELECT email, cell_phone, home_phone FROM Professionals	dog_kennels
+SELECT email, cell_phone, home_phone FROM Professionals	dog_kennels
+SELECT DISTINCT breed_type, size_type FROM Dogs	dog_kennels
+SELECT DISTINCT breed_type, size_type FROM Dogs	dog_kennels
+SELECT T1.first_name, T2.description FROM Professionals AS T1 INNER JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id	dog_kennels
+SELECT T1.first_name, T2.description FROM Professionals AS T1 INNER JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id	dog_kennels
+SELECT count(*) FROM singer	singer
+SELECT count(*) FROM singer	singer
+SELECT name FROM singer ORDER BY net_worth ASC	singer
+SELECT name FROM singer ORDER BY net_worth ASC	singer
+SELECT birth_year, citizenship FROM singer	singer
+SELECT birth_year, citizenship FROM singer	singer
+SELECT name FROM singer WHERE citizenship != "France"	singer
+SELECT name FROM singer WHERE nationality != 'French'	singer
+SELECT name FROM singer WHERE birth_year IN (1948, 1949)	singer
+SELECT name FROM singer WHERE birth_year IN (1948, 1949)	singer
+SELECT name FROM singer ORDER BY net_worth DESC LIMIT 1	singer
+SELECT name FROM singer ORDER BY worth DESC LIMIT 1	singer
+SELECT citizenship, COUNT(*) FROM singer GROUP BY citizenship	singer
+SELECT citizenship, COUNT(*) FROM singer GROUP BY citizenship	singer
+SELECT citizenship FROM singer GROUP BY citizenship ORDER BY COUNT(*) DESC LIMIT 1	singer
+SELECT citizenship FROM singer GROUP BY citizenship ORDER BY COUNT(*) DESC LIMIT 1	singer
+SELECT citizenship, MAX(net_worth) FROM singer GROUP BY citizenship	singer
+SELECT citizenship, MAX(net_worth) FROM singer GROUP BY citizenship	singer
+SELECT T2.title, T1.name FROM singer AS T1 JOIN song AS T2 ON T1.id = T2.singer_id	singer
+SELECT song.title, singer.name FROM singer JOIN song ON singer.id = song.singer_id	singer
+SELECT DISTINCT singer.name FROM singer JOIN song ON singer.id = song.singer_id WHERE song.sales > 300000	singer
+SELECT DISTINCT singer_name FROM singer WHERE singer_id IN (SELECT singer_id FROM song WHERE sales > 300000)	singer
+SELECT singer.name FROM singer JOIN song ON singer.id = song.singer_id GROUP BY singer.name HAVING COUNT(*) > 1	singer
+SELECT name FROM singer WHERE name IN (SELECT singer_id FROM song GROUP BY singer_id HAVING COUNT(*) > 1)	singer
+SELECT singer.name, SUM(song.sales) FROM singer JOIN song ON singer.id = song.singer_id GROUP BY singer.name	singer
+SELECT singer.name, SUM(song.sales) FROM singer JOIN song ON singer.id = song.singer_id GROUP BY singer.name	singer
+SELECT name FROM singer WHERE name NOT IN (SELECT singer FROM song)	singer
+SELECT sname FROM singer WHERE sname NOT IN (SELECT sname FROM song)	singer
+SELECT citizenship FROM singer WHERE birth_year BETWEEN 1945 AND 1955	singer
+SELECT citizenship FROM singer WHERE birth_year BETWEEN 1945 AND 1955 GROUP BY citizenship HAVING COUNT(*) > 1	singer
+SELECT count(*) FROM Other_Available_Features	real_estate_properties
+SELECT T2.Feature_Type_Name FROM Other_Available_Features AS T1 INNER JOIN Ref_Feature_Types AS T2 ON T1.Feature_Type_ID = T2.Feature_Type_ID WHERE T1.Feature_Name = 'AirCon'	real_estate_properties
+SELECT T2.Property_Type_Description FROM Properties AS T1 INNER JOIN Ref_Property_Types AS T2 ON T1.Property_Type_Code = T2.Property_Type_Code	real_estate_properties
+SELECT name FROM properties WHERE type IN ('house', 'apartment') AND rooms > 1	real_estate_properties

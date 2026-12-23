@@ -1,0 +1,12 @@
+{
+  "llama3_2_3b": {
+    "k32": {
+      "n": 767,
+      "correct": 196,
+      "ex_pct": 25.554106910039113,
+      "mean_columns": 29.45762711864407,
+      "mean_distractors": 24.529335071707955,
+      "gold_recall_pct": 93.75
+    }
+  }
+}

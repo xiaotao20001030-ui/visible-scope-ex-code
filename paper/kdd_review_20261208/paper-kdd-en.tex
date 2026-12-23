@@ -1,0 +1,442 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+\graphicspath{{../kdd_review_20261206/}}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[KDD '27]{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}{August 1--5, 2027}{San Jose, CA, USA}
+\setlength{\emergencystretch}{2em}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcitestyle{numbers,sort&compress}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Asymmetric Error Costs in Budgeted Schema Selection for Small Text-to-SQL Models}}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\ex}{\mathrm{EX}}
+\begin{document}
+
+\title[Asymmetric Error Costs in Budgeted Schema Selection]{Asymmetric Error Costs in Budgeted Schema Selection for Small Text-to-SQL Models}
+\author{Anonymous Author(s)}
+
+\begin{abstract}
+Schema selection for small Text-to-SQL models must balance two errors under a context budget: omitting reference columns and exposing distracting ones. We study their execution costs through paired interventions on the public development sets of BIRD and Spider. On 761 BIRD questions with the same realized interventions, five randomly sampled non-reference columns cost substantially less than removing one reference column. Replacing the random columns with five highly ranked non-reference columns narrows this margin by 4.20, 3.15, and 6.96 percentage points across three generators from two model families. Both Spider scorers reproduce the random-addition versus deletion ordering. The result has a practical boundary: on 548 BIRD questions using frozen GRAST selections, random and highly ranked replacements of the same reference column at fixed budget have estimated differences of 0.00 and 0.18 points for two generators, with intervals covering zero. A read-only audit of physical column accesses shows that ordinary execution accuracy credits some predictions that use hidden columns. Requiring visible-scope compliance makes deletion more costly in the observed outputs. The results identify when distractor source changes an evaluation and motivate reporting the source, realized dose, and schema visibility alongside execution accuracy.
+
+\end{abstract}
+
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Information systems~Information retrieval}
+\keywords{Text-to-SQL, schema linking, context budgets, execution accuracy, empirical evaluation}
+\maketitle
+
+\section{Introduction}
+A small Text-to-SQL generator operating on a large database receives only a fraction of the available schema. A retriever must decide which columns to show. Column recall measures coverage of the reference query, and precision measures the number of extra columns. Neither quantity specifies the execution cost of an error. Missing even one relevant column can remove evidence about an aggregation, a filter, or a join. An extra column can be harmless or can resemble exactly the field required by the question.
+
+Consider item 342 in BIRD. When a Coder prompt contains five randomly selected extra columns, the generated query selects the cards with the maximum converted mana cost. When the same prompt budget includes \texttt{faceConvertedManaCost} among five high-ranked alternatives, the generated query compares two cost fields on each row. This produces a different answer despite an input-length difference of one token. To interpret an evaluation that only adds random fields, we need to know how often that control misses the execution cost of columns a retriever is likely to expose.
+
+We use paired interventions on BIRD~\cite{r2} and Spider~\cite{r1} with frozen prompts and decoding settings. Starting from the columns that a reference SQL query accesses, we compare realized additions and omissions on the same questions. We then vary the distractor source from uniform sampling to retrieval-ranked alternatives. We also use the schema returned by a frozen GRAST ranker as a starting point for same-table, fixed-budget swaps. Finally, we separate answer agreement from query access within the shown schema. This separates the evidence for reference-complete prompts from the evidence available in a realistic retrieval setting.
+
+\begin{enumerate}
+    \item \textbf{RQ1. How do distractor source and omission affect execution?} We quantify the three paired differences on a common sample across three small generators. Spider and input-length restrictions assess the robustness of the comparisons (Section~\ref{sec:rq1}).
+    \item \textbf{RQ2. What changes under an actual fixed retrieval budget?} We report budgets chosen on a separate development partition and compare matched single-column substitutions in retrieved schemas (Section~\ref{sec:rq2}).
+    \item \textbf{RQ3. What does ordinary execution accuracy credit?} We audit stored predictions for hidden physical accesses, quantify order sensitivity, and use frozen retry strategies as a short control (Section~\ref{sec:rq3}).
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Text-to-SQL and schema linking.}
+IRNet decomposes semantic parsing with an intermediate representation~\cite{r3}. RAT-SQL models relations among utterance tokens and schema elements~\cite{r4}, BRIDGE adds tagged schema and values~\cite{r5}, and RESDSQL separates schema linking from skeleton parsing~\cite{r7}. PICARD uses incremental parsing to constrain generation~\cite{r6}. DIN-SQL decomposes generation and uses self-correction~\cite{r8}. LinkAlign, SchemaGraphSQL, LitE-SQL and DCG-SQL address large or difficult schemas with ranking, structural connections or execution feedback~\cite{r11,r12,r13,r22}.
+
+\paragraph{Retention and pruning.}
+Prior work shows that schema linking choices are consequential~\cite{r16}. Maamari et al. examine cases where strong generators tolerate full schemas~\cite{r9}. Katsogiannis-Meimarakis et al. compare linking strategies and demonstrate that a minimal oracle schema need not maximize execution accuracy~\cite{r10}. KaSLA optimizes selection under a redundancy allowance~\cite{r17}. DSR-SQL studies complete and pruned representations and model sensitivity to their ordering~\cite{r18}, and AutoLink expands schemas through iterative exploration~\cite{r19}. AST-based pruning and confusion-aware noise sampling further motivate the comparison of distractor sources~\cite{r20,r21}. Our distinction is a directly paired empirical estimate of how a fixed-dose change in distractor source changes the gap between addition and deletion for small generators.
+
+\paragraph{Evaluation.}
+Execution scoring admits syntactically different queries with equivalent results, and structural audits can reveal differences that an execution score obscures~\cite{r14}. NL2SQL-BUGs categorizes semantic errors in generated SQL~\cite{r23}, and ErrorLLM uses explicit error detection to guide refinement~\cite{r24}. We audit a separate property: whether an execution-correct prediction depends on database fields outside the supplied prompt. We report that property alongside the ordinary scores used for our primary comparisons.
+
+\section{Experimental Design}
+\label{sec:design}
+\subsection{Data, models, and selection budgets}
+BIRD dev contains 1,534 questions across 11 SQLite databases. A fixed split stratified by database and difficulty gives two partitions of 767 questions each. We use A to select the column budget and pruning configurations and B to report their frozen results. The GRAST checkpoint had previously been selected using BIRD dev, so this split isolates the selections made in this study and does not provide an independent test of retriever development. The controlled doses use all of BIRD dev, and the hard-distractor experiments use B. Spider dev contains 1,034 questions across 20 databases. Its intervention protocol was fixed before viewing its results. BIRD withholds its test data~\cite{r2}. We use its full public development set in the dose analysis and report the prespecified reporting partition for paired and budgeted analyses. The Spider evaluation also uses its public development set.
+
+The generators are Qwen3-0.6B, Qwen2.5-Coder-1.5B-Instruct, and Llama-3.2-3B-Instruct. We run the models locally with vLLM, FP16, greedy decoding, a fixed seed, and an output cap of 1,024 tokens. Thinking is disabled where applicable. We use the same prompt construction and extraction rules for the controlled conditions. Llama runs the BIRD oracle, random $+5$, drop-one and budget-curve conditions, plus the exact-dose hard $+5$ follow-up. Spider, the extended dose sweep and the remaining analyses use the two Qwen models.
+
+\subsection{Oracle interventions}
+\label{sec:dose}
+We compile each reference query in read-only SQLite and log physical column accesses with the authorizer. This accounts for aliases, subqueries and same-named columns. The oracle prompt includes the accessed columns and represents required source tables without explicit column reads. A reference column is operationally defined by the given SQL and need not be logically necessary for every equivalent query. Reference information is used only for experimental construction, evaluation and offline grouping.
+
+The random additions request nested doses of 5, 10, 20 and 50 same-database non-reference columns. Deletion requests remove 1, 2 or 4 reference columns from a fixed ordering. When fewer columns are available, we log the realized dose and retain the example in full-set summaries. The oracle variants share the same column ordering rule, question text, supplied evidence, database and generation settings. The interventions fix the number of columns added or removed where feasible. Serialized prompt lengths can differ.
+
+Hard distractors are the highest GRAST-ranked non-reference columns, added to a schema that retains all oracle columns. The broader dose sweep includes low-ranked columns and random columns from the tables accessed by the reference query. The main comparison uses the intersection where both addition conditions realize exactly five columns and the deletion realizes exactly one. This yields the same 761 questions for all three generators across all 11 BIRD databases.
+
+\subsection{Scoring and inference}
+Our primary outcome is ordinary execution accuracy (EX). It credits a candidate whenever its answers match the reference under the benchmark scorer. BIRD uses read-only SQLite and the evaluation's result-set comparison. Empty, failed or timed-out predictions count as incorrect. The execution timeout is 30 seconds. For Spider we additionally use the original scorer's SQL parsing and SELECT-column correspondence at commit \texttt{b7b5b8c}~\cite{r15}, with read-only connection and handling of invalid text bytes.
+
+A secondary outcome, \emph{visible-scope EX}, also requires the archived prediction to compile under a read-only SQLite authorizer and to reference only physical columns and tables shown in its own input. Explicit table-only schema lines count as shown members of the prompt. The audit compiles ordinary-correct SQL without executing its query plan and retains the original ordinary EX label. Visible-scope EX therefore measures compliance among stored predictions. A generator operating with a restricted decoder or database would require a distinct experiment.
+
+We report execution differences in percentage points. For conditions $a,b$ on the same questions, the paired effect is
+\[
+\widehat{\Delta}_{a,b}=\frac{100}{n}\sum_{i=1}^n (Y_{i,a}-Y_{i,b}).
+\]
+For the main comparison, a 95\% percentile interval is computed from 10,000 database-cluster bootstrap draws with seed 20261206. Each draw samples 11 databases with replacement and includes all their questions for each condition. The statistic is recomputed with that draw's question count. This preserves the paired outcomes within each database and weights questions equally in the reported point estimate.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figure-main.png}
+\caption{Exact-dose comparison of three generators on the same 761 BIRD B questions. Panel A shows ordinary EX. Panel B shows paired differences with 95\% database-cluster intervals. Hard distractors are highly ranked GRAST non-reference columns.}
+\Description{For each of the three generators, adding five random columns gives the highest ordinary execution accuracy, followed by adding five highly ranked columns and removing one reference column. The database-cluster intervals for all three paired contrasts exclude zero in each model.}
+\label{fig:main}
+\end{figure*}
+
+\section{RQ1. Costs of Omission and Distraction}
+\label{sec:rq1}
+\subsection{Hard distractors narrow the asymmetry}
+Figure~\ref{fig:main} shows all three conditions on the common exact-dose questions for the three generators. For Qwen3-0.6B, random addition, hard addition and single-column deletion yield 18.40\%, 14.19\% and 10.78\% EX. The corresponding Qwen2.5-Coder results are 33.38\%, 30.22\% and 26.54\%. Holding the added column count at five, random addition outperforms hard addition by $4.20\pp$ (95\% CI $[1.34,7.12]$) and $3.15\pp$ ($[0.44,5.84]$). Llama-3.2-3B shows a corresponding difference of $6.96\pp$ ($[4.12,9.36]$). Across the three generators, random distractors understate the cost of the high-ranked distractor construction used in this evaluation.
+
+Hard addition still outperforms deletion by $3.42\pp$ ($[0.89,6.01]$) and $3.68\pp$ ($[0.26,7.34]$). With random addition, the corresponding advantages are $7.62\pp$ ($[4.07,10.92]$) and $6.83\pp$ ($[2.45,11.42]$). These estimates compare the same questions under all three conditions. For Llama, hard addition exceeds deletion by $5.65\pp$ ($[1.15,9.80]$), and random addition exceeds deletion by $12.61\pp$ ($[7.01,17.06]$). The weakest interval among the Qwen contrasts lies close to zero. A further distinction emerges when scoring requires visible access (Section~\ref{sec:rq3}).
+
+\paragraph{Prompt-length sensitivity.} For both tokenizers, the reconstructed hard prompts are 1.10 tokens longer on average, and the median absolute difference is 3 tokens. Restricting the two addition prompts to within 10 tokens retains 715/761 questions and all 11 databases. The random-minus-hard EX differences remain 4.34 [1.22, 7.56] and 3.22 [0.26, 6.23] percentage points for Qwen3 and Coder, respectively. The exact-length subset has 85 questions and wider intervals that include zero. Appendix Table~\ref{tab:length-audit} reports all thresholds. In the 715-question subset, Qwen3 has 50 random-only and 19 hard-only correct answers. Coder has 69 and 46, respectively.
+
+\paragraph{What changes in matched-length outputs.}
+In BIRD item 342 (Coder, 149 versus 150 tokens), the random prediction selects card names at the maximum converted mana cost. Hard addition exposes \texttt{faceConvertedManaCost}, and the generated query compares the two costs column by column. In item 724 (Qwen3, 216 tokens in both prompts), the random prompt yields predicates on the name field, while the hard prompt yields the correct eye- and hair-colour lookups using columns common to both prompts. Appendix~\ref{sec:paired-cases} gives two more flips and read-only replay details.
+
+\subsection{Dose, table visibility, and model family}
+On the full BIRD dev set, random addition of five columns drops EX by 1.69 and 6.58 points from the respective Qwen oracle baselines. Removing one reference column drops it by 9.19 and 13.49 points. Larger doses move both arms further below oracle, but the requested and actual doses diverge at the high end. In particular, 575 questions cannot receive all 50 additional columns and 337 cannot supply four reference columns for deletion. Appendix~\ref{app:dose} reports realized doses and the broader hard-distractor sweep.
+
+In 24 questions, dropping a single column makes its source table entirely absent from the prompt. We exclude those questions and require an exact five-column addition, retaining 1,497 questions. The advantages of random addition over deletion remain $7.55\pp$ (clustered CI $[3.90,10.65]$) and $6.68\pp$ ($[2.77,10.47]$). This rules out the complete disappearance of a table as the sole explanation for the full-set comparison.
+
+For Llama-3.2-3B on the full BIRD dev set, EX is 33.90\% under oracle, 31.36\% under random addition and 19.62\% under deletion. The paired random-addition advantage is $11.73\pp$ (clustered CI $[6.04,16.42]$). It stays $11.83\pp$ among the 1,521 questions with exactly five additions. On the Figure~\ref{fig:main} cohort, the hard condition has EX of 26.41\%, compared with 33.38\% and 20.76\% under random addition and deletion. Re-execution reproduced the archived Llama control labels on every paired question.
+
+\subsection{Independent Spider replication}
+We reuse the controlled intervention construction on public Spider dev with the same two Qwen generators. To compare realized doses directly, we require five available distractors and a reference column that can be removed, retaining 958 questions. Both scorers reproduce the sign of the random-addition advantage (Table~\ref{tab:spider}). The full-set sign agrees as well. Under oracle, the two scoring protocols disagree on 115 and 180 questions for the respective models. We therefore interpret paired effects within each scorer.
+
+\begin{table}[t]
+\caption{Spider exact-dose replication, 958 questions per model. Differences compare random $+5$ against drop one. Intervals resample databases.}
+\label{tab:spider}
+\centering
+\begin{tabular}{llrr}
+\toprule
+Scorer & Generator & EX difference & 95\% CI \\
+\midrule
+SQLite & Qwen3 & 21.50 & [17.17, 26.39] \\
+SQLite & Coder & 23.07 & [18.07, 28.44] \\
+Original & Qwen3 & 17.12 & [13.07, 21.67] \\
+Original & Coder & 13.67 & [7.72, 20.23] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{RQ2. Retrieved Schemas at Fixed Budget}
+\label{sec:rq2}
+\subsection{A frozen ranking yields model-specific budgets}
+We retain the first $K$ columns in a frozen GRAST ranking for $K\in\{8,16,24,32,48,64\}$. We select $K$ on BIRD A by EX, breaking ties toward the smaller value, then evaluate the chosen setting on B. The selected values are 8 for Qwen3, 16 for Coder, and 32 for Llama. On A, recall rises from 72.10\% at $K=8$ to 99.14\% at $K=64$, whereas EX does not increase monotonically for any of the three models. Table~\ref{tab:budget} reports the frozen choices. The result connects the oracle evidence to an actual retriever: a larger column budget changes both coverage and the distractor pool, and these changes interact with the generator.
+
+\begin{table}[t]
+\caption{Budget selected on BIRD A and evaluated on B.}
+\label{tab:budget}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Generator & Selected $K$ & B EX (\%) & B recall (\%) \\
+\midrule
+Qwen3-0.6B & 8 & 12.39 & 72.45 \\
+Qwen2.5-Coder-1.5B & 16 & 23.73 & 84.67 \\
+Llama-3.2-3B & 32 & 25.55 & 93.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Single-column swaps on retrieved schemas}
+\label{sec:fixed-swap}
+To test whether the distractor-source gap extends to an actual retrieved schema, we start from the frozen GRAST selections for Qwen3 ($K=8$) and Coder ($K=16$). In each question we choose the lowest-ranked visible reference column with at least two eligible alternatives in its table. We replace that reference column in the same prompt position with either the highest-ranked or a randomly selected different non-reference column from the same table. Both alternatives come from outside the retrieved schema. The intervention retains $K$ columns, all table names, and the other column positions. Reference annotations are used offline for construction. We reuse the original baseline predictions and rescore all arms in the same read-only SQLite environment.
+
+Both generators share 553 eligible BIRD B questions. We report 548 questions across ten databases where the maximum gap between the original and two swap prompt lengths is at most ten tokens for both models. We use 10,000 database-cluster draws for paired intervals. As shown in Table~\ref{tab:fixed-swap}, both swaps reduce ordinary EX relative to the original schema. The random-minus-hard differences are $0.00$ and $+0.18$ percentage points, with intervals covering zero. Random and hard swaps have eight unique successes each for Qwen3, and 12 and 11 for Coder. When correctness additionally requires all physical column and table-only reads to be supported by the prompt, the differences are $-0.91$ ($[-1.84,0.00]$) and $+0.36$ ($[-0.30,1.16]$) points. Including all 553 eligible questions yields the same qualitative pattern.
+
+\begin{table}[t]
+\caption{One-slot swaps on retrieved schemas. EX rates are percentages. The last column gives random minus hard in percentage points and its 95\% interval.}
+\label{tab:fixed-swap}
+\centering
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Original & Random & Hard & Difference [95\% CI] \\
+\midrule
+Qwen3 & 10.22 & 6.39 & 6.39 & $0.00$ [$-1.42$, $1.43$] \\
+Coder & 20.44 & 13.32 & 13.14 & $+0.18$ [$-1.17$, $1.40$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fixed-budget swaps jointly remove a reference column and add one non-reference column to a retrieved schema. The oracle comparison adds five columns and retains all reference columns. Accordingly, the two experiments characterize distinct settings. The observed difference between the two substitutions is small under the tested budgets. It bounds the evidence for extending the oracle distractor-source effect to retrieved contexts.
+
+\subsection{Column-order sensitivity and bounded interventions}
+We permute the order of existing column rows while holding the set, descriptions, question and evidence fixed. Across five fixed BIRD permutations, the average change from the original order is $-0.04\pp$ for Qwen3 and $-0.50\pp$ for Coder. Their database-clustered confidence intervals cover zero. Individual permutations nonetheless flip 106--115 and 187--204 question outcomes, respectively. Spider repeats the oracle, random $+5$ and drop-one conditions over three orders, yielding seed standard deviations from 0.15 to 0.90 points across scorers and conditions.
+
+The E3 column exchange and delete-only pruning interventions test whether local changes translate into execution gains. E3 is compared against the matched GRAST@256 baseline after both arms are rerun with vLLM 0.10.2 and the same decoding setup. Pruning removes at most one column per question and protects keys and sole visible columns within a table. Pruning rules are selected on A. The complete intervals for both interventions in both models lie within the prespecified order-based margins of $\pm1.50\pp$ and $\pm2.22\pp$ (Appendix~\ref{app:negative}). We interpret this as a bounded effect at the study's resolution. Bidirectional per-question flips are observable even when the set of reference columns is preserved.
+
+\section{RQ3. Beyond Ordinary Execution Accuracy}
+\label{sec:rq3}
+\subsection{The visibility gap in stored SQL}
+Ordinary BIRD EX runs SQL against the original database, so hidden columns remain physically accessible. On the 761 paired questions, requiring visible-scope compliance reduces the number of correct drop-one predictions from $82$, $202$, and $158$ to $22$, $25$, and $29$ for Qwen3, Coder, and Llama. Hard addition still exceeds deletion under the secondary metric for all three models. Random-minus-hard differences under visible-scope EX are $4.07\pp$ ($[1.31,6.92]$), $1.97\pp$ ($[-0.75,4.79]$), and $6.57\pp$ ($[3.92,8.84]$). The interval for Coder covers zero, even though its ordinary EX interval is above zero. Appendix~\ref{app:visible} reports counts and all paired intervals.
+
+A separate finite search investigates whether another correct query can avoid the hidden reference column. It covers 194 model--question pairs (166 distinct questions) where the oracle prediction succeeds and the drop-one prediction fails. Across three fixed reduced-schema orders, one pair admits a verified candidate that avoids the hidden field. Another 35 pairs yield correct candidates that use or may use a hidden column. These are outcomes on tested candidates. The search leaves the existence of other alternatives open (Appendix~\ref{app:audit}).
+
+\subsection{Frozen prompt expansion as a control}
+We compare unchanged-schema retry, rank-based expansion, and targeted expansion under a frozen rule and at most one new generation. The archived missing-column cohort is exploratory. In that cohort, targeted expansion produces four ordinary-EX recoveries from first-pass failures and 11 recoveries of visible-scope compliance among first-pass ordinary-correct predictions. On the rule-frozen reference-complete holdout, each strategy obtains $43/240$ (17.92\%) for both metrics. We observe no aggregate difference there. Saved prompts confirm that both expansion arms added columns in $192/240$ model--question pairs per arm. Appendix~\ref{app:audit} gives the full scoring and cache audit.
+
+In item 464, rank-based expansion uses the same SQL as unchanged-schema retry and matches the reference's 368 distinct result rows. It earns ordinary EX while visible-scope EX remains zero because the SQL reads an unshown translation column. The verified ordinary EX count for ranked expansion in that A cohort is $12/236$. The score reflects execution agreement on the unchanged SQL.
+
+\section{Discussion and Limitations}
+\paragraph{Interpreting a selector evaluation.}
+A random-addition control answers how a generator responds to arbitrary extra fields. The highest-ranked non-reference columns test a different distribution at the same realized dose. In the oracle study, the largest difference between those controls is $6.96\pp$. A selector evaluation can report both constructions and their realized doses. The same ranking does not induce a comparable gap in the one-slot study, where the starting schema is retrieved and a reference column is removed. Background schema, dose, and reference coverage all change between these studies, leaving their individual contributions unresolved.
+
+\paragraph{Scope.}
+The generators are small, and the benchmarks are public development sets, so training exposure is possible. The BIRD A/B split separates our selection and reporting steps after earlier checkpoint selection on BIRD dev. GRAST rank supplies one definition of a hard distractor. Other sources, including same-type fields and foreign-key neighbors, could produce other costs. Reference-column necessity depends on the available SQL rewrites. The visibility audit measures access by stored SQL and cannot establish the behavior of a constrained decoder.
+
+\paragraph{Conclusion.}
+For the three BIRD generators and both Spider scoring protocols, removing a reference column reduces ordinary EX more than adding five random columns. Adding five high-ranked columns narrows the gap in all three BIRD generators under ordinary EX. Its magnitude depends on the intervention and scoring rule. We recommend recording the distractor construction, realized dose, and visibility of each correct prediction when comparing budgeted schema selectors.
+
+\paragraph{Generative AI disclosure.}
+OpenAI Codex assisted with drafting prose in the abstract, main text, and appendices and with preparing verification and reproduction scripts. The audited predictions come from pre-existing runs, and the reported summaries were computed from the archived records.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\clearpage
+\appendix
+
+\section{Dose and Budget Details}
+\label{app:dose}
+Table~\ref{tab:full-dose} records the realized dose and saturated question count for BIRD dev. Differences in Figure~\ref{fig:dose} are calculated relative to each model's oracle condition. The same question may contribute to multiple nested doses. The end of the curve therefore reflects both stronger interventions and the limited number of candidate columns in some databases.
+
+\begin{table}[h]
+\caption{Full BIRD dev dose results. EX is a percentage. Saturated questions received fewer columns than requested.}
+\label{tab:full-dose}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Actual & Saturated & Qwen3 & Coder \\
+\midrule
+Oracle & 0.00 & 0 & 19.43 & 38.33 \\
+Random add 5 & 4.97 & 13 & 17.73 & 31.75 \\
+Random add 10 & 9.69 & 145 & 16.10 & 29.53 \\
+Random add 20 & 18.60 & 208 & 14.28 & 27.84 \\
+Random add 50 & 41.27 & 575 & 12.58 & 25.95 \\
+Drop 1 & 1.00 & 0 & 10.23 & 24.84 \\
+Drop 2 & 1.99 & 11 & 5.41 & 18.90 \\
+Drop 4 & 3.64 & 337 & 2.67 & 4.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figure-2.png}
+\caption{BIRD dev dose curves for adding random non-reference columns and deleting reference columns. Each curve is measured relative to the corresponding model's oracle prediction.}
+\Description{Adding random columns reduces execution accuracy more slowly than deleting columns over the tested doses.}
+\label{fig:dose}
+\end{figure*}
+
+Table~\ref{tab:hard-full} reports the whole B split, including cases with an unrealized dose. It therefore has a different denominator from Figure~\ref{fig:main}. Figure~\ref{fig:hard-dose} shows the full hard-distractor sweep. The same-table control is sampled from tables used by the reference SQL, while the low-ranked control is selected from the bottom portion of the GRAST ordering. The main paper uses the exact-dose subset to avoid treating a request for five columns as a realized addition.
+
+\begin{table}[h]
+\caption{Full BIRD B split, 767 questions per model. All entries are EX percentages.}
+\label{tab:hard-full}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Oracle & Random & Same table & Hard & Drop \\
+\midrule
+Qwen3 & 19.69 & 18.25 & 16.69 & 14.08 & 10.82 \\
+Coder & 38.98 & 33.12 & 35.46 & 29.99 & 26.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figure-4.png}
+\caption{BIRD B distractor dose curves for the two Qwen models. The reference columns remain visible in all addition conditions.}
+\Description{The high-ranked distractor curve exhibits the largest observed loss at the five-column dose for both models.}
+\label{fig:hard-dose}
+\end{figure*}
+
+\begin{table}[h]
+\caption{GRAST column budget sweep on BIRD A. Entries other than $K$ are percentages.}
+\label{tab:k-sweep}
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & Recall & Qwen3 EX & Coder EX & Llama EX \\
+\midrule
+8  & 72.10 & 12.65 & 22.56 & 21.38 \\
+16 & 85.47 & 11.99 & 23.73 & 22.29 \\
+24 & 92.38 & 12.39 & 23.34 & 21.51 \\
+32 & 94.28 & 12.39 & 22.43 & 22.82 \\
+48 & 97.87 & 11.86 & 21.25 & 22.16 \\
+64 & 99.14 & 12.13 & 22.29 & 22.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prompt-length sensitivity}
+We reconstruct each input with the archived message builder, model tokenizer, chat template, and generation prefix. The mean random and hard input lengths are 214.84 and 215.93 tokens for Qwen3 and 210.84 and 211.93 for Coder. The signed difference has median 1 and interquartile range from -2 to 4 tokens for both tokenizers. The absolute difference thresholds are applied only to the random and hard addition prompts. The estimates describe the retained questions. Differences in column content and length can still covary.
+
+\begin{table}[h]
+\caption{Paired EX after restricting the prompt-length gap. Entries are random minus hard in percentage points with 95\% database-clustered intervals.}
+\label{tab:length-audit}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Length gap & $n$ & Qwen3-0.6B & Coder-1.5B \\
+\midrule
+Full & 761 & 4.20 [1.34, 7.12] & 3.15 [0.44, 5.84] \\
+$\leq20$ & 751 & 4.26 [1.37, 7.17] & 3.20 [0.44, 5.90] \\
+$\leq10$ & 715 & 4.34 [1.22, 7.56] & 3.22 [0.26, 6.23] \\
+$\leq5$ & 586 & 4.78 [1.70, 8.01] & 3.92 [0.64, 6.99] \\
+$\leq0$ & 85 & 2.35 [0.00, 5.26] & 0.00 [-6.67, 5.49] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paired SQL examples and reproduction}
+\label{sec:paired-cases}
+Table~\ref{tab:case-flips} illustrates both directions among cases at most one input token apart. We selected one flip in each direction per Qwen model and replayed both predictions against the reference on the original database. The cases illustrate specific SQL changes. The paired estimates in Table~\ref{tab:length-audit} cover all questions at each threshold.
+
+\begin{table}[h]
+\caption{Illustrative BIRD flips for random versus hard $+5$. R/H gives input tokens and binary EX in that order.}
+\label{tab:case-flips}
+\centering
+\begin{tabular}{rllrr}
+\toprule
+ID & Model & Mechanism & Tokens & EX \\
+\midrule
+342 & Coder & Cost field comparison & 149/150 & 1/0 \\
+966 & Qwen3 & Wrong race table & 140/141 & 1/0 \\
+1001 & Coder & Qualifying field choice & 291/291 & 0/1 \\
+724 & Qwen3 & Colour lookups & 216/216 & 0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In item 966 the hard prediction switches from \texttt{driverStandings} to \texttt{qualifying}, returning 0 instead of the reference count 8. In item 1001 the random prediction compares \texttt{qualifying.number} to a qualifying time and returns an empty result. The hard prediction compares \texttt{q3} to the time and matches the reference result. Both arms in each of the four examples use only columns visible in their own prompt.
+
+The score artifact contains question and database identifiers, per-condition outcome flags, and Qwen input lengths. One script rebuilds Figure~\ref{fig:main} and both tables from these records. The full archive additionally retains the frozen rankings, prompts, predictions, and commands for re-executing SQL in read-only databases.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figure-6.png}
+\caption{Spider dose curves under the original Spider scorer. Requested doses can differ from realized counts; the main-text exact-dose comparison uses only questions where both conditions are realizable.}
+\Description{The scorer reproduces the larger execution loss from deleting columns than from adding random distractors.}
+\label{fig:spider-dose}
+\end{figure*}
+
+\section{Order Sensitivity and Negative Results}
+\label{app:negative}
+\begin{table}[h]
+\caption{BIRD column-order runs. SD and effects are percentage points.}
+\label{tab:order}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & Original EX & Mean EX & SD & Mean change \\
+\midrule
+Qwen3 & 11.86 & 11.83 & 0.60 & $-0.04$ \\
+Coder & 23.79 & 23.30 & 0.50 & $-0.50$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The BIRD database-cluster intervals for the mean order effects are $[-1.11,0.92]$ and $[-2.83,2.33]$ points for Qwen3 and Coder, respectively. In the Spider permutation experiment, all twelve combinations of generator, intervention and scorer have intervals covering zero. The reported seed dispersion describes the fixed set of perturbations.
+
+\begin{table}[h]
+\caption{Negative results under frozen order-based noise margins. Effects and intervals are in percentage points.}
+\label{tab:negative}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Model & Intervention & Effect & 95\% CI & Margin \\
+\midrule
+Qwen3 & E3 & $+0.59$ & $[-0.26,1.43]$ & $\pm1.50$ \\
+Qwen3 & Pruning & $+0.26$ & $[-0.65,1.17]$ & $\pm1.50$ \\
+Coder & E3 & $+0.72$ & $[-0.52,1.83]$ & $\pm2.22$ \\
+Coder & Pruning & $-0.13$ & $[-1.30,1.04]$ & $\pm2.22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+E3 alters the visible column set for 1,197 questions. The unified comparison produces 27 incorrect-to-correct and 18 correct-to-incorrect flips for Qwen3, and 46 and 35 for Coder. Among 1,071 questions where E3 changes only distractor columns, those numbers are 25 and 18 for Qwen3 and 41 and 34 for Coder. The gains and losses occur in both directions despite preserved reference-column coverage. The selected pruning policies remove 432 and 729 columns across B, including 37 and 27 reference columns. The margins in Table~\ref{tab:negative} were frozen before the intervention results were inspected. They bound the observed effect at the selected resolution and do not constitute a formal TOST analysis.
+
+\section{Spider Scorer Details}
+On all 1,034 Spider questions, the unified SQLite scorer gives 19.83 and 21.08 point advantages for random addition relative to deletion. The original scorer gives 16.05 and 12.48 point advantages. The original scorer also has parser failures on 346 Qwen3 and 306 Coder oracle predictions. We retain all questions and treat failures as incorrect in each scorer. These differences help explain why the absolute results from one scorer should be interpreted within its own protocol. Figure~\ref{fig:spider-dose} reports the broader dose sweep with the original scorer.
+
+
+
+\section{Column Access and Supplementary Retry}
+\label{app:audit}
+\subsection{Verified alternatives after deletion}
+The 194 audited pairs comprise 79 Qwen3 and 115 Coder pairs. In these groups, respectively, there are 0 and 1 verified alternatives, 17 and 18 execution-correct candidates that use or might use a hidden column, 17 and 39 cases with unverified structural clues, and 45 and 57 with no observed alternative. For BIRD item 1137, Coder finds a correct direct table count after \texttt{Player\_Attributes.}\allowbreak\texttt{id} is hidden, instead of preserving the failed self join. This demonstrates that an accessed reference column need not be semantically necessary.
+
+\subsection{Frozen feedback retry protocol}
+The three arms use the same first-pass GRAST@256 prediction. They compare a retry with the original schema, rank-based column addition, and targeted column addition. The latter two can add at most four columns within a 320-token second-pass schema budget. Low-ranked originals are eligible for replacement under the frozen rule. Decisions use the question, SQL, SQLite feedback, and catalog signals. Reference answers are used for offline cohort construction and scoring. Postponing same-name candidates showed no improvement in the ablation and removed the ordinary-EX recovery on item 367. The original candidate ordering is retained.
+
+\begin{table}[h]
+\caption{Retry and expansion controls. Cells give ordinary and visible-scope correct counts, respectively.}
+\label{tab:repair}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Cohort (pairs) & First & Retry & Ranked & Targeted \\
+\midrule
+Exploratory missing (250) & 15/4 & 16/4 & 18/9 & 19/19 \\
+Prior complete (240) & 47/47 & 52/52 & 50/50 & 49/49 \\
+Rule-frozen complete (240) & 43/43 & 43/43 & 43/43 & 43/43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exploratory cohort contains 125 missing-column questions. Targeted expansion exceeds unchanged-schema retry by $1.20\pp$ (clustered CI $[-0.56,3.68]$) under ordinary EX. The distinct rule-frozen cohort contains 120 reference-complete questions after excluding 363 previously used questions. The ordinary EX difference there is $0.00\pp$ ($[-1.28,1.05]$). Targeted expansion rescues and harms three pairs each relative to the first pass. Both metrics reach 17.92\% for all three arms. The observed holdout outcomes support reporting this control as an absence of an observed aggregate difference.
+
+\paragraph{Activation and caching.}
+Each expansion arm adds four columns to the actual prompt on the same 96 distinct questions for each generator, giving 192 of 240 model--question pairs. No prompt in this cohort removes a column. The added columns are resolved in executable SQL for two ranked-expansion pairs and one targeted pair. All three fail ordinary EX. The generator logs record 720 completed requests and zero archived-response reuse. vLLM prefix caching is enabled. The logs provide no per-request prefix-cache hit rates. Exact duplicate prompt templates have identical recorded responses. These are properties of the saved prompts and logs.
+
+\paragraph{Scoring reconciliation.}
+Rechecking 4,356 archived records updates one ordinary label. On item 464, the rank-based and unchanged-schema SQL produce the same 368 distinct rows as the reference. Ranked expansion is credited under ordinary EX, yielding $12/236$ for the A cohort. The submitted SQL reads \texttt{set\_translations.}\allowbreak\texttt{translation}, which is absent from both supplied schemas, so both visible-scope labels remain zero. The older record contains binary labels only, leaving the source of the discrepancy unresolved.
+
+\section{Visible-Scope Reanalysis}
+\label{app:visible}
+We preserve the original BIRD scores and compile every ordinary-correct prediction against the matching read-only database. All 11 database hashes match the archived inference protocol. The audit checks resolved physical column reads and table-only accesses against the exact shown schema. The ordinary-correct exclusions in this comparison all have hidden column accesses. The comparisons preserve question and database pairing, with 10,000 database-cluster bootstrap draws.
+
+\begin{table}[h]
+\caption{Visible-scope EX counts for the 761 BIRD B oracle-intervention questions per generator.}
+\label{tab:visible-counts}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & Oracle & Random $+5$ & Hard $+5$ & Drop one \\
+\midrule
+Qwen3 & 150 & 139 & 108 & 22 \\
+Coder & 298 & 245 & 230 & 25 \\
+Llama & 266 & 251 & 201 & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Paired visible-scope EX differences in percentage points, with 95\% intervals. R is random addition, H is hard addition, and D is deletion.}
+\label{tab:visible-effects}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Model & Contrast & Difference & 95\% interval \\
+\midrule
+Qwen3 & R--H & 4.07 & [1.31, 6.92] \\
+& H--D & 11.30 & [6.88, 15.37] \\
+& R--D & 15.37 & [9.17, 21.08] \\
+Coder & R--H & 1.97 & [$-0.75$, 4.79] \\
+& H--D & 26.94 & [18.16, 34.48] \\
+& R--D & 28.91 & [20.77, 35.91] \\
+Llama & R--H & 6.57 & [3.92, 8.84] \\
+& H--D & 22.60 & [15.17, 29.42] \\
+& R--D & 29.17 & [20.15, 36.86] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The GRAST swap cohort yields 44, 15, and 20 visible-scope successes for Qwen3 on the original, random, and hard conditions. Coder yields 99, 19, and 17. The random-minus-hard intervals for both models cover zero. Anonymized per-question labels, rebuilding code for the main comparisons, and the holdout audit are included in the accompanying review artifact.
+
+\end{document}

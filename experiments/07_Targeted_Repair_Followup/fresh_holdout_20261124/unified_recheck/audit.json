@@ -1,0 +1,52 @@
+{
+  "source_rows_sha256": "2a925f26d881cd5354f1401d75d53190f9c02ed56c12e7ad6c561df2d4e5d3c7",
+  "metadata_sha256": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+  "database_sha256": {
+    "california_schools": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+    "card_games": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+    "codebase_community": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+    "debit_card_specializing": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+    "european_football_2": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+    "financial": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+    "formula_1": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+    "student_club": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+    "superhero": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+    "thrombosis_prediction": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+    "toxicology": "35ef27ae6bdfda530e125ed369666ac0abb8bc8c0bcc0ad09407f547ecb61a93"
+  },
+  "database_hashes_match_archived_server": true,
+  "sqlite_version": "3.50.2",
+  "timeout_seconds": 30.0,
+  "model_question_pairs": 240,
+  "scoring_records": 1200,
+  "unique_scoring_inputs": 305,
+  "independent_serial_rechecks": 2,
+  "unique_score_statuses": {
+    "different_rows": 111,
+    "prediction_error": 146,
+    "match": 46,
+    "prediction_timeout": 2
+  },
+  "changes": [],
+  "question_464": [],
+  "remaining_timeouts": [
+    {
+      "question_id": "369",
+      "db_id": "card_games",
+      "sql": "SELECT COUNT(*) FROM cards WHERE isReprint = 1 AND scryfallIllustrationId IN (SELECT scryfallIllustrationId FROM foreign_data WHERE language = 'German')",
+      "ex": 0,
+      "status": "prediction_timeout",
+      "error": "interrupted",
+      "seconds": 30.005383801995777
+    },
+    {
+      "question_id": "610",
+      "db_id": "codebase_community",
+      "sql": "SELECT Name FROM badges WHERE UserId = (SELECT UserId FROM users ORDER BY Reputation DESC LIMIT 1)",
+      "ex": 0,
+      "status": "prediction_timeout",
+      "error": "interrupted",
+      "seconds": 30.003149015945382
+    }
+  ]
+}

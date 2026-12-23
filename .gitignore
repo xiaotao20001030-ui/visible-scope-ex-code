@@ -1,5 +1,12 @@
+.DS_Store
 __pycache__/
 *.py[cod]
-.DS_Store
-demo/
-reproduced/
+.venv/
+venv/
+runtime/
+private_paths.env
+data/bird_databases/
+data/spider_databases/
+models/
+derived/*.tmp
+

@@ -1,0 +1,9 @@
+scored qwen3_0_6b retry 120
+scored qwen3_0_6b expand 120
+scored qwen3_0_6b always_patch 120
+scored qwen3_0_6b distinct_patch 230
+scored qwen2_5_coder_1_5b retry 120
+scored qwen2_5_coder_1_5b expand 120
+scored qwen2_5_coder_1_5b always_patch 120
+scored qwen2_5_coder_1_5b distinct_patch 232
+[{"model": "qwen2_5_coder_1_5b", "question_id": "464", "db_id": "card_games", "split": "A", "archived_scores": {"first": 1, "retry": 1, "expand": 0, "always_patch": 1, "distinct_patch": 1, "judge_gated_085": 1}, "read_only_recheck": [1, 1, 1], "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'"}]

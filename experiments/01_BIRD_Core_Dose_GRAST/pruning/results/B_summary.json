@@ -1,0 +1,40 @@
+{
+  "qwen3_0_6b": {
+    "tail25": {
+      "n": 767,
+      "base_ex_pct": 12.385919165580182,
+      "ex_pct": 12.646675358539767,
+      "wins": 7,
+      "losses": 5,
+      "flips": 12,
+      "delta_pp": 0.2607561929595828,
+      "delta_ci95_pp": [
+        -0.651890482398957,
+        1.1734028683181226
+      ],
+      "k": 8,
+      "removed_columns": 432,
+      "removed_gold_columns": 37,
+      "gold_recall_delta_pp": -0.9176587301587301
+    }
+  },
+  "qwen2_5_coder_1_5b": {
+    "tail50": {
+      "n": 767,
+      "base_ex_pct": 23.728813559322035,
+      "ex_pct": 23.598435462842243,
+      "wins": 10,
+      "losses": 11,
+      "flips": 21,
+      "delta_pp": -0.1303780964797914,
+      "delta_ci95_pp": [
+        -1.303780964797914,
+        1.0430247718383312
+      ],
+      "k": 16,
+      "removed_columns": 729,
+      "removed_gold_columns": 27,
+      "gold_recall_delta_pp": -0.6696428571428571
+    }
+  }
+}

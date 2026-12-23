@@ -1,0 +1,182 @@
+{
+  "n": 1534,
+  "models": {
+    "qwen3_0_6b": {
+      "all": {
+        "n": 1534,
+        "add5_delta_pp": -1.694915254237288,
+        "drop1_delta_pp": -9.191655801825293,
+        "add5_minus_drop1_pp": 7.496740547588006,
+        "add5_minus_drop1_ci95_pp": [
+          5.736636245110821,
+          9.256844850065189
+        ]
+      },
+      "no_table_removed": {
+        "n": 1494,
+        "add5_delta_pp": -1.7402945113788488,
+        "drop1_delta_pp": -9.236947791164658,
+        "add5_minus_drop1_pp": 7.49665327978581,
+        "add5_minus_drop1_ci95_pp": [
+          5.689424364123159,
+          9.236947791164658
+        ]
+      },
+      "table_removed": {
+        "n": 40,
+        "add5_delta_pp": 0.0,
+        "drop1_delta_pp": -7.5,
+        "add5_minus_drop1_pp": 7.5,
+        "add5_minus_drop1_ci95_pp": [
+          -5.0,
+          20.0
+        ]
+      },
+      "no_table_removed_and_exact_add5": {
+        "n": 1481,
+        "add5_delta_pp": -1.688048615800135,
+        "drop1_delta_pp": -9.318028359216745,
+        "add5_minus_drop1_pp": 7.629979743416611,
+        "add5_minus_drop1_ci95_pp": [
+          5.806887238352465,
+          9.38555030384875
+        ]
+      },
+      "by_database": {
+        "california_schools": {
+          "n": 88,
+          "add5_minus_drop1_pp": 0.0
+        },
+        "card_games": {
+          "n": 188,
+          "add5_minus_drop1_pp": 9.042553191489361
+        },
+        "codebase_community": {
+          "n": 177,
+          "add5_minus_drop1_pp": 11.299435028248588
+        },
+        "debit_card_specializing": {
+          "n": 62,
+          "add5_minus_drop1_pp": 1.6129032258064515
+        },
+        "european_football_2": {
+          "n": 129,
+          "add5_minus_drop1_pp": 17.05426356589147
+        },
+        "financial": {
+          "n": 103,
+          "add5_minus_drop1_pp": 0.0
+        },
+        "formula_1": {
+          "n": 166,
+          "add5_minus_drop1_pp": 12.048192771084338
+        },
+        "student_club": {
+          "n": 155,
+          "add5_minus_drop1_pp": 12.258064516129032
+        },
+        "superhero": {
+          "n": 125,
+          "add5_minus_drop1_pp": 8.8
+        },
+        "thrombosis_prediction": {
+          "n": 157,
+          "add5_minus_drop1_pp": 0.0
+        },
+        "toxicology": {
+          "n": 131,
+          "add5_minus_drop1_pp": 2.2900763358778624
+        }
+      }
+    },
+    "qwen2_5_coder_1_5b": {
+      "all": {
+        "n": 1534,
+        "add5_delta_pp": -6.584093872229466,
+        "drop1_delta_pp": -13.494132985658409,
+        "add5_minus_drop1_pp": 6.910039113428944,
+        "add5_minus_drop1_ci95_pp": [
+          4.6284224250325945,
+          9.126466753585397
+        ]
+      },
+      "no_table_removed": {
+        "n": 1494,
+        "add5_delta_pp": -6.492637215528782,
+        "drop1_delta_pp": -13.253012048192772,
+        "add5_minus_drop1_pp": 6.760374832663989,
+        "add5_minus_drop1_ci95_pp": [
+          4.551539491298527,
+          8.969210174029453
+        ]
+      },
+      "table_removed": {
+        "n": 40,
+        "add5_delta_pp": -10.0,
+        "drop1_delta_pp": -22.5,
+        "add5_minus_drop1_pp": 12.5,
+        "add5_minus_drop1_ci95_pp": [
+          -2.5,
+          27.500000000000004
+        ]
+      },
+      "no_table_removed_and_exact_add5": {
+        "n": 1481,
+        "add5_delta_pp": -6.549628629304524,
+        "drop1_delta_pp": -13.36934503713707,
+        "add5_minus_drop1_pp": 6.819716407832546,
+        "add5_minus_drop1_ci95_pp": [
+          4.523970290344362,
+          9.11546252532073
+        ]
+      },
+      "by_database": {
+        "california_schools": {
+          "n": 88,
+          "add5_minus_drop1_pp": 4.545454545454546
+        },
+        "card_games": {
+          "n": 188,
+          "add5_minus_drop1_pp": 9.042553191489361
+        },
+        "codebase_community": {
+          "n": 177,
+          "add5_minus_drop1_pp": 10.169491525423728
+        },
+        "debit_card_specializing": {
+          "n": 62,
+          "add5_minus_drop1_pp": 14.516129032258064
+        },
+        "european_football_2": {
+          "n": 129,
+          "add5_minus_drop1_pp": 2.3255813953488373
+        },
+        "financial": {
+          "n": 103,
+          "add5_minus_drop1_pp": 4.854368932038835
+        },
+        "formula_1": {
+          "n": 166,
+          "add5_minus_drop1_pp": 2.4096385542168677
+        },
+        "student_club": {
+          "n": 155,
+          "add5_minus_drop1_pp": 14.193548387096774
+        },
+        "superhero": {
+          "n": 125,
+          "add5_minus_drop1_pp": 17.6
+        },
+        "thrombosis_prediction": {
+          "n": 157,
+          "add5_minus_drop1_pp": 3.1847133757961785
+        },
+        "toxicology": {
+          "n": 131,
+          "add5_minus_drop1_pp": -6.106870229007634
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,407 @@
+{
+  "bootstrap": {
+    "seed": 20261207,
+    "draws": 10000,
+    "unit": "database"
+  },
+  "models": {
+    "qwen3_0_6b": {
+      "K": 8,
+      "primary": {
+        "n": 548,
+        "databases": 10,
+        "counts_by_database": {
+          "california_schools": 39,
+          "card_games": 94,
+          "codebase_community": 82,
+          "debit_card_specializing": 1,
+          "european_football_2": 53,
+          "financial": 45,
+          "formula_1": 74,
+          "student_club": 31,
+          "superhero": 56,
+          "thrombosis_prediction": 73
+        },
+        "ex": {
+          "correct": {
+            "base": 56,
+            "random_swap": 35,
+            "hard_swap": 35
+          },
+          "pct": {
+            "base": 10.218978102189782,
+            "random_swap": 6.386861313868613,
+            "hard_swap": 6.386861313868613
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                -1.4151277460045966,
+                1.4331536493682775
+              ],
+              "wins": 8,
+              "losses": 8
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -3.832116788321168,
+              "ci95_pp": [
+                -7.617788100051797,
+                -0.728586397156348
+              ],
+              "wins": 9,
+              "losses": 30
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -3.832116788321168,
+              "ci95_pp": [
+                -7.216574025686097,
+                -0.5199194219991449
+              ],
+              "wins": 11,
+              "losses": 32
+            }
+          }
+        },
+        "visible_ex": {
+          "correct": {
+            "base": 44,
+            "random_swap": 15,
+            "hard_swap": 20
+          },
+          "pct": {
+            "base": 8.02919708029197,
+            "random_swap": 2.737226277372263,
+            "hard_swap": 3.64963503649635
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": -0.9124087591240875,
+              "ci95_pp": [
+                -1.8367722088835534,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 5
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -5.291970802919708,
+              "ci95_pp": [
+                -9.06434819342975,
+                -1.9963501152912868
+              ],
+              "wins": 3,
+              "losses": 32
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -4.37956204379562,
+              "ci95_pp": [
+                -7.834160261895603,
+                -0.8948545861297539
+              ],
+              "wins": 5,
+              "losses": 29
+            }
+          }
+        }
+      },
+      "all": {
+        "n": 553,
+        "databases": 10,
+        "counts_by_database": {
+          "california_schools": 44,
+          "card_games": 94,
+          "codebase_community": 82,
+          "debit_card_specializing": 1,
+          "european_football_2": 53,
+          "financial": 45,
+          "formula_1": 74,
+          "student_club": 31,
+          "superhero": 56,
+          "thrombosis_prediction": 73
+        },
+        "ex": {
+          "correct": {
+            "base": 56,
+            "random_swap": 35,
+            "hard_swap": 35
+          },
+          "pct": {
+            "base": 10.126582278481013,
+            "random_swap": 6.329113924050633,
+            "hard_swap": 6.329113924050633
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                -1.4019101492047876,
+                1.4195583596214512
+              ],
+              "wins": 8,
+              "losses": 8
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -3.79746835443038,
+              "ci95_pp": [
+                -7.563278323377543,
+                -0.7211430180180182
+              ],
+              "wins": 9,
+              "losses": 30
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -3.79746835443038,
+              "ci95_pp": [
+                -7.154478308510207,
+                -0.5126262626262654
+              ],
+              "wins": 11,
+              "losses": 32
+            }
+          }
+        },
+        "visible_ex": {
+          "correct": {
+            "base": 44,
+            "random_swap": 15,
+            "hard_swap": 20
+          },
+          "pct": {
+            "base": 7.956600361663653,
+            "random_swap": 2.7124773960216997,
+            "hard_swap": 3.616636528028933
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": -0.9041591320072333,
+              "ci95_pp": [
+                -1.8248431477077012,
+                0.0
+              ],
+              "wins": 0,
+              "losses": 5
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -5.244122965641953,
+              "ci95_pp": [
+                -8.986928104575163,
+                -1.9736517699574383
+              ],
+              "wins": 3,
+              "losses": 32
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -4.3399638336347195,
+              "ci95_pp": [
+                -7.792250681946851,
+                -0.8907207757652229
+              ],
+              "wins": 5,
+              "losses": 29
+            }
+          }
+        }
+      }
+    },
+    "qwen2_5_coder_1_5b": {
+      "K": 16,
+      "primary": {
+        "n": 548,
+        "databases": 10,
+        "counts_by_database": {
+          "california_schools": 39,
+          "card_games": 94,
+          "codebase_community": 82,
+          "debit_card_specializing": 1,
+          "european_football_2": 53,
+          "financial": 45,
+          "formula_1": 74,
+          "student_club": 31,
+          "superhero": 56,
+          "thrombosis_prediction": 73
+        },
+        "ex": {
+          "correct": {
+            "base": 112,
+            "random_swap": 73,
+            "hard_swap": 72
+          },
+          "pct": {
+            "base": 20.437956204379564,
+            "random_swap": 13.321167883211679,
+            "hard_swap": 13.138686131386862
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.18248175182481752,
+              "ci95_pp": [
+                -1.1686143572621035,
+                1.3996889580093312
+              ],
+              "wins": 12,
+              "losses": 11
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -7.116788321167883,
+              "ci95_pp": [
+                -10.758377425044092,
+                -3.287134089359231
+              ],
+              "wins": 7,
+              "losses": 46
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -7.2992700729927,
+              "ci95_pp": [
+                -11.530815109343937,
+                -2.9142044732494625
+              ],
+              "wins": 8,
+              "losses": 48
+            }
+          }
+        },
+        "visible_ex": {
+          "correct": {
+            "base": 99,
+            "random_swap": 19,
+            "hard_swap": 17
+          },
+          "pct": {
+            "base": 18.065693430656935,
+            "random_swap": 3.4671532846715327,
+            "hard_swap": 3.102189781021898
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.36496350364963503,
+              "ci95_pp": [
+                -0.30212623005516676,
+                1.160092807424594
+              ],
+              "wins": 3,
+              "losses": 1
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -14.5985401459854,
+              "ci95_pp": [
+                -19.32033813668141,
+                -8.707057246322627
+              ],
+              "wins": 5,
+              "losses": 85
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -14.963503649635038,
+              "ci95_pp": [
+                -19.709266652168512,
+                -9.302109449295413
+              ],
+              "wins": 3,
+              "losses": 85
+            }
+          }
+        }
+      },
+      "all": {
+        "n": 553,
+        "databases": 10,
+        "counts_by_database": {
+          "california_schools": 44,
+          "card_games": 94,
+          "codebase_community": 82,
+          "debit_card_specializing": 1,
+          "european_football_2": 53,
+          "financial": 45,
+          "formula_1": 74,
+          "student_club": 31,
+          "superhero": 56,
+          "thrombosis_prediction": 73
+        },
+        "ex": {
+          "correct": {
+            "base": 112,
+            "random_swap": 73,
+            "hard_swap": 72
+          },
+          "pct": {
+            "base": 20.253164556962027,
+            "random_swap": 13.200723327305605,
+            "hard_swap": 13.01989150090416
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.18083182640144665,
+              "ci95_pp": [
+                -1.1570247933884297,
+                1.3916616311412267
+              ],
+              "wins": 12,
+              "losses": 11
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -7.05244122965642,
+              "ci95_pp": [
+                -10.683870180575889,
+                -3.2590051457975986
+              ],
+              "wins": 7,
+              "losses": 46
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -7.233273056057866,
+              "ci95_pp": [
+                -11.465041196751008,
+                -2.8697345565085226
+              ],
+              "wins": 8,
+              "losses": 48
+            }
+          }
+        },
+        "visible_ex": {
+          "correct": {
+            "base": 99,
+            "random_swap": 19,
+            "hard_swap": 17
+          },
+          "pct": {
+            "base": 17.90235081374322,
+            "random_swap": 3.4358047016274864,
+            "hard_swap": 3.074141048824593
+          },
+          "contrasts": {
+            "random_swap_minus_hard_swap": {
+              "delta_pp": 0.3616636528028933,
+              "ci95_pp": [
+                -0.29809605825606605,
+                1.146788990825688
+              ],
+              "wins": 3,
+              "losses": 1
+            },
+            "random_swap_minus_base": {
+              "delta_pp": -14.466546112115733,
+              "ci95_pp": [
+                -19.261637239165328,
+                -8.544288435541354
+              ],
+              "wins": 5,
+              "losses": 85
+            },
+            "hard_swap_minus_base": {
+              "delta_pp": -14.828209764918626,
+              "ci95_pp": [
+                -19.658590308370044,
+                -9.12863070539419
+              ],
+              "wins": 3,
+              "losses": 85
+            }
+          }
+        }
+      }
+    }
+  }
+}

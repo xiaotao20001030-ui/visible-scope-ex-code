@@ -1,0 +1,5083 @@
+[
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "64",
+  "db_id": "california_schools",
+  "split": "B",
+  "removed": "schools.MailCity",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 17686,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the total number of schools with a mailing city in Hickman belonging to the charter number 00D4?",
+  "gold_sql": "SELECT COUNT(*) FROM schools WHERE CharterNum = '00D4' AND MailCity = 'Hickman'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "214",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "molecule.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 343,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "atom.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "bond.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "atom.molecule_id->molecule.molecule_id",
+   "bond.molecule_id->molecule.molecule_id"
+  ],
+  "question": "What type of label is not on molecules with atoms with tin?",
+  "gold_sql": "SELECT DISTINCT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element != 'sn'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "240",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "atom.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 9111,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "bond.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "molecule.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "atom.molecule_id->molecule.molecule_id"
+  ],
+  "question": "List all the elements of the toxicology of the molecule \"TR004\".",
+  "gold_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR004'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "302",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "connected.bond_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 18312,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "bond.bond_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "connected.bond_id->bond.bond_id"
+  ],
+  "question": "Name the elements that comprise the atoms of bond TR001_2_4.",
+  "gold_sql": "SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id = 'TR001_2_4'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "307",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "atom.atom_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 9111,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "connected.atom_id",
+    "overlap": 0.996,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "connected.atom_id2->atom.atom_id",
+   "connected.atom_id->atom.atom_id"
+  ],
+  "question": "Name the atoms' elements that form bond TR000_2_3.",
+  "gold_sql": "SELECT T2.element FROM connected AS T1 INNER JOIN atom AS T2 ON T1.atom_id = T2.atom_id WHERE T1.bond_id = 'TR000_2_3'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "316",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "molecule.label",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 343,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Among the molecules which contain \"c\" element, which of them are not carcinogenic?",
+  "gold_sql": "SELECT DISTINCT T1.molecule_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'c' AND T2.label = '-'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "322",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "atom.element",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 9111,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the element of toxicology for the atom with the ID of TR000_1?",
+  "gold_sql": "SELECT T.element FROM atom AS T WHERE T.atom_id = 'TR000_1'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "362",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "rulings.text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 87769,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "cards.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "foreign_data.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the description about the ruling of card \"Condemn\"?",
+  "gold_sql": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Condemn'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "364",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "foreign_data.name",
+    "overlap": 0.004,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "sets.name",
+    "overlap": 0.001,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "sqlite_sequence.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     ""
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the status of card \"Cloudchaser Eagle\"?",
+  "gold_sql": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Cloudchaser Eagle'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "366",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "legalities.format",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 427907,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the rule of playing card \"Benalish Knight\"?",
+  "gold_sql": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "380",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.frameVersion",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the edhrecRank for cards with frame version 2015.",
+  "gold_sql": "SELECT edhrecRank FROM cards WHERE frameVersion = 2015"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "385",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "rulings.text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 87769,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "cards.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "foreign_data.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Write down the ruling of Beacon of Immortality.",
+  "gold_sql": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Beacon of Immortality'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "404",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "set_translations.language",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1210,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "foreign_data.language",
+    "overlap": 0.625,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Indicates the name of all the languages into which the set whose number of cards is 309 is translated.",
+  "gold_sql": "SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.baseSetSize = 309"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "438",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "set_translations.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 1210,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "sets.id",
+    "overlap": 0.455,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "cards.id",
+    "overlap": 0.021,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "rulings.id",
+    "overlap": 0.014,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "foreign_data.id",
+    "overlap": 0.005,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "legalities.id",
+    "overlap": 0.003,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Point out the language of set id \"174\"?",
+  "gold_sql": "SELECT language FROM set_translations WHERE id = 174"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "439",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "sets.name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 551,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "cards.name",
+    "overlap": 0.001,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "sqlite_sequence.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     ""
+    ]
+   },
+   {
+    "column": "foreign_data.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "List out the set name of the set code \"ALL\".",
+  "gold_sql": "SELECT name FROM sets WHERE code = 'ALL'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "442",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "sets.baseSetSize",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 551,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Mention the base set size and set code of the set that was in block named \"Masques\" and \"Mirage\".",
+  "gold_sql": "SELECT baseSetSize, code FROM sets WHERE block IN ('Masques', 'Mirage')"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "452",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "foreign_data.name",
+    "overlap": 0.004,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "sets.name",
+    "overlap": 0.001,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "sqlite_sequence.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     ""
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Please list the names of the cards that have a text box.",
+  "gold_sql": "SELECT DISTINCT name FROM cards WHERE isTextless = 0"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "458",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.availability",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many artists have designed a card with a black border color and is available in both \"arena\" and \"mtgo\" printing type?",
+  "gold_sql": "SELECT COUNT(CASE WHEN availability LIKE '%arena,mtgo%' AND borderColor = 'black' THEN 1 ELSE NULL END) FROM cards"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "524",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.artist",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the artists who illustrated cards with black borders which are available only in arena.",
+  "gold_sql": "SELECT DISTINCT artist FROM cards WHERE availability = 'arena' AND BorderColor = 'black'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "537",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.OwnerUserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "posts.OwnerUserId->users.Id"
+  ],
+  "question": "How many posts does the user csgillespie own?",
+  "gold_sql": "SELECT COUNT(T1.id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "541",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.DisplayName",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the display name of the user who is the owner of the most valuable post?",
+  "gold_sql": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id ORDER BY T1.FavoriteCount DESC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "542",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.DisplayName",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the total number of comments of all the posts owned by csgillespie?",
+  "gold_sql": "SELECT SUM(T1.CommentCount) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "544",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.DisplayName",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the display name of the user who last edited the post \"Examples for teaching: Correlation does not mean causation\"?",
+  "gold_sql": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T1.Title = 'Examples for teaching: Correlation does not mean causation'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "549",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.Body",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "From which post is the tag \"bayesian\" excerpted from? Please give the body of the post.",
+  "gold_sql": "SELECT T2.Body FROM tags AS T1 INNER JOIN posts AS T2 ON T2.Id = T1.ExcerptPostId WHERE T1.TagName = 'bayesian'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "553",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "badges.Date",
+  "removed_type": "DATETIME",
+  "removed_is_pk": false,
+  "table_rows": 79851,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Among the badges obtained by csgillespie, how many of them were obtained in the year 2011?",
+  "gold_sql": "SELECT COUNT(T1.Id) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE STRFTIME('%Y', T1.Date) = '2011' AND T2.DisplayName = 'csgillespie'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "574",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.WebsiteUrl",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which user has the website URL listed at 'http://stackoverflow.com'",
+  "gold_sql": "SELECT DisplayName FROM users WHERE WebsiteUrl = 'http://stackoverflow.com'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "579",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.PostId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.PostId",
+    "overlap": 0.581,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postLinks.PostId",
+    "overlap": 0.108,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.PostId",
+    "overlap": 0.096,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id"
+  ],
+  "question": "Write all comments made on the post titled 'How does gentle boosting differ from AdaBoost?'",
+  "gold_sql": "SELECT T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'How does gentle boosting differ from AdaBoost?'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "616",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.Score",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "posts.Score",
+    "overlap": 0.277,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the comment's rating score of the post which was created on 7/19/2010 7:19:56 PM",
+  "gold_sql": "SELECT T1.Score FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.CreationDate = '2010-07-19 19:19:56.0'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "622",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.DisplayName",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "State the name of badge that the user whose display name is \"Sharpie\" obtained.",
+  "gold_sql": "SELECT DISTINCT T2.Name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'Sharpie'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "645",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.UserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.UserId",
+    "overlap": 0.575,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "badges.UserId",
+    "overlap": 0.475,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.UserId",
+    "overlap": 0.026,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.UserId->users.Id"
+  ],
+  "question": "How many negative comments were given by user ID 13?",
+  "gold_sql": "SELECT COUNT(Id) FROM comments WHERE UserId = 13 AND Score < 60"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "661",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.Age",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How old is the most influential user?",
+  "gold_sql": "SELECT Age FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users )"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "674",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.DisplayName",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Who has the highest reputation? Please give the display name.",
+  "gold_sql": "SELECT DisplayName FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users )"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "695",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "badges.Name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 79851,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many users were awarded with 'Citizen Patrol' badge?",
+  "gold_sql": "SELECT COUNT(DISTINCT UserId) FROM badges WHERE Name = 'Citizen Patrol'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "700",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "votes.BountyAmount",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 38930,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Identify the number of posts that offer a bounty amount over 30.",
+  "gold_sql": "SELECT COUNT(id) FROM votes WHERE BountyAmount >= 30;"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "714",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.UserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.UserId",
+    "overlap": 0.575,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "badges.UserId",
+    "overlap": 0.475,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.UserId",
+    "overlap": 0.026,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.UserId->users.Id"
+  ],
+  "question": "List the comments commented by the user with a username of Harvey Motulsky.",
+  "gold_sql": "SELECT T1.Text FROM comments AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'Harvey Motulsky'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "724",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair.",
+  "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "733",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "colour.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 35,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "publisher.id",
+    "overlap": 0.714,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "race.id",
+    "overlap": 0.574,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.21,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.171,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "alignment.id",
+    "overlap": 0.114,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.skin_colour_id->colour.id",
+   "superhero.hair_colour_id->colour.id",
+   "superhero.eye_colour_id->colour.id"
+  ],
+  "question": "How many gold-eyed superheroes did Marvel Comics publish?",
+  "gold_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.colour = 'Gold'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "745",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "publisher.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 25,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.714,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "race.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.24,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "alignment.id",
+    "overlap": 0.16,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.15,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.publisher_id->publisher.id"
+  ],
+  "question": "Give the publisher ID of Star Trek.",
+  "gold_sql": "SELECT id FROM publisher WHERE publisher_name = 'Star Trek'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "755",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "race.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 61,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.574,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "publisher.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.365,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.098,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superhero.id",
+    "overlap": 0.081,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.race_id->race.id"
+  ],
+  "question": "List down at least five full name of Demi-God superheroes.",
+  "gold_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Demi-God'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "784",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "race.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 61,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.574,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "publisher.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.365,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.098,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superhero.id",
+    "overlap": 0.081,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.race_id->race.id"
+  ],
+  "question": "Provide the full names of vampire heroes.",
+  "gold_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Vampire'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "793",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.gender_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "superhero.gender_id->gender.id"
+  ],
+  "question": "Among the superheroes with the race of god/eternal, how many of them are male",
+  "gold_sql": "SELECT COUNT(*) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T1.race_id = 21 AND T1.gender_id = 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "832",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Name the tallest superhero.",
+  "gold_sql": "SELECT superhero_name FROM superhero ORDER BY height_cm DESC, superhero_name ASC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "833",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Name the superhero, otherwise known as Charles Chandler.",
+  "gold_sql": "SELECT superhero_name FROM superhero WHERE full_name = 'Charles Chandler'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "859",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "qualifying.driverId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 6967,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "lapTimes.driverId",
+    "overlap": 0.789,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "pitStops.driverId",
+    "overlap": 0.358,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "drivers.driverId",
+    "overlap": 0.18,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "results.driverId",
+    "overlap": 0.18,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "driverStandings.driverId",
+    "overlap": 0.178,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "qualifying.driverId->drivers.driverId"
+  ],
+  "question": "What's Bruno Senna's Q1 result in the qualifying race No. 354?",
+  "gold_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "863",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "seasons.year",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 68,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "races.year",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.year->seasons.year"
+  ],
+  "question": "Show me the season page of year when the race No. 901 took place.",
+  "gold_sql": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "870",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "drivers.forename",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 840,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What's Lucas di Grassi's Q1 result in the race No. 345?",
+  "gold_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 345 AND T2.forename = 'Lucas' AND T2.surname = 'di Grassi'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "876",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.date",
+  "removed_type": "DATE",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "For the race happened in 2015/11/29, how many drivers did not finish the race?",
+  "gold_sql": "SELECT COUNT(T2.driverId) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.date = '2015-11-29' AND T2.time IS NULL"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "878",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "lapTimes.driverId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 400524,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "qualifying.driverId",
+    "overlap": 0.789,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "pitStops.driverId",
+    "overlap": 0.446,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "drivers.driverId",
+    "overlap": 0.144,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "driverStandings.driverId",
+    "overlap": 0.144,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "results.driverId",
+    "overlap": 0.144,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "lapTimes.driverId->drivers.driverId"
+  ],
+  "question": "Who was the driver that got the best lap time in the race No. 348? Give his full name.",
+  "gold_sql": "SELECT T2.forename, T2.surname FROM lapTimes AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 348 ORDER BY T1.time ASC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "941",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "drivers.forename",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 840,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many points did Lewis Hamilton get in total in all the Formula_1 races he participated?",
+  "gold_sql": "SELECT SUM(T2.points) FROM drivers AS T1 INNER JOIN results AS T2 ON T1.driverId = T2.driverId WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "945",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "circuits.circuitId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 72,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "races.circuitId",
+    "overlap": 0.986,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.circuitId->circuits.circuitId"
+  ],
+  "question": "How many circuits are there in Adelaide, Australia?",
+  "gold_sql": "SELECT COUNT(circuitId) FROM circuits WHERE location = 'Adelaide' AND country = 'Australia'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "960",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "results.fastestLapSpeed",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 23179,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the average of fastest lap speed in the 2009 Spanish Grand Prix race?",
+  "gold_sql": "SELECT AVG(T1.fastestLapSpeed) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.year = 2009 AND T2.name = 'Spanish Grand Prix'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "995",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "drivers.driverId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 840,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "results.driverId",
+    "overlap": 0.999,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "driverStandings.driverId",
+    "overlap": 0.992,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "qualifying.driverId",
+    "overlap": 0.18,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "lapTimes.driverId",
+    "overlap": 0.144,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "pitStops.driverId",
+    "overlap": 0.064,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "driverStandings.driverId->drivers.driverId",
+   "lapTimes.driverId->drivers.driverId",
+   "pitStops.driverId->drivers.driverId",
+   "qualifying.driverId->drivers.driverId",
+   "results.driverId->drivers.driverId"
+  ],
+  "question": "What is the average score of Lewis Hamilton among all the Turkish Grand Prix?",
+  "gold_sql": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton' AND T3.name = 'Turkish Grand Prix'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1020",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id"
+  ],
+  "question": "Which player has the highest overall rating? Indicate the player's api id.",
+  "gold_sql": "SELECT player_api_id FROM Player_Attributes ORDER BY overall_rating DESC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1021",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.height",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the height of the tallest player? Indicate his name.",
+  "gold_sql": "SELECT player_name, height FROM Player ORDER BY height DESC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1047",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id"
+  ],
+  "question": "What is the football player Francois Affolter header's finishing rate on 18/09/2014?",
+  "gold_sql": "SELECT t2.heading_accuracy \nFROM Player AS t1 \nINNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id \nWHERE t1.player_name = 'Francois Affolter' \nAND t2.`date` >= '2014-09-18 00:00:00' \nAND t2.`date` < '2014-09-19 00:00:00'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1049",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "League.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 11,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Country.id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team.id",
+    "overlap": 0.003,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team_Attributes.id",
+    "overlap": 0.001,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Player_Attributes.id",
+    "overlap": 0.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Player.id",
+    "overlap": 0.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "How many matches in the 2015/2016 season were held in Scotland Premier League?",
+  "gold_sql": "SELECT COUNT(t2.id) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2015/2016' AND t1.name = 'Scotland Premier League'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1059",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.height",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Please list player names which are higher than 180.",
+  "gold_sql": "SELECT player_name FROM Player WHERE height > 180"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1066",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Team.team_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 299,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Team_Attributes.team_api_id",
+    "overlap": 0.963,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Team_Attributes.team_api_id->Team.team_api_id",
+   "Match.away_team_api_id->Team.team_api_id",
+   "Match.home_team_api_id->Team.team_api_id"
+  ],
+  "question": "What is the passing class of CLB team?",
+  "gold_sql": "SELECT t2.buildUpPlayPassingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'CLB'\nORDER BY t2.id DESC \nLIMIT 1;"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1089",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Country.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 11,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "League.id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team.id",
+    "overlap": 0.003,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team_Attributes.id",
+    "overlap": 0.001,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Player_Attributes.id",
+    "overlap": 0.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Player.id",
+    "overlap": 0.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "League.country_id->Country.id"
+  ],
+  "question": "How many matches in the 2008/2009 season were held in Belgium?",
+  "gold_sql": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1097",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id"
+  ],
+  "question": "What is Aaron Lennox's total crossing score?",
+  "gold_sql": "SELECT SUM(t2.crossing) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Aaron Lennox'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1098",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Team_Attributes.team_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 1458,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Team.team_api_id",
+    "overlap": 0.963,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Team_Attributes.team_api_id->Team.team_api_id"
+  ],
+  "question": "What is Ajax's highest chance creation passing score and what is it classified as?",
+  "gold_sql": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1104",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.player_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What was the potiential for Francesco Parravicini on 2010/8/30?",
+  "gold_sql": "SELECT t2.potential FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2010-08-30' AND t1.player_name = 'Francesco Parravicini'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1109",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Team_Attributes.date",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1458,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "Player_Attributes.date",
+    "overlap": 0.03,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "Match.date",
+    "overlap": 0.003,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "How was the build up play dribbling class for \"LEI\" on 2015/9/10?",
+  "gold_sql": "SELECT t2.buildUpPlayDribblingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'LEI' \n  AND t2.`date` >= '2015-09-10 00:00:00' \n  AND t2.`date` < '2015-09-11 00:00:00'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1116",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.player_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List down the tallest players' name.",
+  "gold_sql": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1141",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Team_Attributes.buildUpPlaySpeedClass",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1458,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Does the KSV Cercle Brugge team have a slow, balanced or fast speed class?",
+  "gold_sql": "SELECT DISTINCT t1.buildUpPlaySpeedClass FROM Team_Attributes AS t1 INNER JOIN Team AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.team_long_name = 'KSV Cercle Brugge'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1178",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Patient.ID",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 1238,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Laboratory.ID",
+    "overlap": 0.244,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Examination.ID",
+    "overlap": 0.056,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Examination.ID->Patient.ID",
+   "Laboratory.ID->Patient.ID"
+  ],
+  "question": "What was the gender of the first AORTITIS diagnosed patient?",
+  "gold_sql": "SELECT SEX FROM Patient WHERE Diagnosis = 'AORTITIS' AND `First Date` IS NOT NULL ORDER BY `First Date` ASC, ID DESC LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1210",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.LDH",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the average index of the lactate dehydrogenase (LDH) for all patients with lactate dehydrogenase (LDH) within the normal range.",
+  "gold_sql": "SELECT AVG(LDH) FROM Laboratory WHERE LDH < 500"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1253",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.IGA",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "For the patient who has the highest Ig A within the normal range, what is his or her diagnosis?",
+  "gold_sql": "SELECT patientData.Diagnosis FROM Patient AS patientData INNER JOIN Laboratory AS labData ON patientData.ID = labData.ID WHERE labData.IGA BETWEEN 80 AND 500 ORDER BY labData.IGA DESC, patientData.ID LIMIT 1"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1346",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.phone",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Tell the phone number of \"Carlo Jacobs\".",
+  "gold_sql": "SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1362",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "zip_code.county",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 41877,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many cities are there in Orange County, Virginia?",
+  "gold_sql": "SELECT COUNT(city) FROM zip_code WHERE county = 'Orange County' AND state = 'Virginia'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1368",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "major.major_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 113,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What does the person with the phone number \"809-555-3360\" major in?",
+  "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.phone = '809-555-3360'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1378",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "budget.spent",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 52,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the highest amount of budget spend for an event?",
+  "gold_sql": "SELECT MAX(spent) FROM budget"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1380",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "budget.spent",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 52,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the total amount of money spent for food?",
+  "gold_sql": "SELECT SUM(spent) FROM budget WHERE category = 'Food'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1393",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.email",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Provide the full name and email address of the Student_Club's Secretary.",
+  "gold_sql": "SELECT first_name, last_name, email FROM member WHERE position = 'Secretary'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1397",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "budget.category",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 52,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "On average, how much did the Student_Club spend on food for the typical event in the past?",
+  "gold_sql": "SELECT SUM(spent) / COUNT(spent) FROM budget WHERE category = 'Food' AND event_status = 'Closed'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1424",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.position",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Among the members, how many of them have an extra large t-shirt size?",
+  "gold_sql": "SELECT COUNT(member_id) FROM member WHERE position = 'Member' AND t_shirt_size = 'X-Large'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1435",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "event.event_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 42,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the names of closed event as \"game\" that was closed from 3/15/2019 to 3/20/2020.",
+  "gold_sql": "SELECT DISTINCT event_name FROM event WHERE type = 'Game' AND date(SUBSTR(event_date, 1, 10)) BETWEEN '2019-03-15' AND '2020-03-20' AND status = 'Closed'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1515",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "customers.Segment",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32461,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "gasstations.Segment",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What segment did the customer have at 2012/8/23 21:20:00?",
+  "gold_sql": "SELECT T2.Segment FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.date = '2012-08-23' AND T1.time = '21:20:00'"
+ },
+ {
+  "model": "qwen3_0_6b",
+  "question_id": "1521",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "transactions_1k.Time",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1000,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "For all the transactions happened during 8:00-9:00 in 2012/8/26, how many happened in CZE?",
+  "gold_sql": "SELECT COUNT(T1.TransactionID) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date = '2012-08-26' AND T1.Time BETWEEN '08:00:00' AND '09:00:00' AND T2.Country = 'CZE'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "58",
+  "db_id": "california_schools",
+  "split": "B",
+  "removed": "schools.Ext",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 17686,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the phone number and extension number for the school with the zip code 95203-3704? Indicate the school's name.",
+  "gold_sql": "SELECT Phone, Ext, School FROM schools WHERE Zip = '95203-3704'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "64",
+  "db_id": "california_schools",
+  "split": "B",
+  "removed": "schools.MailCity",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 17686,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the total number of schools with a mailing city in Hickman belonging to the charter number 00D4?",
+  "gold_sql": "SELECT COUNT(*) FROM schools WHERE CharterNum = '00D4' AND MailCity = 'Hickman'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "90",
+  "db_id": "financial",
+  "split": "B",
+  "removed": "account.district_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 4500,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "client.district_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "district.district_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "account.district_id->district.district_id"
+  ],
+  "question": "How many accounts who have region in Prague are eligible for loans?",
+  "gold_sql": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN loan AS T2 ON T1.account_id = T2.account_id INNER JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T3.A3 = 'Prague'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "107",
+  "db_id": "financial",
+  "split": "B",
+  "removed": "district.district_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 77,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "account.district_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "client.district_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "account.district_id->district.district_id",
+   "client.district_id->district.district_id"
+  ],
+  "question": "What is the gender of the oldest client who opened his/her account in the highest average salary branch?",
+  "gold_sql": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "120",
+  "db_id": "financial",
+  "split": "B",
+  "removed": "account.date",
+  "removed_type": "DATE",
+  "removed_is_pk": false,
+  "table_rows": 4500,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "trans.date",
+    "overlap": 0.701,
+    "types": [
+     "DATE",
+     "DATE"
+    ]
+   },
+   {
+    "column": "loan.date",
+    "overlap": 0.21,
+    "types": [
+     "DATE",
+     "DATE"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance.",
+  "gold_sql": "SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "165",
+  "db_id": "financial",
+  "split": "B",
+  "removed": "trans.trans_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 1056320,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Please list all the transactions made by accounts from district 5.",
+  "gold_sql": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 5"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "167",
+  "db_id": "financial",
+  "split": "B",
+  "removed": "disp.disp_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 5369,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "card.disp_id",
+    "overlap": 0.166,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "card.disp_id->disp.disp_id"
+  ],
+  "question": "List all the clients' IDs whose junior credit cards were issued after 1996.",
+  "gold_sql": "SELECT T2.client_id FROM card AS T1 INNER JOIN disp AS T2 ON T1.disp_id = T2.disp_id WHERE T1.type = 'junior' AND T1.issued >= '1997-01-01'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "235",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "molecule.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 343,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "atom.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "bond.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "atom.molecule_id->molecule.molecule_id",
+   "bond.molecule_id->molecule.molecule_id"
+  ],
+  "question": "How many molecules are carcinogenic and have the bromine element?",
+  "gold_sql": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'br'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "238",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "bond.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 9156,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "atom.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "molecule.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "bond.molecule_id->molecule.molecule_id"
+  ],
+  "question": "How many molecules have a triple bond type?",
+  "gold_sql": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.bond_type = '#'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "240",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "atom.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 9111,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "bond.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "molecule.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "atom.molecule_id->molecule.molecule_id"
+  ],
+  "question": "List all the elements of the toxicology of the molecule \"TR004\".",
+  "gold_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR004'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "249",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "connected.bond_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 18312,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "bond.bond_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "connected.bond_id->bond.bond_id"
+  ],
+  "question": "What are the elements of the atoms of TR144_8_19?",
+  "gold_sql": "SELECT DISTINCT T2.element \nFROM connected AS T1 \nINNER JOIN atom AS T2 ON T2.atom_id IN (T1.atom_id, T1.atom_id2)\nWHERE T1.bond_id = 'TR144_8_19'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "278",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "bond.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 9156,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "atom.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "molecule.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "bond.molecule_id->molecule.molecule_id"
+  ],
+  "question": "How many of the single bond type molecules are non-carcinogenic?",
+  "gold_sql": "SELECT COUNT(DISTINCT T2.molecule_id) FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '-' AND T1.bond_type = '-'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "279",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "molecule.label",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 343,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the label for bond ID TR001_10_11?",
+  "gold_sql": "SELECT T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_id = 'TR001_10_11'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "299",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "molecule.molecule_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 343,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "atom.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "bond.molecule_id",
+    "overlap": 1.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "atom.molecule_id->molecule.molecule_id",
+   "bond.molecule_id->molecule.molecule_id"
+  ],
+  "question": "Is molecule TR124 carcinogenic?",
+  "gold_sql": "SELECT T.label FROM molecule AS T WHERE T.molecule_id = 'TR124'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "321",
+  "db_id": "toxicology",
+  "split": "B",
+  "removed": "connected.atom_id2",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 18312,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "connected.atom_id2->atom.atom_id"
+  ],
+  "question": "What is the molecule of atom id \"TR000_2\" and atom id 2 \"TR000_4\"?",
+  "gold_sql": "SELECT T1.molecule_id FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.atom_id = 'TR000_2' AND T2.atom_id2 = 'TR000_4'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "342",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.convertedManaCost",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the card names with value that cost more converted mana.",
+  "gold_sql": "SELECT DISTINCT name FROM cards WHERE ConvertedManaCost = (SELECT MAX(ConvertedManaCost) FROM cards)"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "348",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "rulings.uuid",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 87769,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "legalities.uuid",
+    "overlap": 0.462,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "cards.uuid",
+    "overlap": 0.46,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "foreign_data.uuid",
+    "overlap": 0.353,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "rulings.uuid->cards.uuid"
+  ],
+  "question": "Describe the information about rulings for card named 'Sublime Epiphany' with number 74s.",
+  "gold_sql": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Sublime Epiphany' AND T1.number = '74s'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "358",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.borderColor",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the border color of card \"Ancestor's Chosen\"?",
+  "gold_sql": "SELECT DISTINCT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "366",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "legalities.format",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 427907,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the rule of playing card \"Benalish Knight\"?",
+  "gold_sql": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "378",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.cardKingdomId",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What are the foiled cards that are incredibly powerful when paired with non foiled cards? List the IDs.",
+  "gold_sql": "SELECT id FROM cards WHERE cardKingdomId IS NOT NULL AND cardKingdomFoilId IS NOT NULL"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "385",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "rulings.text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 87769,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "cards.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "foreign_data.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Write down the ruling of Beacon of Immortality.",
+  "gold_sql": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Beacon of Immortality'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "404",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "set_translations.language",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1210,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "foreign_data.language",
+    "overlap": 0.625,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Indicates the name of all the languages into which the set whose number of cards is 309 is translated.",
+  "gold_sql": "SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.baseSetSize = 309"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "424",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.isTextless",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What proportion of cards do not have a text box with a normal layout?",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN isTextless = 1 AND layout = 'normal' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*)\nFROM cards;"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "425",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.subtypes",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What are the card numbers that don't have multiple faces on a single card and have the subtypes Angel and Wizard?",
+  "gold_sql": "SELECT id FROM cards WHERE subtypes = 'Angel,Wizard' AND side IS NULL"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "428",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "sets.code",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 551,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "set_translations.setCode->sets.code"
+  ],
+  "question": "What is the name of set number 5 and its translation?",
+  "gold_sql": "SELECT T1.name, T2.translation FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.id = 5 GROUP BY T1.name, T2.translation"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "455",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.isPromo",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which of the cards that are a promotional painting have multiple faces on the same card? Please list their names.",
+  "gold_sql": "SELECT DISTINCT name FROM cards WHERE isPromo = 1 AND side IS NOT NULL"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "470",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.setCode",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "set_translations.setCode",
+    "overlap": 0.226,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "When was the set of cards with \"Ancestor's Chosen\" released?",
+  "gold_sql": "SELECT DISTINCT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Ancestor''s Chosen'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "516",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "cards.artist",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 56822,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many cards did Volkan BaÇµa illustrated whose foreign language is in French?",
+  "gold_sql": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.artist = 'Volkan Baǵa' AND T2.language = 'French'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "527",
+  "db_id": "card_games",
+  "split": "B",
+  "removed": "rulings.text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 87769,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "cards.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "foreign_data.text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What are the rulings for the card named and designed by Kev Walker? List them in descending order of dates.",
+  "gold_sql": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T2.uuid = T1.uuid WHERE T1.artist = 'Kev Walker' ORDER BY T2.date DESC"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "537",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.OwnerUserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "posts.OwnerUserId->users.Id"
+  ],
+  "question": "How many posts does the user csgillespie own?",
+  "gold_sql": "SELECT COUNT(T1.id) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "562",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.Id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "badges.Id",
+    "overlap": 0.597,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "comments.Id",
+    "overlap": 0.385,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.Id",
+    "overlap": 0.325,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "users.Id",
+    "overlap": 0.32,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postHistory.Id",
+    "overlap": 0.25,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id",
+   "postHistory.PostId->posts.Id",
+   "postLinks.RelatedPostId->posts.Id",
+   "postLinks.PostId->posts.Id",
+   "posts.ParentId->posts.Id",
+   "tags.ExcerptPostId->posts.Id",
+   "votes.PostId->posts.Id"
+  ],
+  "question": "For the post which got 1910 view counts, how many comments does it get?",
+  "gold_sql": "SELECT COUNT(T1.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.PostId WHERE T1.ViewCount = 1910"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "574",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "users.WebsiteUrl",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 40325,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which user has the website URL listed at 'http://stackoverflow.com'",
+  "gold_sql": "SELECT DisplayName FROM users WHERE WebsiteUrl = 'http://stackoverflow.com'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "579",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.PostId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.PostId",
+    "overlap": 0.581,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postLinks.PostId",
+    "overlap": 0.108,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.PostId",
+    "overlap": 0.096,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id"
+  ],
+  "question": "Write all comments made on the post titled 'How does gentle boosting differ from AdaBoost?'",
+  "gold_sql": "SELECT T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'How does gentle boosting differ from AdaBoost?'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "616",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.Score",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "posts.Score",
+    "overlap": 0.277,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the comment's rating score of the post which was created on 7/19/2010 7:19:56 PM",
+  "gold_sql": "SELECT T1.Score FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.CreationDate = '2010-07-19 19:19:56.0'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "629",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "votes.CreationDate",
+  "removed_type": "DATE",
+  "removed_is_pk": false,
+  "table_rows": 38930,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "comments.CreationDate",
+    "overlap": 0.0,
+    "types": [
+     "DATE",
+     "DATETIME"
+    ]
+   },
+   {
+    "column": "postHistory.CreationDate",
+    "overlap": 0.0,
+    "types": [
+     "DATE",
+     "DATETIME"
+    ]
+   },
+   {
+    "column": "postLinks.CreationDate",
+    "overlap": 0.0,
+    "types": [
+     "DATE",
+     "DATETIME"
+    ]
+   },
+   {
+    "column": "users.CreationDate",
+    "overlap": 0.0,
+    "types": [
+     "DATE",
+     "DATETIME"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Calculate the ratio of votes in 2010 and 2011.",
+  "gold_sql": "SELECT CAST(SUM(IIF(STRFTIME('%Y', CreationDate) = '2010', 1, 0)) AS REAL) / NULLIF(SUM(IIF(STRFTIME('%Y', CreationDate) = '2011', 1, 0)), 0) FROM votes"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "636",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.PostId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.PostId",
+    "overlap": 0.581,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postLinks.PostId",
+    "overlap": 0.108,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.PostId",
+    "overlap": 0.096,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id"
+  ],
+  "question": "How many negative comments did Neil McGuigan get in his posts?",
+  "gold_sql": "SELECT COUNT(T3.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId INNER JOIN comments AS T3 ON T2.Id = T3.PostId WHERE T1.DisplayName = 'Neil McGuigan' AND T3.Score < 60"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "653",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.OwnerUserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "posts.OwnerUserId->users.Id"
+  ],
+  "question": "What is the owner's display name of the most popular post?",
+  "gold_sql": "SELECT DisplayName FROM users WHERE Id = ( SELECT OwnerUserId FROM posts ORDER BY ViewCount DESC LIMIT 1 )"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "671",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "badges.UserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 79851,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.UserId",
+    "overlap": 0.709,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "comments.UserId",
+    "overlap": 0.475,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.UserId",
+    "overlap": 0.019,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "badges.UserId->users.Id"
+  ],
+  "question": "What is the display name of the user who acquired the first Autobiographer badge?",
+  "gold_sql": "SELECT T1.DisplayName \nFROM users AS T1 \nINNER JOIN badges AS T2 ON T1.Id = T2.UserId \nWHERE T2.`Name` = 'Autobiographer' \nORDER BY T2.Date ASC, T2.Id ASC \nLIMIT 1;"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "695",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "badges.Name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 79851,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many users were awarded with 'Citizen Patrol' badge?",
+  "gold_sql": "SELECT COUNT(DISTINCT UserId) FROM badges WHERE Name = 'Citizen Patrol'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "698",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.AnswerCount",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many comments and answers were left by the users on the post with the title 'Clustering 1D data'?",
+  "gold_sql": "SELECT CommentCount, AnswerCount FROM posts WHERE Title = 'Clustering 1D data';"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "707",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "posts.Id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 91966,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "badges.Id",
+    "overlap": 0.597,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "comments.Id",
+    "overlap": 0.385,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.Id",
+    "overlap": 0.325,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "users.Id",
+    "overlap": 0.32,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postHistory.Id",
+    "overlap": 0.25,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id",
+   "postHistory.PostId->posts.Id",
+   "postLinks.RelatedPostId->posts.Id",
+   "postLinks.PostId->posts.Id",
+   "posts.ParentId->posts.Id",
+   "tags.ExcerptPostId->posts.Id",
+   "votes.PostId->posts.Id"
+  ],
+  "question": "Among the posts with views ranging from 100 to 150, what is the comment with the highest score?",
+  "gold_sql": "SELECT Text FROM comments WHERE PostId IN ( SELECT Id FROM posts WHERE ViewCount BETWEEN 100 AND 150 ) ORDER BY Score DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "708",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.Text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.Text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "List the creation date and age of the user that commented with webiste.",
+  "gold_sql": "SELECT T2.CreationDate, T2.Age FROM comments AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T1.text LIKE '%http://%'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "710",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.PostId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.PostId",
+    "overlap": 0.581,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "postLinks.PostId",
+    "overlap": 0.108,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.PostId",
+    "overlap": 0.096,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.PostId->posts.Id"
+  ],
+  "question": "In posts with 1 comment, how many of the comments have 0 score?",
+  "gold_sql": "SELECT COUNT(T1.id)\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T2.CommentCount = 1 AND T1.Score = 0;"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "712",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.Text",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.Text",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the post ID and the comments commented in the post titled by \"Group differences on a five point Likert item\"?",
+  "gold_sql": "SELECT T2.Id, T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'Group differences on a five point Likert item'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "714",
+  "db_id": "codebase_community",
+  "split": "B",
+  "removed": "comments.UserId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 174285,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "postHistory.UserId",
+    "overlap": 0.575,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "badges.UserId",
+    "overlap": 0.475,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "votes.UserId",
+    "overlap": 0.026,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "comments.UserId->users.Id"
+  ],
+  "question": "List the comments commented by the user with a username of Harvey Motulsky.",
+  "gold_sql": "SELECT T1.Text FROM comments AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'Harvey Motulsky'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "724",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Please list the superhero names of all the superheroes that have blue eyes and blond hair.",
+  "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id INNER JOIN colour AS T3 ON T1.hair_colour_id = T3.id WHERE T2.colour = 'Blue' AND T3.colour = 'Blond'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "745",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "publisher.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 25,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.714,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "race.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.24,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "alignment.id",
+    "overlap": 0.16,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.15,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.publisher_id->publisher.id"
+  ],
+  "question": "Give the publisher ID of Star Trek.",
+  "gold_sql": "SELECT id FROM publisher WHERE publisher_name = 'Star Trek'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "752",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Give the name of the alien superheroes.",
+  "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Alien'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "755",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "race.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 61,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.574,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "publisher.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.365,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.098,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superhero.id",
+    "overlap": 0.081,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.race_id->race.id"
+  ],
+  "question": "List down at least five full name of Demi-God superheroes.",
+  "gold_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Demi-God'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "760",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.height_cm",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics?",
+  "gold_sql": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.height_cm BETWEEN 150 AND 180"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "765",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superpower.power_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 167,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many heroes have stealth power?",
+  "gold_sql": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Stealth'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "767",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.skin_colour_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "superhero.skin_colour_id->colour.id"
+  ],
+  "question": "What is the proportion of superheroes with no skin colour?",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN skin_colour_id = 1 THEN 1 ELSE 0 END) AS REAL) / COUNT(*) FROM superhero"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "772",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "gender.gender",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 3,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the eyes, hair and skin colour of all female superheroes published by Dark Horse Comics.",
+  "gold_sql": "SELECT T1.eye_colour_id, T1.hair_colour_id, T1.skin_colour_id FROM superhero AS T1 INNER JOIN publisher AS T2 ON T2.id = T1.publisher_id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.gender = 'Female'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "784",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "race.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 61,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "colour.id",
+    "overlap": 0.574,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "publisher.id",
+    "overlap": 0.41,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superpower.id",
+    "overlap": 0.365,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "attribute.id",
+    "overlap": 0.098,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "superhero.id",
+    "overlap": 0.081,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "superhero.race_id->race.id"
+  ],
+  "question": "Provide the full names of vampire heroes.",
+  "gold_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Vampire'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "793",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.gender_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "superhero.gender_id->gender.id"
+  ],
+  "question": "Among the superheroes with the race of god/eternal, how many of them are male",
+  "gold_sql": "SELECT COUNT(*) FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T1.race_id = 21 AND T1.gender_id = 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "798",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "publisher.publisher_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 25,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the publisher for Hawkman, Karate Kid and Speedy?",
+  "gold_sql": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T1.superhero_name IN ('Hawkman', 'Karate Kid', 'Speedy')"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "821",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superpower.power_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 167,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List down Ajax's superpowers.",
+  "gold_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = 'Ajax'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "826",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Identify the heaviest superhero in DC Comics.",
+  "gold_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "832",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Name the tallest superhero.",
+  "gold_sql": "SELECT superhero_name FROM superhero ORDER BY height_cm DESC, superhero_name ASC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "833",
+  "db_id": "superhero",
+  "split": "B",
+  "removed": "superhero.superhero_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 750,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Name the superhero, otherwise known as Charles Chandler.",
+  "gold_sql": "SELECT superhero_name FROM superhero WHERE full_name = 'Charles Chandler'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "859",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "qualifying.driverId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 6967,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "lapTimes.driverId",
+    "overlap": 0.789,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "pitStops.driverId",
+    "overlap": 0.358,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "drivers.driverId",
+    "overlap": 0.18,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "results.driverId",
+    "overlap": 0.18,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "driverStandings.driverId",
+    "overlap": 0.178,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "qualifying.driverId->drivers.driverId"
+  ],
+  "question": "What's Bruno Senna's Q1 result in the qualifying race No. 354?",
+  "gold_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "863",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "seasons.year",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 68,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "races.year",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.year->seasons.year"
+  ],
+  "question": "Show me the season page of year when the race No. 901 took place.",
+  "gold_sql": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "868",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.circuitId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "circuits.circuitId",
+    "overlap": 0.986,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.circuitId->circuits.circuitId"
+  ],
+  "question": "Where is Malaysian Grand Prix held? Give the location coordinates.",
+  "gold_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'Malaysian Grand Prix'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "920",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "circuits.name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 72,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "sqlite_sequence.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     ""
+    ]
+   },
+   {
+    "column": "constructors.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "races.name",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Please list all the years that Silverstone Circuit was used in a Formula_1 race.",
+  "gold_sql": "SELECT DISTINCT T2.year FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Silverstone Circuit'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "923",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.circuitId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "circuits.circuitId",
+    "overlap": 0.986,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.circuitId->circuits.circuitId"
+  ],
+  "question": "How many Formula_1 races took place on the circuits in Italy?",
+  "gold_sql": "SELECT COUNT(T2.circuitId) FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.country = 'Italy'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "927",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "results.fastestLapSpeed",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 23179,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which driver created the fastest lap speed in a Formula_1 race? Please give both his forename and surname.",
+  "gold_sql": "SELECT T1.forename, T1.surname FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE T2.fastestLapTime IS NOT NULL ORDER BY T2.fastestLapSpeed DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "934",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.year",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "seasons.year",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.year->seasons.year"
+  ],
+  "question": "Which driver was in the no. 4 grid formation when starting the race in 1989's Australian Grand Prix? Please give his forename and surname.",
+  "gold_sql": "SELECT T3.forename, T3.surname FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T2.grid = 4 AND T1.name = 'Australian Grand Prix' AND T1.year = 1989"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "961",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "results.raceId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 23179,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "races.raceId",
+    "overlap": 0.994,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "driverStandings.raceId",
+    "overlap": 0.977,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "constructorResults.raceId",
+    "overlap": 0.912,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "constructorStandings.raceId",
+    "overlap": 0.911,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "lapTimes.raceId",
+    "overlap": 0.387,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "results.raceId->races.raceId"
+  ],
+  "question": "Which race has the shortest actual finishing time? Please give the name and year.",
+  "gold_sql": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN results AS T2 on T1.raceId = T2.raceId WHERE T2.milliseconds IS NOT NULL ORDER BY T2.milliseconds LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "965",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.year",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "seasons.year",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.year->seasons.year"
+  ],
+  "question": "List out the Id number of races which were hold in 2009.",
+  "gold_sql": "SELECT raceId FROM races WHERE year = 2009"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "969",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "drivers.nationality",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 840,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "constructors.nationality",
+    "overlap": 0.477,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "How many British drivers who were born in 1980?",
+  "gold_sql": "SELECT COUNT(driverId) FROM drivers WHERE nationality = 'British' AND STRFTIME('%Y', dob) = '1980'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "972",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "results.fastestLapTime",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 23179,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which drivers who were born in 1971 and has the fastest lap time on the race? Give id and code of these drivers.",
+  "gold_sql": "SELECT DISTINCT T2.driverId, T2.code FROM results AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE STRFTIME('%Y', T2.dob) = '1971' AND T1.fastestLapTime IS NOT NULL"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "987",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "results.rank",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 23179,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the average fastest lap time of the top 10 drivers in the 2006 United States Grand Prix?",
+  "gold_sql": "SELECT AVG(T1.fastestLapTime) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank < 11 AND T2.year = 2006 AND T2.name = 'United States Grand Prix'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1001",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "qualifying.raceId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 6967,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "lapTimes.raceId",
+    "overlap": 0.719,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "pitStops.raceId",
+    "overlap": 0.389,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "constructorResults.raceId",
+    "overlap": 0.352,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "constructorStandings.raceId",
+    "overlap": 0.352,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "results.raceId",
+    "overlap": 0.336,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "qualifying.raceId->races.raceId"
+  ],
+  "question": "What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?",
+  "gold_sql": "SELECT T2.forename, T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE q3 IS NOT NULL AND T3.year = 2008 AND T3.circuitId IN ( SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit' ) ORDER BY CAST(SUBSTR(q3, 1, INSTR(q3, ':') - 1) AS INTEGER) * 60 + CAST(SUBSTR(q3, INSTR(q3, ':') + 1, INSTR(q3, '.') - INSTR(q3, ':') - 1) AS REAL) + CAST(SUBSTR(q3, INSTR(q3, '.') + 1) AS REAL) / 1000 ASC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1019",
+  "db_id": "formula_1",
+  "split": "B",
+  "removed": "races.circuitId",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 954,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "circuits.circuitId",
+    "overlap": 0.986,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "races.circuitId->circuits.circuitId"
+  ],
+  "question": "What is the average lap time in milliseconds of all the lap records set on the various circuits in Italy?",
+  "gold_sql": "SELECT AVG(T1.milliseconds) \nFROM lapTimes AS T1 \nINNER JOIN races AS T2 ON T1.raceId = T2.raceId \nINNER JOIN circuits AS T3 ON T2.circuitId = T3.circuitId \nWHERE T3.country = 'Italy'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1020",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id"
+  ],
+  "question": "Which player has the highest overall rating? Indicate the player's api id.",
+  "gold_sql": "SELECT player_api_id FROM Player_Attributes ORDER BY overall_rating DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1044",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.birthday",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List the football players with a birthyear of 1970 and a birthmonth of October.",
+  "gold_sql": "SELECT player_name FROM Player WHERE SUBSTR(birthday, 1, 7) = '1970-10'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1050",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.preferred_foot",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the preferred foot when attacking of the youngest football player?",
+  "gold_sql": "SELECT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id ORDER BY t1.birthday DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1066",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Team.team_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 299,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Team_Attributes.team_api_id",
+    "overlap": 0.963,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Team_Attributes.team_api_id->Team.team_api_id",
+   "Match.away_team_api_id->Team.team_api_id",
+   "Match.home_team_api_id->Team.team_api_id"
+  ],
+  "question": "What is the passing class of CLB team?",
+  "gold_sql": "SELECT t2.buildUpPlayPassingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'CLB'\nORDER BY t2.id DESC \nLIMIT 1;"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1101",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Match.country_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 25979,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "League.country_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What is the average number of goals made by Parma as the away team while playing in Italy?",
+  "gold_sql": "SELECT CAST(SUM(T1.away_team_goal) AS REAL) / COUNT(T1.id) FROM \"Match\" AS T1 INNER JOIN TEAM AS T2 ON T1.away_team_api_id = T2.team_api_id INNER JOIN Country AS T3 ON T1.country_id = T3.id WHERE T2.team_long_name = 'Parma' AND T3.name = 'Italy'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1105",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player_Attributes.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id",
+   "Match.away_player_11->Player.player_api_id",
+   "Match.away_player_10->Player.player_api_id",
+   "Match.away_player_9->Player.player_api_id",
+   "Match.away_player_8->Player.player_api_id",
+   "Match.away_player_7->Player.player_api_id",
+   "Match.away_player_6->Player.player_api_id",
+   "Match.away_player_5->Player.player_api_id",
+   "Match.away_player_4->Player.player_api_id",
+   "Match.away_player_3->Player.player_api_id",
+   "Match.away_player_2->Player.player_api_id",
+   "Match.away_player_1->Player.player_api_id",
+   "Match.home_player_11->Player.player_api_id",
+   "Match.home_player_10->Player.player_api_id",
+   "Match.home_player_9->Player.player_api_id",
+   "Match.home_player_8->Player.player_api_id",
+   "Match.home_player_7->Player.player_api_id",
+   "Match.home_player_6->Player.player_api_id",
+   "Match.home_player_5->Player.player_api_id",
+   "Match.home_player_4->Player.player_api_id",
+   "Match.home_player_3->Player.player_api_id",
+   "Match.home_player_2->Player.player_api_id",
+   "Match.home_player_1->Player.player_api_id"
+  ],
+  "question": "How was Francesco Migliore's attacking work rate on 2015/5/1?",
+  "gold_sql": "SELECT t2.attacking_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.`date` LIKE '2015-05-01%' AND t1.player_name = 'Francesco Migliore'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1116",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player.player_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 11060,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "List down the tallest players' name.",
+  "gold_sql": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1121",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Match.home_team_goal",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 25979,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Calculate the total home team goal scored by home teams whose player 1's age is 30 years old and below.",
+  "gold_sql": "SELECT SUM(t2.home_team_goal) FROM Player AS t1 INNER JOIN Match AS t2 ON t1.player_api_id = t2.home_player_1 WHERE datetime(CURRENT_TIMESTAMP, 'localtime') - datetime(T1.birthday) < 31"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1137",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "Match.id",
+    "overlap": 0.141,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Player.id",
+    "overlap": 0.06,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team_Attributes.id",
+    "overlap": 0.008,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Team.id",
+    "overlap": 0.002,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "League.id",
+    "overlap": 0.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "What percentage of players have a strength and stamina score of more than 80?",
+  "gold_sql": "SELECT CAST(COUNT(CASE WHEN strength > 80 AND stamina > 80 THEN id ELSE NULL END) AS REAL) * 100 / COUNT(id) FROM Player_Attributes t"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1140",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.sprint_speed",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What are Alexis Blin's latest sprint speed, agility, and acceleration scores?",
+  "gold_sql": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE player_api_id IN ( SELECT player_api_id FROM Player WHERE player_name = 'Alexis Blin' ) ORDER BY date DESC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1143",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Match.league_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 25979,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What was the highest score of the home team in the Netherlands Eredivisie league?",
+  "gold_sql": "SELECT MAX(t2.home_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t1.name = 'Netherlands Eredivisie'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1147",
+  "db_id": "european_football_2",
+  "split": "B",
+  "removed": "Player_Attributes.player_api_id",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 183978,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Player.player_api_id",
+    "overlap": 1.0,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Player_Attributes.player_api_id->Player.player_api_id"
+  ],
+  "question": "Please name one player whose overall strength is the greatest.",
+  "gold_sql": "SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes) ORDER BY t1.player_name LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1162",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Patient.SEX",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 1238,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many female patients who came at the hospital in 1997 was immediately followed at the outpatient clinic?",
+  "gold_sql": "SELECT COUNT(*) FROM Patient WHERE STRFTIME('%Y', Description) = '1997' AND SEX = 'F' AND Admission = '-'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1208",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.ID",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Patient.ID",
+    "overlap": 0.244,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Examination.ID",
+    "overlap": 0.057,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Laboratory.ID->Patient.ID"
+  ],
+  "question": "Provide IDs for male patients with ALT glutamic pylvic transaminase (GPT) that have history of ALT glutamic pylvic transaminase (GPT) exceed the normal range.",
+  "gold_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'M' AND T2.GPT >= 60"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1209",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Patient.ID",
+  "removed_type": "INTEGER",
+  "removed_is_pk": true,
+  "table_rows": 1238,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "Laboratory.ID",
+    "overlap": 0.244,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "Examination.ID",
+    "overlap": 0.056,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "Examination.ID->Patient.ID",
+   "Laboratory.ID->Patient.ID"
+  ],
+  "question": "Please provide the diagnosis of patients with ALT glutamic pylvic transaminase beyond the normal range by ascending order of their date of birth.",
+  "gold_sql": "SELECT DISTINCT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GPT > 60 ORDER BY T1.Birthday ASC"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1210",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.LDH",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the average index of the lactate dehydrogenase (LDH) for all patients with lactate dehydrogenase (LDH) within the normal range.",
+  "gold_sql": "SELECT AVG(LDH) FROM Laboratory WHERE LDH < 500"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1253",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.IGA",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "For the patient who has the highest Ig A within the normal range, what is his or her diagnosis?",
+  "gold_sql": "SELECT patientData.Diagnosis FROM Patient AS patientData INNER JOIN Laboratory AS labData ON patientData.ID = labData.ID WHERE labData.IGA BETWEEN 80 AND 500 ORDER BY labData.IGA DESC, patientData.ID LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1264",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.C4",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Among the patients have blood clots in veins, how many of them have a normal level of complement 4?",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.C4 > 10 AND T1.Diagnosis = 'APS'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1271",
+  "db_id": "thrombosis_prediction",
+  "split": "B",
+  "removed": "Laboratory.SSA",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 13908,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many patients with a normal anti-SSA came to the hospital before 2000?",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSA IN ('negative', '0') AND STRFTIME('%Y', T2.Date) < '2000'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1312",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "major.major_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 113,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "member.link_to_major->major.major_id"
+  ],
+  "question": "What's Angela Sanders's major?",
+  "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.first_name = 'Angela' AND T1.last_name = 'Sanders'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1329",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.zip",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "member.zip->zip_code.zip_code"
+  ],
+  "question": "What county did Sherri Ramsey grew up?",
+  "gold_sql": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Sherri' AND T1.last_name = 'Ramsey'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1336",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "major.major_id",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 113,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "member.link_to_major->major.major_id"
+  ],
+  "question": "What department offers the major that Pierce and Guidi took?",
+  "gold_sql": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.last_name = 'Pierce' OR T1.last_name = 'Guidi'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1346",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.phone",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Tell the phone number of \"Carlo Jacobs\".",
+  "gold_sql": "SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1354",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.position",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "State the major name for the Vice President of the club.",
+  "gold_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'Vice President'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1356",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.link_to_major",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [],
+  "foreign_keys": [
+   "member.link_to_major->major.major_id"
+  ],
+  "question": "Which department was the President of the club in?",
+  "gold_sql": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1362",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "zip_code.county",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 41877,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many cities are there in Orange County, Virginia?",
+  "gold_sql": "SELECT COUNT(city) FROM zip_code WHERE county = 'Orange County' AND state = 'Virginia'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1372",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "member.first_name",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 33,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "When did the member, Casey Mason, received the income?",
+  "gold_sql": "SELECT T2.date_received FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Casey' AND T1.last_name = 'Mason'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1378",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "budget.spent",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 52,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "What is the highest amount of budget spend for an event?",
+  "gold_sql": "SELECT MAX(spent) FROM budget"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1413",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "expense.link_to_member",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "attendance.link_to_member",
+    "overlap": 0.1,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "income.link_to_member",
+    "overlap": 0.097,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "expense.link_to_member->member.member_id"
+  ],
+  "question": "Mention the zip code of members who incurred less than 50USD.",
+  "gold_sql": "SELECT T1.zip FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE T2.cost < 50"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1440",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "expense.link_to_member",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32,
+  "referenced": true,
+  "classification": "alt_cross_table",
+  "cross_table_same_name": [
+   {
+    "column": "attendance.link_to_member",
+    "overlap": 0.1,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   },
+   {
+    "column": "income.link_to_member",
+    "overlap": 0.097,
+    "types": [
+     "TEXT",
+     "TEXT"
+    ]
+   }
+  ],
+  "foreign_keys": [
+   "expense.link_to_member->member.member_id"
+  ],
+  "question": "List emails of people who paid more than 20 dollars from 9/10/2019 to 11/19/2019.",
+  "gold_sql": "SELECT DISTINCT T1.email\nFROM member AS T1\nINNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member\nWHERE date(SUBSTR(T2.expense_date, 1, 10)) BETWEEN '2019-09-10' AND '2019-11-19'\n  AND T2.cost > 20;"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1460",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "expense.expense_description",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Write the full name of the member who spent money for water, veggie tray and supplies and include the cost of it.",
+  "gold_sql": "SELECT T2.first_name, T2.last_name, T1.cost FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id WHERE T1.expense_description = 'Water, Veggie tray, supplies'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1464",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "income.date_received",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 36,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Write the full names of students who received funds on the date of 9/9/2019 and include the amount received.",
+  "gold_sql": "SELECT DISTINCT T1.first_name, T1.last_name, T2.amount \nFROM member AS T1 \nINNER JOIN income AS T2 ON T2.link_to_member = T1.member_id \nWHERE T2.date_received = '2019-09-09'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1465",
+  "db_id": "student_club",
+  "split": "B",
+  "removed": "expense.expense_description",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which budget category does the expense 'Posters' fall to?",
+  "gold_sql": "SELECT DISTINCT T2.category FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id WHERE T1.expense_description = 'Posters'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1470",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "gasstations.Country",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 5716,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "How many gas stations in CZE has Premium gas?",
+  "gold_sql": "SELECT COUNT(GasStationID) FROM gasstations WHERE Country = 'CZE' AND Segment = 'Premium'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1474",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "customers.Currency",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32461,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which customers, paying in CZK, consumed the most gas in 2011?",
+  "gold_sql": "SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T2.Date BETWEEN 201101 AND 201112 GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) DESC, T1.CustomerID ASC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1493",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "yearmonth.Date",
+  "removed_type": "TEXT",
+  "removed_is_pk": true,
+  "table_rows": 383282,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "transactions_1k.Date",
+    "overlap": 0.0,
+    "types": [
+     "TEXT",
+     "DATE"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "In February 2012, what percentage of customers consumed more than 528.3?",
+  "gold_sql": "SELECT CAST(SUM(IIF(Consumption > 528.3, 1, 0)) AS FLOAT) * 100 / COUNT(CustomerID)\nFROM yearmonth\nWHERE Date = '201202';"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1503",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "customers.Currency",
+  "removed_type": "TEXT",
+  "removed_is_pk": false,
+  "table_rows": 32461,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Please list the product description of the products bought in transactions in euro.",
+  "gold_sql": "SELECT DISTINCT T3.Description\nFROM transactions_1k AS T1 \nINNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID \nINNER JOIN products AS T3 ON T1.ProductID = T3.ProductID \nWHERE T2.Currency = 'EUR'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1512",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "transactions_1k.CustomerID",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 1000,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [
+   {
+    "column": "yearmonth.CustomerID",
+    "overlap": 0.017,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   },
+   {
+    "column": "customers.CustomerID",
+    "overlap": 0.016,
+    "types": [
+     "INTEGER",
+     "INTEGER"
+    ]
+   }
+  ],
+  "foreign_keys": [],
+  "question": "Which customer paid the most in 2012/8/25? If there is a tie, list any one customer.",
+  "gold_sql": "SELECT CustomerID FROM transactions_1k WHERE Date = '2012-08-25' GROUP BY CustomerID ORDER BY SUM(Price) DESC, CustomerID ASC LIMIT 1"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1522",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "yearmonth.Consumption",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 383282,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "There's one customer spent 214582.17 in the June of 2013, which currency did he/she use?",
+  "gold_sql": "SELECT T2.Currency FROM yearmonth AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Date = '201306' AND T1.Consumption = 214582.17"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1523",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "transactions_1k.CardID",
+  "removed_type": "INTEGER",
+  "removed_is_pk": false,
+  "table_rows": 1000,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which country was the card owner of No.667467 in?",
+  "gold_sql": "SELECT T2.Country FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.CardID = '667467'"
+ },
+ {
+  "model": "qwen2_5_coder_1_5b",
+  "question_id": "1527",
+  "db_id": "debit_card_specializing",
+  "split": "B",
+  "removed": "transactions_1k.Price",
+  "removed_type": "REAL",
+  "removed_is_pk": false,
+  "table_rows": 1000,
+  "referenced": true,
+  "classification": "no_alt",
+  "cross_table_same_name": [],
+  "foreign_keys": [],
+  "question": "Which gas station has the highest amount of revenue?",
+  "gold_sql": "SELECT GasStationID FROM transactions_1k GROUP BY GasStationID ORDER BY SUM(Price) DESC LIMIT 1"
+ }
+]

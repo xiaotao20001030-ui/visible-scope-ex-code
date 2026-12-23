@@ -1,0 +1,21 @@
+{
+  "sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/split_and_labels.json": "db70bcdee93be0e9470eb1faace11fc716780ad43689121132c8250fd3ee2a6a",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/results/dose_per_question.json": "e7f51b6e6b806caba03178c888008e3fe3ce32b2681cf83fede989204b839a55",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/dose.jsonl": "ab83cdf385ed1b740ac9d78d8cca3b2d26c652f3a352f6cb8202c5c1d1316870",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/audit_variants.jsonl": "21b9f4a8e5fb42446c18e691566ba1386b2e5d8f10a4840aaf16c9e1630809e7",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/audit_cases.json": "52a3897d49c5fa8264279e2a121f2dd6e5549d0644987bdf864ab817adb525a1",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/selection.json": "8f1e88be0891f755c6127085bb55c751e4f6696edcb1e52c48590ac7d9f2c583",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/prepare_audit.py": "b68203e9d4aebbc9f750ddff6a50e6fa19722999df0115e42c08a17ff8488c64",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/generate_audit.py": "c780b85c66c547552afc85bde6b0567c45ff403896763136a7f58272618594a5",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/evaluate_audit.py": "b36f09f631a8669e6f328949934d52b6c3b87aa7705dafc2a1b260bbd7659faf",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/missing_column_audit_20261109/PROTOCOL.md": "749a11d333a7a60d79f56dc4c5d6eb511a166d0edfcdbca33b03f4a8f15d3ce0"
+  },
+  "rows": 498,
+  "questions": 166,
+  "families": [
+    "drop1_order1",
+    "drop1_order2",
+    "drop1_order3"
+  ]
+}

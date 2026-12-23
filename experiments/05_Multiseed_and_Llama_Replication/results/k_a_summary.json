@@ -1,0 +1,52 @@
+{
+  "llama3_2_3b": {
+    "k8": {
+      "n": 767,
+      "correct": 164,
+      "ex_pct": 21.38200782268579,
+      "mean_columns": 8,
+      "mean_distractors": 4.15645371577575,
+      "gold_recall_pct": 72.09586696013696
+    },
+    "k16": {
+      "n": 767,
+      "correct": 171,
+      "ex_pct": 22.294654498044327,
+      "mean_columns": 15.530638852672752,
+      "mean_distractors": 10.973924380704041,
+      "gold_recall_pct": 85.47322083639031
+    },
+    "k24": {
+      "n": 767,
+      "correct": 173,
+      "ex_pct": 22.55541069100391,
+      "mean_columns": 22.65449804432855,
+      "mean_distractors": 17.807040417209908,
+      "gold_recall_pct": 90.9268769870384
+    },
+    "k32": {
+      "n": 767,
+      "correct": 175,
+      "ex_pct": 22.816166883963493,
+      "mean_columns": 29.486310299869622,
+      "mean_distractors": 24.460234680573663,
+      "gold_recall_pct": 94.27732942039619
+    },
+    "k48": {
+      "n": 767,
+      "correct": 170,
+      "ex_pct": 22.164276401564535,
+      "mean_columns": 41.98174706649283,
+      "mean_distractors": 36.76401564537158,
+      "gold_recall_pct": 97.87234042553192
+    },
+    "k64": {
+      "n": 767,
+      "correct": 175,
+      "ex_pct": 22.816166883963493,
+      "mean_columns": 52.20730117340287,
+      "mean_distractors": 46.92177314211212,
+      "gold_recall_pct": 99.1440449987772
+    }
+  }
+}

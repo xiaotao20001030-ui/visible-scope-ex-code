@@ -1,0 +1,1 @@
+[{"model": "qwen2_5_coder_1_5b", "question_id": "464", "db_id": "card_games", "split": "A", "archived_scores": {"first": 1, "retry": 1, "expand": 0, "always_patch": 1}, "read_only_recheck": [1, 1, 1], "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'"}]

@@ -1,0 +1,46 @@
+{
+  "n": 761,
+  "databases": 11,
+  "confidence_interval": "database cluster bootstrap",
+  "draws": 10000,
+  "bootstrap_seed": 20261206,
+  "correct": {
+    "add5": 254,
+    "hardadd5": 201,
+    "drop1": 158
+  },
+  "execution_pct": {
+    "add5": 33.37713534822602,
+    "hardadd5": 26.412614980289096,
+    "drop1": 20.76215505913272
+  },
+  "contrasts": {
+    "add5_minus_hardadd5": {
+      "delta_pp": 6.964520367936925,
+      "ci95_database_pp": [
+        4.125,
+        9.358038025911652
+      ],
+      "wins": 89,
+      "losses": 36
+    },
+    "hardadd5_minus_drop1": {
+      "delta_pp": 5.650459921156373,
+      "ci95_database_pp": [
+        1.1544011544011543,
+        9.798657718120806
+      ],
+      "wins": 106,
+      "losses": 63
+    },
+    "add5_minus_drop1": {
+      "delta_pp": 12.614980289093298,
+      "ci95_database_pp": [
+        7.009314305866941,
+        17.057291666666668
+      ],
+      "wins": 139,
+      "losses": 43
+    }
+  }
+}

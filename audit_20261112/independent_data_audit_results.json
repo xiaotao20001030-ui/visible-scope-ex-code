@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "checks": 827089,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "first_party_python_files": 32,
+    "hardcoded_path_locations": [
+      "audit_20261112/independent_data_audit.py:174",
+      "experiments/01_BIRD_Core_Dose_GRAST/prepare.py:13",
+      "experiments/02_Hard_Distractor/analyze_leakage.py:17",
+      "experiments/02_Hard_Distractor/analyze_leakage.py:20",
+      "experiments/02_Hard_Distractor/evaluate_hard.py:10",
+      "experiments/02_Hard_Distractor/exact_dose.py:8",
+      "experiments/02_Hard_Distractor/generate_hard.py:8",
+      "experiments/02_Hard_Distractor/prepare_hard.py:14",
+      "experiments/03_Missing_Column_Audit/evaluate_audit.py:11",
+      "experiments/03_Missing_Column_Audit/generate_audit.py:8",
+      "experiments/03_Missing_Column_Audit/prepare_audit.py:7",
+      "experiments/04_E3_Unified_Rerun/gen_e3.py:9",
+      "experiments/04_E3_Unified_Rerun/score_e3_v2.py:8",
+      "experiments/05_Multiseed_and_Llama_Replication/llama_experiment.py:27",
+      "scripts/materialize_runtime.py:21",
+      "scripts/materialize_runtime.py:22"
+    ],
+    "prediction_files": {
+      "dose/qwen3_0_6b": {
+        "predictions": 12272,
+        "empty_sql": 0
+      },
+      "dose/qwen2_5_coder_1_5b": {
+        "predictions": 12272,
+        "empty_sql": 0
+      }
+    },
+    "prediction_inventory": {
+      "files": 27,
+      "records": 127833,
+      "empty_sql_by_file": {},
+      "generation_errors_by_file": {}
+    }
+  }
+}

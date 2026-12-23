@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "problems": [],
+  "independent_selected_threshold": 0.85,
+  "threshold_grid_recomputed": [
+    {
+      "threshold": 0.25,
+      "correct": 13,
+      "right_to_wrong": 0,
+      "patches": 232,
+      "n": 236
+    },
+    {
+      "threshold": 0.4,
+      "correct": 13,
+      "right_to_wrong": 0,
+      "patches": 218,
+      "n": 236
+    },
+    {
+      "threshold": 0.55,
+      "correct": 13,
+      "right_to_wrong": 0,
+      "patches": 209,
+      "n": 236
+    },
+    {
+      "threshold": 0.7,
+      "correct": 13,
+      "right_to_wrong": 0,
+      "patches": 204,
+      "n": 236
+    },
+    {
+      "threshold": 0.85,
+      "correct": 13,
+      "right_to_wrong": 0,
+      "patches": 150,
+      "n": 236
+    },
+    {
+      "threshold": 1.01,
+      "correct": 12,
+      "right_to_wrong": 0,
+      "patches": 35,
+      "n": 236
+    }
+  ],
+  "per_question_rows": 1944,
+  "summary_cells_checked": 24,
+  "bootstrap_sanity": "point estimate checked to lie inside every reported interval"
+}

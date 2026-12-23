@@ -1,0 +1,120 @@
+{"question_id": "927", "question_index": 927, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "results.driverId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "523", "question_index": 523, "db_id": "card_games", "split": "B", "missing_gold_columns": ["set_translations.id", "set_translations.language", "sets.id", "sets.releaseDate"], "cohort": "new_missing_bm25_128"}
+{"question_id": "580", "question_index": 580, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["badges.UserId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "537", "question_index": 537, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.DisplayName", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "167", "question_index": 167, "db_id": "financial", "split": "B", "missing_gold_columns": ["disp.client_id", "disp.disp_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "553", "question_index": 553, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.DisplayName", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "383", "question_index": 383, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.id", "cards.uuid", "legalities.status", "legalities.uuid"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1116", "question_index": 1116, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.height"], "cohort": "new_missing_bm25_128"}
+{"question_id": "868", "question_index": 868, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["races.circuitId", "races.name"], "cohort": "new_missing_bm25_128"}
+{"question_id": "524", "question_index": 524, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.borderColor"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1097", "question_index": 1097, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.player_api_id", "Player.player_name", "Player_Attributes.player_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "505", "question_index": 505, "db_id": "card_games", "split": "B", "missing_gold_columns": ["sets.code"], "cohort": "new_missing_bm25_128"}
+{"question_id": "586", "question_index": 586, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.Id", "users.DisplayName", "users.Id", "votes.PostId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "793", "question_index": 793, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.gender_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "848", "question_index": 848, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["circuits.circuitId", "races.circuitId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1311", "question_index": 1311, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.ID", "Laboratory.PT", "Patient.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "722", "question_index": 722, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.superhero_name"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1204", "question_index": 1204, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Examination.Examination Date", "Examination.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "980", "question_index": 980, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.driverRef", "qualifying.driverId", "qualifying.q2"], "cohort": "new_missing_bm25_128"}
+{"question_id": "630", "question_index": 630, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["postHistory.PostId", "postHistory.UserId", "posts.Id", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "455", "question_index": 455, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.isPromo", "cards.side"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1424", "question_index": 1424, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.member_id", "member.position"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1328", "question_index": 1328, "db_id": "student_club", "split": "B", "missing_gold_columns": ["major.major_id", "member.link_to_major"], "cohort": "new_missing_bm25_128"}
+{"question_id": "15", "question_index": 15, "db_id": "california_schools", "split": "B", "missing_gold_columns": ["satscores.AvgScrRead", "satscores.cds", "schools.CDSCode", "schools.StatusType"], "cohort": "new_missing_bm25_128"}
+{"question_id": "149", "question_index": 149, "db_id": "financial", "split": "B", "missing_gold_columns": ["disp.type", "district.A11"], "cohort": "new_missing_bm25_128"}
+{"question_id": "364", "question_index": 364, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.name", "cards.uuid", "legalities.uuid"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1388", "question_index": 1388, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.member_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1472", "question_index": 1472, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["yearmonth.CustomerID", "yearmonth.Date"], "cohort": "new_missing_bm25_128"}
+{"question_id": "141", "question_index": 141, "db_id": "financial", "split": "B", "missing_gold_columns": ["trans.account_id", "trans.amount", "trans.date"], "cohort": "new_missing_bm25_128"}
+{"question_id": "672", "question_index": 672, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.OwnerUserId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "859", "question_index": 859, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.forename", "drivers.surname"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1140", "question_index": 1140, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.player_api_id", "Player.player_name", "Player_Attributes.date", "Player_Attributes.player_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "172", "question_index": 172, "db_id": "financial", "split": "B", "missing_gold_columns": ["disp.type"], "cohort": "new_missing_bm25_128"}
+{"question_id": "179", "question_index": 179, "db_id": "financial", "split": "B", "missing_gold_columns": ["disp.account_id", "trans.account_id", "trans.amount", "trans.date"], "cohort": "new_missing_bm25_128"}
+{"question_id": "699", "question_index": 699, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.CreationDate", "users.DisplayName"], "cohort": "new_missing_bm25_128"}
+{"question_id": "425", "question_index": 425, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.id", "cards.side"], "cohort": "new_missing_bm25_128"}
+{"question_id": "958", "question_index": 958, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.forename", "drivers.surname", "results.driverId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "98", "question_index": 98, "db_id": "financial", "split": "B", "missing_gold_columns": ["account.frequency"], "cohort": "new_missing_bm25_128"}
+{"question_id": "556", "question_index": 556, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.DisplayName", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1007", "question_index": 1007, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.forename", "drivers.surname"], "cohort": "new_missing_bm25_128"}
+{"question_id": "453", "question_index": 453, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.name"], "cohort": "new_missing_bm25_128"}
+{"question_id": "839", "question_index": 839, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.eye_colour_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1303", "question_index": 1303, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.GLU", "Laboratory.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "381", "question_index": 381, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.uuid", "foreign_data.language", "foreign_data.uuid"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1235", "question_index": 1235, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.RBC"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1031", "question_index": 1031, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.birthday", "Player.player_api_id", "Player_Attributes.date", "Player_Attributes.player_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1370", "question_index": 1370, "db_id": "student_club", "split": "B", "missing_gold_columns": ["expense.expense_description", "expense.expense_id", "expense.link_to_member", "member.member_id", "member.position"], "cohort": "new_missing_bm25_128"}
+{"question_id": "488", "question_index": 488, "db_id": "card_games", "split": "B", "missing_gold_columns": ["sets.releaseDate"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1089", "question_index": 1089, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Match.country_id", "Match.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1325", "question_index": 1325, "db_id": "student_club", "split": "B", "missing_gold_columns": ["expense.cost", "expense.expense_description"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1329", "question_index": 1329, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.first_name", "member.last_name", "member.zip", "zip_code.zip_code"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1129", "question_index": 1129, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Team.team_api_id", "Team_Attributes.team_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1293", "question_index": 1293, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Examination.ID", "Laboratory.CRE", "Laboratory.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "577", "question_index": 577, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.DisplayName", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "719", "question_index": 719, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.id", "superpower.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "880", "question_index": 880, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.forename", "drivers.surname", "results.driverId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1377", "question_index": 1377, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.member_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "952", "question_index": 952, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["results.constructorId", "results.rank"], "cohort": "new_missing_bm25_128"}
+{"question_id": "177", "question_index": 177, "db_id": "financial", "split": "B", "missing_gold_columns": ["disp.client_id", "trans.balance", "trans.trans_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "602", "question_index": 602, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.Id", "posts.Score"], "cohort": "new_missing_bm25_128"}
+{"question_id": "815", "question_index": 815, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.alignment_id", "superhero.gender_id", "superhero.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1360", "question_index": 1360, "db_id": "student_club", "split": "B", "missing_gold_columns": ["event.event_id", "event.event_name"], "cohort": "new_missing_bm25_128"}
+{"question_id": "878", "question_index": 878, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "drivers.forename", "drivers.surname"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1093", "question_index": 1093, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.birthday", "Player.id", "Player.player_api_id", "Player_Attributes.player_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "724", "question_index": 724, "db_id": "superhero", "split": "B", "missing_gold_columns": ["colour.colour", "colour.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1296", "question_index": 1296, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Examination.ID", "Laboratory.ID", "Laboratory.T-BIL"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1529", "question_index": 1529, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["transactions_1k.Date", "transactions_1k.Price"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1230", "question_index": 1230, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.CPK", "Laboratory.ID", "Patient.Admission", "Patient.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "619", "question_index": 619, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.Age", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "720", "question_index": 720, "db_id": "superhero", "split": "B", "missing_gold_columns": ["hero_power.hero_id", "hero_power.power_id", "superhero.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1114", "question_index": 1114, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.player_fifa_api_id", "Player.player_name", "Player_Attributes.date", "Player_Attributes.id", "Player_Attributes.player_fifa_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "671", "question_index": 671, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["badges.Date", "badges.Id", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1307", "question_index": 1307, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.RBC"], "cohort": "new_missing_bm25_128"}
+{"question_id": "697", "question_index": 697, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.Views"], "cohort": "new_missing_bm25_128"}
+{"question_id": "582", "question_index": 582, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.LastEditorUserId", "users.DisplayName", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1238", "question_index": 1238, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.HGB", "Patient.Birthday", "Patient.Diagnosis"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1493", "question_index": 1493, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["yearmonth.Consumption", "yearmonth.CustomerID", "yearmonth.Date"], "cohort": "new_missing_bm25_128"}
+{"question_id": "579", "question_index": 579, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.Id", "posts.Title"], "cohort": "new_missing_bm25_128"}
+{"question_id": "51", "question_index": 51, "db_id": "california_schools", "split": "B", "missing_gold_columns": ["satscores.AvgScrRead", "satscores.cds", "schools.CDSCode"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1274", "question_index": 1274, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "500", "question_index": 500, "db_id": "card_games", "split": "B", "missing_gold_columns": ["set_translations.language", "set_translations.translation"], "cohort": "new_missing_bm25_128"}
+{"question_id": "879", "question_index": 879, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["drivers.driverId", "results.driverId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "707", "question_index": 707, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["comments.PostId", "comments.Text", "posts.ViewCount"], "cohort": "new_missing_bm25_128"}
+{"question_id": "389", "question_index": 389, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.id", "cards.uuid"], "cohort": "new_missing_bm25_128"}
+{"question_id": "731", "question_index": 731, "db_id": "superhero", "split": "B", "missing_gold_columns": ["publisher.id", "publisher.publisher_name", "superhero.id", "superhero.publisher_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1221", "question_index": 1221, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Patient.Diagnosis"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1029", "question_index": 1029, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Team.team_api_id", "Team_Attributes.team_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "923", "question_index": 923, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["circuits.circuitId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1253", "question_index": 1253, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.ID", "Laboratory.IGA"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1503", "question_index": 1503, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["customers.Currency", "customers.CustomerID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "668", "question_index": 668, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1375", "question_index": 1375, "db_id": "student_club", "split": "B", "missing_gold_columns": ["major.major_id", "member.first_name", "member.last_name", "member.link_to_major"], "cohort": "new_missing_bm25_128"}
+{"question_id": "614", "question_index": 614, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["badges.Name", "badges.UserId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "695", "question_index": 695, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["badges.Name", "badges.UserId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1394", "question_index": 1394, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.member_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "510", "question_index": 510, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.artist", "cards.side"], "cohort": "new_missing_bm25_128"}
+{"question_id": "174", "question_index": 174, "db_id": "financial", "split": "B", "missing_gold_columns": ["client.birth_date", "client.client_id", "disp.client_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1105", "question_index": 1105, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Player.player_api_id", "Player.player_name", "Player_Attributes.date", "Player_Attributes.player_api_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "470", "question_index": 470, "db_id": "card_games", "split": "B", "missing_gold_columns": ["cards.name", "sets.code", "sets.releaseDate"], "cohort": "new_missing_bm25_128"}
+{"question_id": "925", "question_index": 925, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["races.circuitId", "races.name", "races.year"], "cohort": "new_missing_bm25_128"}
+{"question_id": "33", "question_index": 33, "db_id": "california_schools", "split": "B", "missing_gold_columns": ["frpm.CDSCode", "schools.CDSCode", "schools.Website"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1354", "question_index": 1354, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.position"], "cohort": "new_missing_bm25_128"}
+{"question_id": "601", "question_index": 601, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "814", "question_index": 814, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "849", "question_index": 849, "db_id": "formula_1", "split": "B", "missing_gold_columns": ["circuits.name", "circuits.url"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1158", "question_index": 1158, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.ID", "Laboratory.T-CHO", "Patient.Birthday", "Patient.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "93", "question_index": 93, "db_id": "financial", "split": "B", "missing_gold_columns": ["district.A11", "district.A3", "district.district_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1389", "question_index": 1389, "db_id": "student_club", "split": "B", "missing_gold_columns": ["budget.budget_id", "expense.link_to_budget"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1514", "question_index": 1514, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["transactions_1k.Date", "transactions_1k.GasStationID", "transactions_1k.Time"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1333", "question_index": 1333, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.position", "member.zip", "zip_code.zip_code"], "cohort": "new_missing_bm25_128"}
+{"question_id": "772", "question_index": 772, "db_id": "superhero", "split": "B", "missing_gold_columns": ["publisher.id", "publisher.publisher_name", "superhero.gender_id", "superhero.publisher_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "653", "question_index": 653, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["posts.ViewCount", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1399", "question_index": 1399, "db_id": "student_club", "split": "B", "missing_gold_columns": ["member.first_name", "member.last_name", "member.member_id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "593", "question_index": 593, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["badges.Name", "badges.UserId"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1287", "question_index": 1287, "db_id": "thrombosis_prediction", "split": "B", "missing_gold_columns": ["Laboratory.ALP", "Laboratory.ID", "Patient.Admission", "Patient.ID"], "cohort": "new_missing_bm25_128"}
+{"question_id": "657", "question_index": 657, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.Id", "users.WebsiteUrl"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1049", "question_index": 1049, "db_id": "european_football_2", "split": "B", "missing_gold_columns": ["Match.id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "663", "question_index": 663, "db_id": "codebase_community", "split": "B", "missing_gold_columns": ["users.Age", "users.Id"], "cohort": "new_missing_bm25_128"}
+{"question_id": "1512", "question_index": 1512, "db_id": "debit_card_specializing", "split": "B", "missing_gold_columns": ["transactions_1k.Date", "transactions_1k.Price"], "cohort": "new_missing_bm25_128"}
+{"question_id": "813", "question_index": 813, "db_id": "superhero", "split": "B", "missing_gold_columns": ["superhero.alignment_id", "superhero.id"], "cohort": "new_missing_bm25_128"}

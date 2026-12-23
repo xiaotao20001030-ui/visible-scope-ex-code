@@ -1,0 +1,6 @@
+scored qwen3_0_6b retry 120
+scored qwen3_0_6b expand 120
+scored qwen3_0_6b always_patch 120
+scored qwen2_5_coder_1_5b retry 120
+scored qwen2_5_coder_1_5b expand 120
+scored qwen2_5_coder_1_5b always_patch 120

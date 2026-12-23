@@ -1,0 +1,602 @@
+{
+  "source_rows_sha256": "80b7967b19614e87e7f7fad20a548d74850613379dd694fe26f0b9a263e9bd50",
+  "metadata_sha256": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+  "database_sha256": {
+    "california_schools": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+    "card_games": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+    "codebase_community": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+    "debit_card_specializing": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+    "european_football_2": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+    "financial": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+    "formula_1": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+    "student_club": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+    "superhero": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+    "thrombosis_prediction": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+    "toxicology": "35ef27ae6bdfda530e125ed369666ac0abb8bc8c0bcc0ad09407f547ecb61a93"
+  },
+  "database_hashes_match_archived_server": true,
+  "sqlite_version": "3.53.2",
+  "timeout_seconds": 30.0,
+  "model_question_pairs": 726,
+  "scoring_records": 4356,
+  "unique_scoring_inputs": 1047,
+  "independent_serial_rechecks": 4,
+  "unique_score_statuses": {
+    "prediction_error": 622,
+    "different_rows": 324,
+    "match": 98,
+    "prediction_timeout": 2,
+    "gold_timeout": 1
+  },
+  "changes": [
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "expand",
+      "old_ex": 0,
+      "new_ex": 1,
+      "old_sf_ex": 0,
+      "new_sf_ex": 0,
+      "old_hidden": [
+        "set_translations.translation"
+      ],
+      "new_hidden": [
+        "set_translations.translation"
+      ],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ]
+    }
+  ],
+  "question_464": [
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "first",
+      "old_ex": 1,
+      "new_ex": 1,
+      "old_sf_ex": 0,
+      "new_sf_ex": 0,
+      "old_hidden": [
+        "set_translations.translation"
+      ],
+      "new_hidden": [
+        "set_translations.translation"
+      ],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    },
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "retry",
+      "old_ex": 1,
+      "new_ex": 1,
+      "old_sf_ex": 0,
+      "new_sf_ex": 0,
+      "old_hidden": [
+        "set_translations.translation"
+      ],
+      "new_hidden": [
+        "set_translations.translation"
+      ],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    },
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "expand",
+      "old_ex": 0,
+      "new_ex": 1,
+      "old_sf_ex": 0,
+      "new_sf_ex": 0,
+      "old_hidden": [
+        "set_translations.translation"
+      ],
+      "new_hidden": [
+        "set_translations.translation"
+      ],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.asciiName",
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mcmMetaId",
+        "cards.mtgArenaId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode",
+        "sets.releaseDate"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    },
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "always_patch",
+      "old_ex": 1,
+      "new_ex": 1,
+      "old_sf_ex": 1,
+      "new_sf_ex": 1,
+      "old_hidden": [],
+      "new_hidden": [],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.asciiName",
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "set_translations.translation",
+        "sets.baseSetSize",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode",
+        "sets.totalSetSize"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    },
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "distinct_patch",
+      "old_ex": 1,
+      "new_ex": 1,
+      "old_sf_ex": 1,
+      "new_sf_ex": 1,
+      "old_hidden": [],
+      "new_hidden": [],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.asciiName",
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "set_translations.translation",
+        "sets.baseSetSize",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode",
+        "sets.totalSetSize"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    },
+    {
+      "model_key": "qwen2_5_coder_1_5b",
+      "question_id": "464",
+      "db_id": "card_games",
+      "cohort": "archived_missing",
+      "split": "A",
+      "arm": "judge_gated_085",
+      "old_ex": 1,
+      "new_ex": 1,
+      "old_sf_ex": 1,
+      "new_sf_ex": 1,
+      "old_hidden": [],
+      "new_hidden": [],
+      "rescore": {
+        "ex": 1,
+        "status": "match",
+        "prediction_distinct_rows": 368,
+        "gold_distinct_rows": 368,
+        "seconds": 0.08053354098228738
+      },
+      "runs": [
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.09381370898336172
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08053354098228738
+        },
+        {
+          "ex": 1,
+          "status": "match",
+          "prediction_distinct_rows": 368,
+          "gold_distinct_rows": 368,
+          "seconds": 0.08035891701001674
+        }
+      ],
+      "sql": "SELECT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T2.translation = 'Hauptset Zehnte Edition'",
+      "visible_columns": [
+        "cards.asciiName",
+        "cards.cardKingdomFoilId",
+        "cards.cardKingdomId",
+        "cards.faceName",
+        "cards.flavorName",
+        "cards.id",
+        "cards.mcmId",
+        "cards.mtgjsonV4Id",
+        "cards.mtgoId",
+        "cards.name",
+        "cards.number",
+        "cards.setCode",
+        "cards.text",
+        "cards.uuid",
+        "foreign_data.id",
+        "foreign_data.name",
+        "foreign_data.uuid",
+        "set_translations.setCode",
+        "set_translations.translation",
+        "sets.baseSetSize",
+        "sets.code",
+        "sets.id",
+        "sets.keyruneCode",
+        "sets.mcmId",
+        "sets.name",
+        "sets.parentCode",
+        "sets.totalSetSize"
+      ],
+      "physical_reads": [
+        "cards.name",
+        "cards.setCode",
+        "set_translations.setCode",
+        "set_translations.translation"
+      ]
+    }
+  ],
+  "remaining_timeouts": [
+    {
+      "question_id": "973",
+      "db_id": "formula_1",
+      "sql": "SELECT DISTINCT forename, nationality, dob, time FROM drivers JOIN lapTimes ON drivers.driverId = lapTimes.driverId WHERE nationality = 'Spanish'   AND dob < '1982-01-01'   AND time = (SELECT MAX(time) FROM lapTimes WHERE driverId = drivers.driverId)",
+      "ex": 0,
+      "status": "prediction_timeout",
+      "error": "interrupted",
+      "seconds": 30.00024416600354
+    },
+    {
+      "question_id": "682",
+      "db_id": "codebase_community",
+      "sql": "SELECT p.Id, u.DisplayName FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.FavoriteCount = (SELECT MAX(FavoriteCount) FROM posts WHERE strftime('%Y', CreationDate) = '2010')",
+      "ex": 0,
+      "status": "prediction_timeout",
+      "error": "interrupted",
+      "seconds": 30.000784084026236
+    },
+    {
+      "question_id": "1131",
+      "db_id": "european_football_2",
+      "sql": "SELECT AVG(T1.height) FROM Player AS T1 INNER JOIN Player_Attributes AS T2 ON T1.id = T2.player_api_id INNER JOIN Match AS T3 ON T2.player_api_id = T3.home_player_1 INNER JOIN Country AS T4 ON T3.country_id = T4.id WHERE T4.name = 'Italy'",
+      "ex": 0,
+      "status": "gold_timeout",
+      "error": "interrupted",
+      "seconds": 30.003092083032243
+    }
+  ]
+}

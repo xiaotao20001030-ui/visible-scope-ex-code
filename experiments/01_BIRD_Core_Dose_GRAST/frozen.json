@@ -1,0 +1,81 @@
+{
+  "inputs_and_variants_sha256": {
+    "/root/fsas/home/xiaotao/xiaotao/MINIDEV/dev_1534_20251106.json": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+    "/root/fsas/home/xiaotao/xiaotao/grast-sql-main/data/bird_dev_samples_graph.pkl": "03fc7f78962c0b20431134e3c62fc82af5b72ab98ad80d3948b67afd6be864b8",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/grast_e38_20261103/rankings/runA.jsonl": "d7f9176be1935d8410f3e9f996521297fff6f5e29458d901ca1bc8d277f27d3c",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/e3_selector_20261103/dev_eval/dev_variants.jsonl": "43ced10ea21b5024ff5ee3c525e5b2c64fda273de36e80e30103c3c3a9215027",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/PROTOCOL.md": "ea8c346abb0d5c2a69c7a6a5772feb77bb934e1df8909fc2797e7c7cd2dd4b83",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/prepare.py": "b29ee2a116388447be912712ee11e1d6836dea4e0b8a121cd572361240d7b5be",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/noise.jsonl": "d7ee868ac4cf38869240243a1f78eaf6cd3b1915996ffdce7d9999adf3f95b4f",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/dose.jsonl": "ab83cdf385ed1b740ac9d78d8cca3b2d26c652f3a352f6cb8202c5c1d1316870",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/k_candidates.jsonl": "881a6e91d6a626d1684f03606cd3764e9c7d00a38b7030424d052ab7022b2770",
+    "/root/fsas/home/xiaotao/xiaotao/BIRD_MINIDEV_VALIDATION_20261025/schema_analysis_20261105/split_and_labels.json": "db70bcdee93be0e9470eb1faace11fc716780ad43689121132c8250fd3ee2a6a"
+  },
+  "split_counts": {
+    "A": 767,
+    "B": 767
+  },
+  "db_split_counts": {
+    "california_schools": {
+      "A": 45,
+      "B": 44
+    },
+    "card_games": {
+      "A": 95,
+      "B": 96
+    },
+    "codebase_community": {
+      "A": 93,
+      "B": 93
+    },
+    "debit_card_specializing": {
+      "B": 32,
+      "A": 32
+    },
+    "european_football_2": {
+      "B": 64,
+      "A": 65
+    },
+    "financial": {
+      "A": 53,
+      "B": 53
+    },
+    "formula_1": {
+      "B": 87,
+      "A": 87
+    },
+    "student_club": {
+      "B": 79,
+      "A": 79
+    },
+    "superhero": {
+      "A": 64,
+      "B": 65
+    },
+    "thrombosis_prediction": {
+      "B": 81,
+      "A": 82
+    },
+    "toxicology": {
+      "A": 72,
+      "B": 73
+    }
+  },
+  "oracle_empty_column_labels": [],
+  "oracle_virtual_columns": [],
+  "changed_order": 1534,
+  "old_oracle_missing_labels": {
+    "222": [
+      "molecule.label",
+      "molecule.molecule_id"
+    ],
+    "227": [
+      "molecule.label",
+      "molecule.molecule_id"
+    ],
+    "324": [
+      "bond.bond_id",
+      "bond.bond_type"
+    ]
+  }
+}

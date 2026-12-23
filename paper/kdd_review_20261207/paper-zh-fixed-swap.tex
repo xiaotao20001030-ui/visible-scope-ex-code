@@ -1,0 +1,358 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+\usepackage{xeCJK}
+\setCJKmainfont[Path=/System/Library/Fonts/Supplemental/,AutoFakeBold=1.45]{Arial Unicode.ttf}
+\setCJKsansfont[Path=/System/Library/Fonts/Supplemental/,AutoFakeBold=1.45]{Arial Unicode.ttf}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\graphicspath{{../kdd_review_20261206/}}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference[KDD '27]{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}{August 1--5, 2027}{San Jose, CA, USA}
+\setlength{\emergencystretch}{2em}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcitestyle{numbers,sort&compress}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={预算约束下小型语言模型文本到 SQL 模式选择的非对称错误成本分析}}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\ex}{\mathrm{EX}}
+\begin{document}
+\title[预算约束下的模式选择错误成本]{预算约束下小型语言模型文本到 SQL 模式选择的非对称错误成本分析}
+\author{匿名作者}
+\begin{abstract}
+在有限上下文预算下，模式选择可能漏掉参考查询使用的列，也可能保留参考查询未使用的干扰列。本文在 BIRD dev 全量 1,534 道题上用同题配对干预测量两类错误的执行代价，并在 Spider dev 全量 1,034 道题上复现随机加列与删列的比较。在 BIRD 的 761 道精确剂量共同题上，把五个随机列换成五个 GRAST 高分非参考列，使两款 Qwen 的执行准确率额外下降 4.20 和 3.15 个百分点。加五列相对删一列的优势分别从 7.62 和 6.83 缩小至 3.42 和 3.68 个百分点。两款模型的三个配对差在数据库成组 Bootstrap 下的 95\% 区间均高于零。相同 761 题上，Llama-3.2-3B 的随机加列相对困难加列的 EX 差为 6.96 个百分点（95\% 区间 $[4.12, 9.36]$）。困难加列的 EX 仍高于删一列。Spider 两种评分器支持随机加列相对删列的方向。在 548 道提示长度相近的真实 GRAST 题上，固定预算的两种单列替换都降低了执行准确率，随机与困难替换的差值接近零。冻结排序下的最佳列预算随生成器而变。多种子列序实验观察到大量逐题翻转，两项模式干预的净效应区间均在预设噪声边界内。只读列访问审计进一步表明，执行正确的预测仍可能依赖未展示列。结果量化了小模型模式选择的非对称执行代价，并说明该差距取决于干扰列的构造方式。
+\end{abstract}
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Information systems~Information retrieval}
+\keywords{文本到 SQL，模式连接，上下文预算，执行准确率，实证分析}
+\maketitle
+
+\section{引言}
+资源受限的数据智能体需要决定在有限的上下文预算内向小模型展示哪些表和列。模式连接经常用列级精确率、召回率或覆盖率衡量，但这些指标无法直接反映 SQL 执行代价。多给一个列可能使模型混淆候选字段，漏掉一个参考列则移除了生成参考查询所需的线索。模型仍可能猜出隐藏列名，或者找到访问其他字段的等效 SQL。因此，两类错误的相对代价需要实测。
+
+本文在 BIRD~\cite{r2} 和 Spider~\cite{r1} 上固定问题、数据库和生成设置，从参考 SQL 实际访问的物理列出发，构造加列与删列的配对实验。随机同库列提供可重复的噪声基线，而真实排序器更可能保留分数较高、与题目容易混淆的非参考列。本文用同一批题比较随机加五列、困难加五列与删一列。五列的剂量一致，两种加列方式仍产生不同的执行代价。
+
+主要证据包括三部分。首先，量化两种干扰构造如何改变加列与漏列的差距。其次，在不同模型、数据集和评分方法上复核随机对照，并在真实排序中比较列预算。最后，测量列序对逐题结果的影响，核查执行正确的查询是否使用隐藏列，并报告 E3、剪枝和补列重试对照。
+
+\section{相关工作}
+IRNet、RAT-SQL、BRIDGE 和 RESDSQL 分别从中间表示、关系编码、输入表示和 SQL 骨架等角度处理模式连接~\cite{r3,r4,r5,r7}。PICARD 用增量解析约束生成，DIN-SQL 则采用问题分解与自校正~\cite{r6,r8}。LinkAlign、SchemaGraphSQL、LitE-SQL 和 DCG-SQL 探索大模式下的排序、连接结构或执行反馈~\cite{r11,r12,r13,r22}。
+
+已有实证工作表明模式连接的选择会影响生成~\cite{r16}。Maamari 等讨论较强模型保留全模式的条件~\cite{r9}，Katsogiannis-Meimarakis 等表明最小 oracle 模式未必使执行准确率最高~\cite{r10}。KaSLA 在预算优化中允许有限冗余，DSR-SQL 研究完整与裁剪模式及顺序敏感性，AutoLink 通过逐步探索扩展模式~\cite{r17,r18,r19}。AST 排序剪枝和混淆感知噪声采样同样说明干扰来源值得单独研究~\cite{r20,r21}。本文估计固定加列剂量下改变干扰来源带来的执行差，并将其与同题漏列代价对照。结构评测研究也表明执行与结构一致性应分开考察~\cite{r14}。
+
+\section{实验设计}
+\label{sec:design}
+\subsection{数据、模型和预算}
+BIRD dev 共 1,534 道题、11 个 SQLite 数据库。按数据库和难度固定划分为 A、B 两组，各 767 题。A 用于选择列预算和剪枝规则，B 用于冻结后报告。历史 GRAST checkpoint 曾用 BIRD dev 选择，因此 A/B 只隔离本研究中的配置选择。BIRD 全量用于基础剂量曲线，B 用于困难干扰。Spider dev 共 1,034 道题、20 个数据库，实验协议在查看结果前固定。两者都是公开开发集。
+
+Qwen3-0.6B、Qwen2.5-Coder-1.5B-Instruct 和 Llama-3.2-3B-Instruct 均本地运行。生成使用 vLLM、FP16、贪心解码、固定种子和 1,024 token 输出上限。支持 thinking 的模型在本实验中关闭该功能。Llama 在 BIRD 上验证 oracle、随机加五列、删一列及预算曲线，并在相同的 761 题上补跑困难加五列。完整干扰剂量曲线和 Spider 实验使用两款 Qwen。
+
+\subsection{参考列和干预条件}
+\label{sec:dose}
+使用只读 SQLite authorizer 记录编译参考 SQL 时访问的物理列，以处理别名、子查询与同名字段。Oracle 模式包含这些列，并保留无显式列访问时所需的来源表。参考定义依赖给定 SQL，等效查询可能访问不同字段。
+
+同库随机干扰采用嵌套剂量 5、10、20、50。删列按冻结顺序分别请求删除 1、2、4 个参考列。列不足时保留题目并记录实际剂量。各条件使用统一列排序、问题、公开 evidence 和生成设置。困难干扰取 GRAST 高排名的非参考列。补充对照还包括低分列和参考表内随机列。主分析要求两个加列条件实际各加五列，删列条件实际移除一列，共保留相同的 761 道题。相同列数允许提示的实际 token 数有所变化。
+
+\subsection{评分和统计}
+BIRD 主实验用只读 SQLite 比较预测和参考的结果集合，空输出、执行错误及 30 秒超时计错。Spider 同时使用统一 SQLite 口径和原版 Spider 的 SELECT 列映射口径，固定官方仓库 commit \texttt{b7b5b8c}~\cite{r15}。对同题的二元分数 $Y$，配对差定义为
+\[
+\widehat{\Delta}_{a,b}=\frac{100}{n}\sum_{i=1}^n(Y_{i,a}-Y_{i,b}).
+\]
+主图用种子 20261206，从 11 个数据库中有放回抽样 10,000 次。同一次抽样保留各条件的题目配对，并按该次抽样的题目总数重新计算百分点差。取分布的 2.5 和 97.5 百分位得到 95\% 区间。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.99\textwidth]{figure-3.png}
+\caption{两款 Qwen 在 BIRD B 分片 761 道精确共同题上的三种干预。左图为普通 EX，右图为配对差及数据库成组 Bootstrap 的 95\% 区间。困难列来自 GRAST 高排名的非参考列。}
+\Description{BIRD B 分片 761 道精确共同题的三种干预。左图为普通 EX，右图为配对差及数据库成组 Bootstrap 的 95\% 区间。困难列来自 GRAST 高排名的非参考列。}
+\label{fig:main}
+\end{figure*}
+
+\section{实验结果}
+\subsection{困难干扰缩小加列与漏列的代价差}
+图~\ref{fig:main} 在 761 道共同题上同时给出普通执行准确率（EX）和配对差。Qwen3 的随机加列、困难加列和删一列 EX 分别为 18.40\%、14.19\% 和 10.78\%；Coder 分别为 33.38\%、30.22\% 和 26.54\%。随机加列比困难加列分别高 4.20 个百分点（95\% 区间 [1.34, 7.12]）和 3.15 个百分点（[0.44, 5.84]）。
+
+困难加列相对删一列的优势分别为 3.42（[0.89, 6.01]）和 3.68（[0.26, 7.34]）个百分点。同题的随机加列相对删一列优势则为 7.62（[4.07, 10.92]）和 6.83（[2.45, 11.42]）个百分点。结果表明，高分困难列会缩小这两类错误的代价差。部分区间下界接近零，结论限定于两款 Qwen 与当前困难列构造。
+
+\paragraph{提示长度敏感性。} 两款模型中，困难加列的重建提示平均只多 1.10 个 token，绝对差中位数为 3。限制两个加列条件的绝对长度差不超过 10 个 token 后，保留 715/761 道题及全部 11 个数据库。随机加列相对困难加列的 EX 仍分别高 4.34 [1.22, 7.56] 和 3.22 [0.26, 6.23] 个百分点，方括号为 95\% 区间。严格等长子集只有 85 题，两模型的区间都覆盖零。附录表~\ref{tab:length-audit}给出其余阈值。在 715 道题内，Qwen3 有 50 道仅随机加列答对、19 道仅困难加列答对。Coder 的对应数量是 69 和 46。
+
+\paragraph{近等长提示下的 SQL 翻转。}
+第 342 题中，Coder 两个输入长 149 和 150 个 token。随机组按题意取法力值最大值，困难组读取新增的 \texttt{faceConvertedManaCost}，逐行比较两个法力值字段，结果错误。第 724 题中，Qwen3 两个输入均为 216 个 token。随机组把颜色用于姓名过滤，困难组用两个提示共有的字段正确查询眼睛和头发颜色。附录~\ref{sec:paired-cases} 汇总双向错例及只读重放结果。
+
+\subsection{剂量、表可见性和跨模型验证}
+在 BIRD 全量上，随机加五列使两款 Qwen 的 EX 相对 oracle 下降 1.69 和 6.58 个百分点，删一列使其下降 9.19 和 13.49 个百分点。大剂量时可选列数量限制处理强度，例如 575 题无法加满 50 列，337 题无法删满四列。完整剂量见附录~\ref{app:dose}。
+
+删除一列使 24 题的一张来源表完全不可见。排除这 24 题且要求实际加满五列后，共 1,497 题。随机加列相对删除的优势仍为 7.55 和 6.68 个百分点，数据库成组区间分别为 [3.90, 10.65] 和 [2.77, 10.47]。因此，整张表从提示消失无法解释全部差异。
+
+Llama-3.2-3B 的 oracle、随机加五列与删一列 EX 分别为 33.90\%、31.36\% 和 19.62\%。随机加列的配对优势为 11.73 个百分点，数据库成组区间为 [6.04, 16.42]。在真实加满五列的 1,521 题中仍为 11.83 个百分点。另外，在主图相同的 761 道 BIRD B 题上，新增困难加列 SQL，并用同一只读评分器重评两组归档对照。对照的逐题评分与旧记录全部一致。随机加列、困难加列、删一列的 EX 分别为 33.38\%、26.41\%、20.76\%。Llama 也观察到困难干扰的额外代价。三组对照见表~\ref{tab:llama-exact}。
+
+\begin{table}[t]
+\caption{Llama-3.2-3B 在 761 道 BIRD B 精确剂量题上的配对比较，单位为百分点。}
+\label{tab:llama-exact}
+\centering
+\begin{tabular}{lrr}
+\toprule
+对照 & EX 差 & 95\% 区间 \\
+\midrule
+随机加列与困难加列 & 6.96 & [4.12, 9.36] \\
+困难加列与删一列 & 5.65 & [1.15, 9.80] \\
+随机加列与删一列 & 12.61 & [7.01, 17.06] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Spider 跨数据集复现}
+两款 Qwen 在 Spider dev 上沿用构造协议。要求加列和删列均达到指定剂量后，保留 958 道题。统一 SQLite 和 Spider 原版评分都复现随机加列相对删一列的正差，见表~\ref{tab:spider}。两种评分在 oracle 下分别对 115 与 180 道题有分歧，因此配对差在各评分器内部解释。
+\begin{table}[t]
+\caption{Spider 精确剂量复现。每模型 958 道题。比较随机加 5 列与删 1 列，区间按数据库成组计算。}
+\label{tab:spider}
+\centering
+\begin{tabular}{llrr}
+\toprule
+评分器 & 生成器 & EX 差值 & 95\% 区间 \\
+\midrule
+SQLite & Qwen3 & 21.50 & [17.17, 26.39] \\
+SQLite & Coder & 23.07 & [18.07, 28.44] \\
+原版 & Qwen3 & 17.12 & [13.07, 21.67] \\
+原版 & Coder & 13.67 & [7.72, 20.23] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{真实排序下的列预算}
+固定 GRAST 排序，候选 $K$ 为 8、16、24、32、48 和 64。在 A 上按 EX 选择最优值，并列取较小值，再在 B 上报告。两款 Qwen 和 Llama 最终选择 8、16 和 32 列。A 上的参考列召回从 72.10\% 上升至 99.14\%，而三款模型的 EX 均没有单调上升。完整冻结结果见表~\ref{tab:budget}。
+\begin{table}[t]
+\caption{在 BIRD A 选择列预算，在 B 报告冻结结果。}
+\label{tab:budget}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+生成器 & 选定 $K$ & B EX (\%) & B 召回 (\%) \\
+\midrule
+Qwen3-0.6B & 8 & 12.39 & 72.45 \\
+Qwen2.5-Coder-1.5B & 16 & 23.73 & 84.67 \\
+Llama-3.2-3B & 32 & 25.55 & 93.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{真实检索背景下的固定预算换列}
+\label{sec:fixed-swap}
+以两款 Qwen 冻结的 GRAST 排序结果作为起点，Qwen3 保持 $K=8$，Coder 保持 $K=16$。每题选择排名最低且同表有至少两个合格替换候选的可见参考列。两组分别用预算外同表高排名非参考列与同表随机非参考列替换该列，保留原位置、其他列、表集合、问题和 evidence。参考查询只用于离线构造与评分。原始 GRAST 预测直接复用，三组 SQL 用同一只读评分器重评。
+
+两模型共有 553 道合格题。主分析保留两个分词器下原始提示与两种换列提示的最大长度差均不超过 10 个 token 的 548 道题，覆盖 10 个数据库。配对区间从数据库有放回重采样 10,000 次获得。表~\ref{tab:fixed-swap} 显示，两种替换均使普通 EX 下降。随机减困难的差值为 $0.00$ 和 $+0.18$ 个百分点，区间均覆盖零。Qwen3 两组各有 8 道独自答对，Coder 分别为 12 和 11 道。进一步要求查询只访问所展示的物理列或表后，随机减困难分别为 $-0.91$（[$-1.84$, 0.00]）和 $+0.36$（[$-0.30$, 1.16]）个百分点。全部 553 道合格题给出相同的方向。
+
+\begin{table}[t]
+\caption{在真实 GRAST 模式上固定预算换一列。正确率为百分比，配对差及 95\% 区间的单位为百分点。}
+\label{tab:fixed-swap}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+模型 & 原始 & 随机换列 & 困难换列 & 随机减困难 [区间] \\
+\midrule
+Qwen3 & 10.22 & 6.39 & 6.39 & $0.00$ [$-1.42$, $1.43$] \\
+Coder & 20.44 & 13.32 & 13.14 & $+0.18$ [$-1.17$, $1.40$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+固定预算换列在真实检索模式上同时移除一个参考列并加一个非参考列。Oracle 干预保留所有参考列并加五列。两组结果描述了不同条件下的干扰代价。固定预算实验为解释 oracle 的发现提供了适用范围。
+
+\subsection{列序敏感性和负结果}
+固定列集合、描述、问题和 evidence，只打乱列顺序。BIRD 五个种子相对原顺序的平均 EX 差是 $-0.04$ 和 $-0.50$ 个百分点，成组区间均覆盖零。但单次可使两款模型分别出现 106 至 115 和 187 至 204 道题的正确性翻转。Spider 跑三种顺序，跨模型、条件和评分器的种子间标准差为 0.15 至 0.90 个百分点。
+
+统一引擎后，E3 换列与删除式剪枝的完整 95\% 区间均在预先冻结的模型级噪声边界内。边界对 Qwen3 为 $\pm1.50$ 个百分点，对 Coder 为 $\pm2.22$。保持参考列覆盖时也能观察到双向翻转。附录~\ref{app:negative} 给出完整区间和计数。
+
+\section{执行正确性和可见列约束}
+\subsection{隐藏列访问审计}
+从提示删列后，物理数据库仍保留该列。预测可以读取隐藏列并得到正确结果。在 oracle 答对、删一列后答错的 194 个模型与问题配对中（去重 166 题），保持删列集合并以三种顺序重新生成。只核实 1 个配对存在通过执行且绕开隐藏列的替代 SQL，另有 35 个配对得到执行正确但使用或可能使用隐藏列的候选。其余配对包括存在结构线索或尚未找到可验证候选。有限候选搜索无法判断逻辑上是否存在其他解。
+
+\subsection{二次生成补充对照}
+对两款 Qwen 比较原模式反馈重试、按检索顺序扩列、基于首轮 SQL 和 SQLite 反馈的定向补列。归档漏列 B 组共 250 个配对。定向补列相对首轮使四个答错样本变对，另有 11 个首轮已答对且读取隐藏列的样本通过了二轮可见列核查。相对普通重试，普通 EX 差为 $+1.20$ 个百分点（成组区间 [$-0.56$, 3.68]）。120 道规则冻结后选取的参考列齐全题，共 240 个配对，三种策略均为 43/240（17.92\%）。定向补列相对首轮救回和改错各 3 个。该留出组检验参考列齐全时的再生成风险。自然检索漏列的收益估计来自归档组。
+
+\section{局限性与结论}
+结论限于当前实验的 0.6B 至 3B 模型、公开开发集和受控干预。公开集可能与模型训练数据重叠。困难列以 GRAST 高分操作化，扩大到同型列、语义别名、外键邻接或其他排序器后，干扰代价可能发生变化。固定实际列数也允许输入 token 数变化。数据库成组区间反映当前数据库及加权方案下的配对差。
+
+在本实验中，移除一个参考访问列的平均执行代价高于加入五个随机同库列。在保留所有参考列的条件下，加入困难列在三款模型上都缩小了这一差距。在真实 GRAST 背景下以一个非参考列替换一个参考列，随机和困难替换在两款 Qwen 上的平均 EX 差值接近零。模式选择的实证评估应说明干扰列如何构造，并同时检查题级翻转、普通 EX 和可见列约束。对于二次生成，答错变答对与原来答对但恢复可见列合规应分别报告。
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\clearpage
+\appendix
+\section{剂量与列预算详表}
+\label{app:dose}
+表~\ref{tab:full-dose} 报告 BIRD 全量的实际剂量、饱和题数和 EX。图~\ref{fig:dose} 以同模型的 oracle EX 为基线。表~\ref{tab:hard-full} 使用全量 B 分片，和主图 761 道精确共同题的分母不同。图~\ref{fig:hard-dose} 展示所有干扰剂量，表~\ref{tab:k-sweep} 汇总 A 组的列预算曲线。
+\begin{table}[h]
+\caption{BIRD dev 全量剂量结果。饱和题未达到请求剂量，EX 为百分比。}
+\label{tab:full-dose}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+条件 & 实际剂量 & 饱和题 & Qwen3 & Coder \\
+\midrule
+Oracle & 0.00 & 0 & 19.43 & 38.33 \\
+随机加 5 & 4.97 & 13 & 17.73 & 31.75 \\
+随机加 10 & 9.69 & 145 & 16.10 & 29.53 \\
+随机加 20 & 18.60 & 208 & 14.28 & 27.84 \\
+随机加 50 & 41.27 & 575 & 12.58 & 25.95 \\
+删列 1 & 1.00 & 0 & 10.23 & 24.84 \\
+删列 2 & 1.99 & 11 & 5.41 & 18.90 \\
+删列 4 & 3.64 & 337 & 2.67 & 4.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figure-2.png}
+\caption{BIRD dev 随机加列和删除参考列的剂量曲线。纵轴为相对同模型 oracle 的 EX 变化。}
+\Description{BIRD dev 随机加列和删除参考列的剂量曲线。纵轴为相对同模型 oracle 的 EX 变化。}
+\label{fig:dose}
+\end{figure*}
+\begin{table}[h]
+\caption{BIRD B 全量 767 题，EX 为百分比。}
+\label{tab:hard-full}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & Oracle & 随机 & 同表 & 困难 & 删列 \\
+\midrule
+Qwen3 & 19.69 & 18.25 & 16.69 & 14.08 & 10.82 \\
+Coder & 38.98 & 33.12 & 35.46 & 29.99 & 26.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figure-4.png}
+\caption{BIRD B 分片两款 Qwen 的干扰剂量曲线。加列条件均保留参考列。}
+\Description{BIRD B 分片两款 Qwen 的干扰剂量曲线。加列条件均保留参考列。}
+\label{fig:hard-dose}
+\end{figure*}
+\begin{table}[h]
+\caption{GRAST 在 BIRD A 上的预算扫描。除 $K$ 外，其余单位为百分比。}
+\label{tab:k-sweep}
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & 召回 & Qwen3 EX & Coder EX & Llama EX \\
+\midrule
+8  & 72.10 & 12.65 & 22.56 & 21.38 \\
+16 & 85.47 & 11.99 & 23.73 & 22.29 \\
+24 & 92.38 & 12.39 & 23.34 & 21.51 \\
+32 & 94.28 & 12.39 & 22.43 & 22.82 \\
+48 & 97.87 & 11.86 & 21.25 & 22.16 \\
+64 & 99.14 & 12.13 & 22.29 & 22.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{提示长度敏感性分析}
+用归档提示构建器、原模型分词器、聊天模板和生成前缀重建输入。Qwen3 的随机和困难提示平均为 214.84 和 215.93 个 token，Coder 对应为 210.84 和 211.93。两模型困难减随机的长度差中位数为 1，四分位区间为 $[-2,4]$ 个 token。长度阈值只作用于两个加列条件。区间反映所保留题目的配对效应，列内容和长度仍可能共同变化。
+
+\begin{table}[h]
+\caption{两种加列输入按提示长度差限制后的配对 EX 差值。各行报告随机减困难的百分点差和按数据库成组的 95\% 区间。}
+\label{tab:length-audit}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+长度差 & 题数 & Qwen3-0.6B & Coder-1.5B \\
+\midrule
+全量 & 761 & 4.20 [1.34, 7.12] & 3.15 [0.44, 5.84] \\
+$\leq20$ & 751 & 4.26 [1.37, 7.17] & 3.20 [0.44, 5.90] \\
+$\leq10$ & 715 & 4.34 [1.22, 7.56] & 3.22 [0.26, 6.23] \\
+$\leq5$ & 586 & 4.78 [1.70, 8.01] & 3.92 [0.64, 6.99] \\
+$\leq0$ & 85 & 2.35 [0.00, 5.26] & 0.00 [-6.67, 5.49] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{配对 SQL 实例与统计复现}
+\label{sec:paired-cases}
+表~\ref{tab:case-flips} 对每款 Qwen 选取两种翻转方向各一题，两个提示的输入长度至多差一个 token。使用原 SQLite 数据库只读重放时，四题的普通 EX 都与归档一致，所有查询读取的物理列均在各自提示中。第 966 题的困难组改用 \texttt{qualifying} 表，返回 0，参考结果为 8。第 1001 题的随机组将车号与排位赛用时比较，结果为空。困难组使用 \texttt{q3} 用时进行比较，结果与参考一致。
+
+\begin{table}[h]
+\caption{BIRD 的双向翻转实例。输入与 EX 均按随机、困难两组的顺序排列。}
+\label{tab:case-flips}
+\centering
+\begin{tabular}{rllrr}
+\toprule
+题号 & 模型 & SQL 差异 & 输入 token & EX \\
+\midrule
+342 & Coder & 法力值字段对比 & 149/150 & 1/0 \\
+966 & Qwen3 & 选择了错误的赛事表 & 140/141 & 1/0 \\
+1001 & Coder & 排位赛字段选择 & 291/291 & 0/1 \\
+724 & Qwen3 & 颜色字段查询 & 216/216 & 0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+评分附件保存题号、数据库标识、两款 Qwen 的输入长度和三款模型各个条件的逐题 EX。使用统一成组重采样脚本，可重建主图~\ref{fig:main} 以及精确剂量和提示长度的统计结果。
+
+\section{列序与负结果补充统计}
+\label{app:negative}
+BIRD 平均列序效应的数据库成组区间为 [$-1.11$, 0.92] 和 [$-2.83$, 2.33]。Spider 的 12 个模型、干预和评分器组合的区间均覆盖零。E3 的 1,197 道换列题产生双向翻转。相对统一引擎基线，Qwen3 有 27 题救回、18 题改错，Coder 有 46 题救回、35 题改错。在 1,071 道只换干扰列的题中，两个模型分别为 25/18 和 41/34。剪枝在 B 组删除 432 与 729 列，其中参考列 37 与 27 列。冻结边界用于限定当前误差分辨率下的效应范围。
+\begin{table}[h]
+\caption{BIRD 列序重复。标准差和平均差为百分点。}
+\label{tab:order}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+模型 & 原顺序 EX & 均值 EX & 标准差 & 平均差 \\
+\midrule
+Qwen3 & 11.86 & 11.83 & 0.60 & $-0.04$ \\
+Coder & 23.79 & 23.30 & 0.50 & $-0.50$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]
+\caption{E3 和剪枝的配对差、95\% 区间及冻结噪声边界，单位为百分点。}
+\label{tab:negative}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+模型 & 干预 & 差值 & 95\% 区间 & 边界 \\
+\midrule
+Qwen3 & E3 & $+0.59$ & $[-0.26,1.43]$ & $\pm1.50$ \\
+Qwen3 & 剪枝 & $+0.26$ & $[-0.65,1.17]$ & $\pm1.50$ \\
+Coder & E3 & $+0.72$ & $[-0.52,1.83]$ & $\pm2.22$ \\
+Coder & 剪枝 & $-0.13$ & $[-1.30,1.04]$ & $\pm2.22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Spider 两种评分口径}
+在全量 1,034 道题上，随机加列相对删一列的配对差在统一口径下为 19.83 和 21.08 个百分点，在原版评分下为 16.05 和 12.48 个百分点。原版评分器在 Qwen3 与 Coder 的 oracle 预测中有 346 与 306 条解析失败。全部题均保留，评分失败计错。图~\ref{fig:spider-dose} 给出原版评分下的完整曲线。
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figure-6.png}
+\caption{Spider 原版评分下的剂量曲线，横轴为请求剂量。}
+\Description{Spider 原版评分下的剂量曲线，横轴为请求剂量。}
+\label{fig:spider-dose}
+\end{figure*}
+
+\section{隐藏列核查与补列复核}
+\label{app:audit}
+Qwen3 与 Coder 分别审计 79 和 115 个配对。已验证替代写法分别为 0 和 1，执行正确但使用或可能使用隐藏列的配对为 17 和 18，有结构线索但未验证的为 17 和 39，未找到候选的为 45 和 57。第 1137 题在隐藏 \texttt{Player\_Attributes.}\allowbreak\texttt{id} 后，Coder 把失败的自连接替换为直接计数，并通过执行验证。
+
+反馈重试复用首轮 GRAST@256 输入及输出。两种扩列策略最多增加四列，二轮模式限制为 320 tokens，超限时可以移除符合替换条件的低排名原列。可见列 EX 同时要求普通 EX 判对、SQL 可编译及解析到的所有物理列在当轮可见。补列规则依赖推理看到的 SQL、库信息和词面信号，参考 SQL 用于离线分组及评分。表~\ref{tab:repair} 给出三个队列的普通/可见列正确计数。新留出队列排除了前序分析使用的 363 道题，定向补列平均多花约 35 个二轮输入 tokens。
+\begin{table}[h]
+\caption{补列各队列的正确计数。每格依次为普通 EX 和可见列 EX。}
+\label{tab:repair}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+队列 & 首轮 & 重试 & 扩列 & 定向补列 \\
+\midrule
+归档漏列 & 15/4 & 16/4 & 18/9 & 19/19 \\
+前序齐全 & 47/47 & 52/52 & 50/50 & 49/49 \\
+新留出齐全 & 43/43 & 43/43 & 43/43 & 43/43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+统一复核 4,356 条归档评分记录后，第 464 题排序扩列的普通 EX 由 0 改为 1，A 组汇总由 11/236 改为 12/236。归档的排序扩列与普通重试使用相同 SQL，均与参考查询得到 368 条不同结果行。这两个二轮模式仍隐藏查询使用的 \texttt{set\_translations.}\allowbreak\texttt{translation}，因此可见列 EX 仍为 0。旧二元标签不足以追溯具体误判原因。
+
+\section{复现说明}
+复现使用冻结的题目划分、GRAST 排名、剂量记录、SQLite 数据库和归档预测。主图按题号连接三种条件的分数，验证实际剂量为 5、5 和 1，再按数据库进行配对重采样。生成使用本地权重与固定解码协议。评分阶段对数据库只读，错误和超时计错。
+\end{document}
