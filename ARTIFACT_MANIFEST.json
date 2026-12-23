@@ -1,9 +1,9 @@
 {
   "artifact": "Asymmetric schema-selection error costs reproducibility package",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-23T15:28:41.413769+00:00",
+  "generated_at_utc": "2026-12-23T15:29:15.931858+00:00",
   "file_count": 1872,
-  "total_size_bytes": 513482367,
+  "total_size_bytes": 513438469,
   "files": [
     {
       "path": ".gitignore",
@@ -187,18 +187,18 @@
     },
     {
       "path": "derived/exact_dose_20261206/exact_dose_table.csv",
-      "size_bytes": 1064,
-      "sha256": "37abfdd5786c0802ce014ff686df76bdaa445efa86f147d8dc9d79a3db7222dc"
+      "size_bytes": 1054,
+      "sha256": "cd8787ec992127da5e5641bcfc13ef4a16a9325ea93e96e402463b8414a3f970"
     },
     {
       "path": "derived/exact_dose_20261206/paired_scores.csv",
-      "size_bytes": 105413,
-      "sha256": "30db0b365c1e5df3aa6b12036700e0738167587c2db58476929861eef4e6cc79"
+      "size_bytes": 103129,
+      "sha256": "8a3e987c6233721b407655c4d2ae44ad2d6199a08cb494e500aea2aef0306b50"
     },
     {
       "path": "derived/exact_dose_20261206/prompt_length_table.csv",
-      "size_bytes": 941,
-      "sha256": "f808fd8256a7f5a6b84d3bfd2cc6c433299e69a6e13d5038608bf55a72570d47"
+      "size_bytes": 930,
+      "sha256": "83af47e154e85cb29897a1cb4ea5839427a0b80b4af21785ae1364aa52b98d6e"
     },
     {
       "path": "derived/key_results.csv",
@@ -667,8 +667,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/results/dose_curve.csv",
-      "size_bytes": 2532,
-      "sha256": "eb79ea178f625d50811e3ab072e12e7b3cc9fa429c0da02031ead74838c14615"
+      "size_bytes": 2515,
+      "sha256": "2c68d95c994d871ad1839e510d35597482852b47e4da0a47511206b25351b32e"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/results/dose_curve.pdf",
@@ -2102,8 +2102,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/click-8.5.0.dist-info/RECORD",
-      "size_bytes": 2533,
-      "sha256": "b2a4964cb72ab96f61b555b008fa6ca2ea2dada048d7158bc432dcf220ac1875"
+      "size_bytes": 2493,
+      "sha256": "5ab383de30528ce0c5268699ac39e20696f39e5e625f1c3fc36a6badb9e78076"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/click-8.5.0.dist-info/WHEEL",
@@ -2142,8 +2142,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/cloudpickle-3.1.2.dist-info/RECORD",
-      "size_bytes": 835,
-      "sha256": "eba18f2bbc071b32144ab944c5e1a9097ef52ac22918af568dd7ea814199130f"
+      "size_bytes": 824,
+      "sha256": "3b6bef50be347debf1059d66c6c8b94d531a4ef965675ec7cec96d081e6b23bf"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/cloudpickle-3.1.2.dist-info/WHEEL",
@@ -2847,8 +2847,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/joblib-1.6.0.dist-info/RECORD",
-      "size_bytes": 18537,
-      "sha256": "9a2d310f19e38cff06d9d87c0558ddae0278790d695e2752e2a83a2e9788e6ef"
+      "size_bytes": 18324,
+      "sha256": "33194b5767a0566ea20a50259158935b2edfe0dda4d92b2be28360c6cf098cfc"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/joblib-1.6.0.dist-info/WHEEL",
@@ -4977,8 +4977,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/nltk-3.9.1.dist-info/RECORD",
-      "size_bytes": 54689,
-      "sha256": "ae293c76f31a40af8ce2fbaad82171129df3a33102f4303fe5cb27c1b01c980d"
+      "size_bytes": 53904,
+      "sha256": "ba232b0eaa99eb48ac0a7952f3fde4211a9df5aa7aa44f702790bb563e850042"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/nltk-3.9.1.dist-info/REQUESTED",
@@ -5037,8 +5037,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/regex-2026.9.29.dist-info/RECORD",
-      "size_bytes": 1204,
-      "sha256": "91bb9c7c70f8bfa64500f2b7068ed81e7d1d1f26b21a62682a45c22c1215b19e"
+      "size_bytes": 1188,
+      "sha256": "54139a3bd54f1ee29b891f137fb2a0d3423d8e4fe767e05bf745f158ef89fa46"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/regex-2026.9.29.dist-info/REQUESTED",
@@ -5237,8 +5237,8 @@
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/tqdm-4.70.1.dist-info/RECORD",
-      "size_bytes": 4540,
-      "sha256": "d45bdac8024c69798412baa8f8a247481ad65b5270881880a4ce302bea5d376b"
+      "size_bytes": 4468,
+      "sha256": "3bdc61c9027c6344b91afce9c66e482af777401c78b3292ed74d8b58c3897ec3"
     },
     {
       "path": "experiments/01_BIRD_Core_Dose_GRAST/spider_replication_20261106/official_spider/vendor/tqdm-4.70.1.dist-info/WHEEL",
@@ -5942,8 +5942,8 @@
     },
     {
       "path": "experiments/02_Hard_Distractor/results/prompt_length_audit_20261206/per_question.csv",
-      "size_bytes": 78640,
-      "sha256": "57225ec7b5ad379d4d09c8738d16f98d5957a0a5b1cacf0c37135e6232c541b9"
+      "size_bytes": 77117,
+      "sha256": "fbe75ea39f973478f1a1a01d107baeb68063b16c1a5e69b1d6757cf568c6bfb0"
     },
     {
       "path": "experiments/02_Hard_Distractor/results/prompt_length_audit_20261206/summary.json",
@@ -6187,8 +6187,8 @@
     },
     {
       "path": "experiments/04_E3_Unified_Rerun/gen_06b.log",
-      "size_bytes": 13311,
-      "sha256": "5437b440752484a8382d9d7ab4271698d19d7907a3ebfce0729885ae650d8f54"
+      "size_bytes": 13291,
+      "sha256": "312d5b30e091d39845426968e67541a1f9a357bf7142e339fcfc38be56f569c3"
     },
     {
       "path": "experiments/04_E3_Unified_Rerun/gen_06b_retry.log",
@@ -6497,8 +6497,8 @@
     },
     {
       "path": "experiments/05_Multiseed_and_Llama_Replication/results/equivalence_summary.csv",
-      "size_bytes": 806,
-      "sha256": "efb1e1aaab89aa69d62d714d8c9336d512b87719714142f977d5003285cc25e5"
+      "size_bytes": 801,
+      "sha256": "526bd60ae3d6c60f4d941bb5af713c94c6067353099107de84ad7ef6061517fb"
     },
     {
       "path": "experiments/05_Multiseed_and_Llama_Replication/results/equivalence_summary.json",
@@ -8742,8 +8742,8 @@
     },
     {
       "path": "experiments/09_Visible_Scope_Appendix/results/oracle_visible_scores.csv",
-      "size_bytes": 114577,
-      "sha256": "b647b5889327923948419cc5aeb2a7151e3bef48971a104045d61765d4558e94"
+      "size_bytes": 112293,
+      "sha256": "df65c3fb19102e433985ec633f49c4f4e439d3f9e1e2f8fd2095305fb5982b32"
     },
     {
       "path": "experiments/09_Visible_Scope_Appendix/results/ordinary_correct_exclusions.json",
@@ -9007,18 +9007,18 @@
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/a_o_per_question.csv",
-      "size_bytes": 118372,
-      "sha256": "61c269a3aa3ecad5b6bc366f98e517be9e0e8d8d7090e1520d8c42bf7a0ef651"
+      "size_bytes": 115331,
+      "sha256": "99c24d5ca70bbf668b56e9c9f854fc11c0af67c6c96e3821f6efa4b303dc10f7"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/a_r5_per_question.csv",
-      "size_bytes": 118372,
-      "sha256": "9230f682390dbe3f67664854754c411bf801847016cfca555fedff7f7bceac99"
+      "size_bytes": 115331,
+      "sha256": "0377f167db14622c9ce12ec899381fb718b29ae21629024699e917e48d8612d6"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/evidence_per_question.csv",
-      "size_bytes": 57319,
-      "sha256": "e04ed4ea78d7886f8201329ffd6c243f7fd27065d6eb3cd3cf3d64ffb5b6c5ea"
+      "size_bytes": 55784,
+      "sha256": "bfd7813de5bd00eeceba3e973211c4d5058dc3a70edb71a03e4b0fadd2c208a8"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/evidence_summary.json",
@@ -9027,23 +9027,23 @@
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/extra_panels_per_question.csv",
-      "size_bytes": 731728,
-      "sha256": "9b89396d5fb25c4ed3de02f91e2fd32e594b45b8e6b203abdfbd5f3a4d2b6d03"
+      "size_bytes": 721886,
+      "sha256": "a28d46620579fd15556c1057d7417334dd961e43baaf5d51660bd9ae244d9044"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/flash_bird_per_question.csv",
-      "size_bytes": 167141,
-      "sha256": "a1a870c4ef8a7326369e29cdf17483d642ff35ab09c55c39ec6380d9d984e335"
+      "size_bytes": 164096,
+      "sha256": "11682dcf09f04b766d46eec39bee432a075d2afad11de8ac0b55cc9de68a92b9"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/flash_or_local_panels_per_question.csv",
-      "size_bytes": 476732,
-      "sha256": "42ab731ad044c99a25dfc12ffb6558e816645e2fc0a898e66f11cb5dc5827ae3"
+      "size_bytes": 467607,
+      "sha256": "7271d750ac4dad8851f73a17faf2288e82c72188ad638f28bac7f6f3edc27a09"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/flash_spider_per_question.csv",
-      "size_bytes": 161643,
-      "sha256": "089c9f304d78672941473d57b7e2d0e3b740a037c8de12f7d2e400706605845d"
+      "size_bytes": 158768,
+      "sha256": "dbda091e86427170e8180e413c8e428f07fa8ddd0e5db6e6ae727007f352674f"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/flash_summary.json",
@@ -9052,8 +9052,8 @@
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/new_missing_per_question.csv",
-      "size_bytes": 40536,
-      "sha256": "94481471baeb39856908639b6768559352cf0ff9397a5a9803331567da3c55a7"
+      "size_bytes": 39335,
+      "sha256": "8a738bc21363a021e344494753e87b4a0dd5556ff12eb8a05d48008e2cd2a2fa"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/new_missing_summary.json",
@@ -9062,8 +9062,8 @@
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/panel_summary.csv",
-      "size_bytes": 2663,
-      "sha256": "d6eb5910c3d71bd4541556f8aef43420520afcee5193c410bed57676d2a77f7e"
+      "size_bytes": 2636,
+      "sha256": "33187b6179e0b78b8975bdbd9dbd1bb4028586798444eebd2fa80b3f4e014240"
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/panel_summary.json",
@@ -9072,8 +9072,8 @@
     },
     {
       "path": "experiments/10_Revision_20261222/results/scoring_output/spider_hard_per_question.csv",
-      "size_bytes": 112764,
-      "sha256": "f17bbeb9966dd9e8aa8d6269368ec6c6f4263f3588b7a2bc9ce623f17907cedd"
+      "size_bytes": 109889,
+      "sha256": "e19494f87fa3d26f8c5c4180dc5584d318aff471cd43eb2be12386f31a50a60b"
     },
     {
       "path": "experiments/10_Revision_20261222/reuse/k_reuse.jsonl",
