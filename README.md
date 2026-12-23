@@ -1,6 +1,6 @@
 # Reproducibility Package: Asymmetric Schema-Selection Error Costs
 
-This is the public-release candidate for the paper tentatively titled **“Asymmetric Error Costs of Schema Selection for Small Language Models in Text-to-SQL.”** It consolidates frozen protocols, intervention inputs, model predictions, official execution scores, analysis code, and the current manuscript snapshot.
+This is the public-release candidate for the paper tentatively titled **“Asymmetric Error Costs of Schema Selection for Small Language Models in Text-to-SQL.”** It consolidates frozen protocols, intervention inputs, model predictions, official execution scores, and analysis code.
 
 The artifact follows common CCF/DB/NLP reproducibility practice: frozen inputs and seeds, question-level outputs, paired uncertainty estimates, official scorer snapshots, exact environment notes, checksums, and an explicit separation between completed evidence and planned work. CCF does not prescribe one universal repository layout; this package is therefore organized for reviewer audit and independent reruns.
 
@@ -8,7 +8,6 @@ For the exact-dose follow-up, matched-length SQL examples, and a rebuild of the 
 
 [Fixed-budget swap follow-up](experiments/08_Fixed_Budget_Swap/README.md) extends the analyses to one-slot replacements on retrieved GRAST schemas.
 
-[English KDD review sources](paper/kdd_review_20261208/README.md) include the held-out prompt activation and caching audit and visible-scope estimates. The [graduation thesis prototype](thesis_method_20261208/README.md) includes an editable chapter, source, and an offline demonstration.
 
 ## Quick start
 
@@ -35,10 +34,8 @@ The archived experiment scripts are immutable evidence. `scripts/materialize_run
 - `experiments/07_Targeted_Repair_Followup/`: targeted repair ablation, unified re-evaluation of saved SQL, paired analysis by first-pass signal, and a frozen 120-question repair holdout.
 - `data/`: frozen public metadata and upstream inputs needed to reconstruct interventions. Database files are not included.
 - `third_party/`: snapshots of the scorer/generation helpers actually used. Their upstream licenses remain applicable.
-- `paper/`: current Chinese manuscript snapshot and its builder.
 - `docs/EXPERIMENT_INDEX.md`: status and evidence path for every experiment.
 - `docs/PAPER_TO_ARTIFACT_MAP.md`: mapping from paper claims to auditable files.
-- `audit_20261112/AUDIT_REPORT_CN.md`: independent code/data/database audit, fixes, edge cases, and public-release blockers.
 - `docs/EVALUATION_EDGE_CASES.md`: BIRD timeout and Spider encoding cases discovered during server re-execution.
 
 ## Important scope statement
