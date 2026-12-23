@@ -1,9 +1,9 @@
 {
   "artifact": "Asymmetric schema-selection error costs reproducibility package",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-23T15:29:54.304782+00:00",
+  "generated_at_utc": "2026-12-23T15:30:48.335781+00:00",
   "file_count": 1872,
-  "total_size_bytes": 513438469,
+  "total_size_bytes": 513438473,
   "files": [
     {
       "path": ".gitignore",
@@ -202,8 +202,8 @@
     },
     {
       "path": "derived/key_results.csv",
-      "size_bytes": 3103,
-      "sha256": "c7a8b387388da4b913794fff2e715a55f9dcb446ba59ab66d1bfe5c3c0c33fec"
+      "size_bytes": 3086,
+      "sha256": "ab0979e04d70b6c03f6656cb82403bb240f6e3d87d74fd9d187e990c4e228d48"
     },
     {
       "path": "derived/key_results.md",
@@ -9297,8 +9297,8 @@
     },
     {
       "path": "scripts/rebuild_key_results.py",
-      "size_bytes": 4107,
-      "sha256": "e6705a6ded5fb6bb11105e47506d678ba42a94af589fd22deca5a5fbd154207a"
+      "size_bytes": 4128,
+      "sha256": "8c443176b0bf4bdaa2efb7c54bb64ce3af7f2cd8f0a0ba1915082845a4742372"
     },
     {
       "path": "scripts/rebuild_visible_effects.py",
