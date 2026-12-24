@@ -1,19 +1,19 @@
 {
-  "artifact": "Asymmetric schema-selection error costs reproducibility package",
+  "artifact": "VisibleSchema Pairs and historical experiment archive",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-23T15:35:07.227716+00:00",
-  "file_count": 1833,
-  "total_size_bytes": 509574636,
+  "generated_at_utc": "2026-12-24T13:16:45.119479+00:00",
+  "file_count": 1886,
+  "total_size_bytes": 580556366,
   "files": [
     {
       "path": ".gitignore",
-      "size_bytes": 140,
-      "sha256": "b947603b626abf7d114eed4abe082fd886d2438f575dbd83bf26274365e5c8a3"
+      "size_bytes": 197,
+      "sha256": "ec8711c7d2ec0f9f86315a7882c519294bc531861a8dc88bc1ef642a92dd1e21"
     },
     {
       "path": "DATA_LICENSE.md",
-      "size_bytes": 1103,
-      "sha256": "0b1e7b17a71e8ff8d247b6c6b8e8aaf315e9362be2df4e418e95122f5db52043"
+      "size_bytes": 1346,
+      "sha256": "2151395ec43555f869b318dd457614775e8266d37711de6808c3490e73f4aaa9"
     },
     {
       "path": "LICENSE",
@@ -32,13 +32,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 4505,
-      "sha256": "1a124f008a814c8ae2294c6eb2d7a79858cf43436184177c1033e7d80386972c"
+      "size_bytes": 5034,
+      "sha256": "96c8e87b320d2e09d606cc29af0623172cf884aa393280c2ae5a6e8a6fd946d4"
     },
     {
       "path": "README_CN.md",
-      "size_bytes": 2537,
-      "sha256": "7518636dabf90aa17cb0a5e9c35bcaa53239f0ae983e5166aa08842d7ea6b504"
+      "size_bytes": 3073,
+      "sha256": "26a5f83e2984e489e719eab3d31bca964e7509f78395cd729f3ad5e88b425910"
     },
     {
       "path": "RELEASE_ACCEPTANCE.md",
@@ -7431,6 +7431,11 @@
       "sha256": "07804be3b6456a0943571d995177e28f02ba05593211c57a432148a0d8ee92f4"
     },
     {
+      "path": "experiments/06_Adaptive_Schema_Repair/ARTIFACT_MANIFEST.json",
+      "size_bytes": 12978,
+      "sha256": "b70f8fc3cc2b112e58c3e250f10b0737dde05cebe314115171a2bb507445dfe6"
+    },
+    {
       "path": "experiments/06_Adaptive_Schema_Repair/FROZEN_PROTOCOL.md",
       "size_bytes": 4867,
       "sha256": "1e7702ef5c201305cee26bd066415b0c775f19966f215172a93fb6208e0f04d5"
@@ -9117,8 +9122,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "size_bytes": 2921,
-      "sha256": "2bb18de8c575734b02c5e0cf8144c84d42248d7d6be421d79ad6b9b2e7ad19f6"
+      "size_bytes": 3057,
+      "sha256": "e915cc80a32a249a54d792ebb07fdf62e3cb099e106698430c2f10435420e300"
     },
     {
       "path": "scripts/export_exact_dose_scores.py",
@@ -9169,6 +9174,266 @@
       "path": "third_party/generation/p3_generate_predictions.py",
       "size_bytes": 4982,
       "sha256": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2"
+    },
+    {
+      "path": "visible-schema-pairs/DATA.md",
+      "size_bytes": 3804,
+      "sha256": "cd6d89f5c2b5ada163a4e49667fa5d6f3a8159c9994e128177a8deaa6e8b0bd8"
+    },
+    {
+      "path": "visible-schema-pairs/LICENSE",
+      "size_bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "visible-schema-pairs/README.md",
+      "size_bytes": 2458,
+      "sha256": "a42ed22462f8405212c71ff5b9e37972339a2a37796c16a58937c1b93eb502b5"
+    },
+    {
+      "path": "visible-schema-pairs/RIGHTS.md",
+      "size_bytes": 1617,
+      "sha256": "85a0b3b88f8680d706de6ca287eab5c1555d71de6b52b2f8fe2efb521facf49b"
+    },
+    {
+      "path": "visible-schema-pairs/SHA256SUMS.txt",
+      "size_bytes": 4884,
+      "sha256": "e327943534ae1951dc3f57e8a12ca1f04d1c7abfef88c764c1aabe338c331e57"
+    },
+    {
+      "path": "visible-schema-pairs/code/appendix_checks.py",
+      "size_bytes": 4784,
+      "sha256": "72fdda456859f34f782b25f243a145c53f18403d33911f90fc100abbb77cacc1"
+    },
+    {
+      "path": "visible-schema-pairs/code/rebuild_policy.py",
+      "size_bytes": 3954,
+      "sha256": "f99ef1d3ebe24f4ef5d8d25068f5868d7410b50681e1d019fbdcf8027480c9d5"
+    },
+    {
+      "path": "visible-schema-pairs/code/rebuild_review.py",
+      "size_bytes": 2700,
+      "sha256": "067c83205cb70a747160044aec78b962ee95b0b70e93457029f4d9747d430238"
+    },
+    {
+      "path": "visible-schema-pairs/code/replay_multiset.py",
+      "size_bytes": 6424,
+      "sha256": "8c950e6cf11e450c5ea2b796ad952e6eaa6effd880753c9fda2cc371d58a0bd9"
+    },
+    {
+      "path": "visible-schema-pairs/code/test_visible_scope.py",
+      "size_bytes": 5153,
+      "sha256": "51827bbdc37c8333fb0786704aab49bb01ac15f53974aeca33ca0ceae6a746f8"
+    },
+    {
+      "path": "visible-schema-pairs/code/thawed_cases_check.py",
+      "size_bytes": 1074,
+      "sha256": "dd891e67f2ea5901193b6f99c8d8c805b98204a276c55ac8b0af223f785a5fb2"
+    },
+    {
+      "path": "visible-schema-pairs/code/toy.py",
+      "size_bytes": 1467,
+      "sha256": "4861f7fb0ad4fe75260d6de94433bfeb753df322d31090c1249e8121c5384536"
+    },
+    {
+      "path": "visible-schema-pairs/code/visible_scope.py",
+      "size_bytes": 10454,
+      "sha256": "0b85004a5b67adc9b06f7c89fa7780962b3c386af700cb025fe53131dda19c82"
+    },
+    {
+      "path": "visible-schema-pairs/data/BIRD_draws.csv.gz",
+      "size_bytes": 70973,
+      "sha256": "6f704651a67e5ea1b127a87a98392756eb886d3112fa15b471a55d5a8ca55603"
+    },
+    {
+      "path": "visible-schema-pairs/data/Spider_draws.csv.gz",
+      "size_bytes": 150815,
+      "sha256": "c05944ad87193db11118a17e418be33d90530932a0f2d9c159661ce0c3f88c6d"
+    },
+    {
+      "path": "visible-schema-pairs/data/a_o_per_question.csv",
+      "size_bytes": 115331,
+      "sha256": "99c24d5ca70bbf668b56e9c9f854fc11c0af67c6c96e3821f6efa4b303dc10f7"
+    },
+    {
+      "path": "visible-schema-pairs/data/a_r5_per_question.csv",
+      "size_bytes": 115331,
+      "sha256": "0377f167db14622c9ce12ec899381fb718b29ae21629024699e917e48d8612d6"
+    },
+    {
+      "path": "visible-schema-pairs/data/additional_records.jsonl",
+      "size_bytes": 9873213,
+      "sha256": "3aebca76a7ee81b59eedfb08225f45d62ace9d793345357bd8974d4d6d456093"
+    },
+    {
+      "path": "visible-schema-pairs/data/by_item.jsonl",
+      "size_bytes": 2816184,
+      "sha256": "276833b4eb9cb0d52ad85b04d6eff3ca714e0c2b4d4efe4a10b1bd4c289ff6a9"
+    },
+    {
+      "path": "visible-schema-pairs/data/case_taxonomy.csv",
+      "size_bytes": 7274,
+      "sha256": "18ff9feca1e9793548760072e4142f27b70beaaf2fa0f0cafec1adafd3c18aca"
+    },
+    {
+      "path": "visible-schema-pairs/data/cases_replayed.jsonl",
+      "size_bytes": 148862,
+      "sha256": "681aebd83c6671d8b95771c1b9f805e8b271852a8bc6acd2335440748840dede"
+    },
+    {
+      "path": "visible-schema-pairs/data/cutoff_token_cost.csv",
+      "size_bytes": 133330,
+      "sha256": "75cce65265a3417b806d73527b0ae7d7291366e7b0fb9516f3a86b5aaf025a75"
+    },
+    {
+      "path": "visible-schema-pairs/data/database_manifest.json",
+      "size_bytes": 844,
+      "sha256": "19c701de323f88e21dc7f1772bfe27e74b864622af7675646d510952734a2eef"
+    },
+    {
+      "path": "visible-schema-pairs/data/dose_A_records.jsonl",
+      "size_bytes": 5502164,
+      "sha256": "710fefb4f9b33dbf0b1ac9a32acadadf2b224894fdd2e2671e4beecab79fcbc9"
+    },
+    {
+      "path": "visible-schema-pairs/data/dose_B_records.jsonl",
+      "size_bytes": 9615408,
+      "sha256": "0c3ac96b2644d87e53f59384224aa129e4fe1e80ba583b94aa263d05f035bb13"
+    },
+    {
+      "path": "visible-schema-pairs/data/dose_extra_records.jsonl",
+      "size_bytes": 8983490,
+      "sha256": "0feae65a21cd0d08bed3a851d5ca4f049155df8c2d5e6bda02e4a0b81e228930"
+    },
+    {
+      "path": "visible-schema-pairs/data/dose_extra_scores.csv",
+      "size_bytes": 366659,
+      "sha256": "21bf2ff03f3cbff290175ba5a6b3865baedae990850e469616d11e6c0df899fc"
+    },
+    {
+      "path": "visible-schema-pairs/data/dose_hidden_reads.csv",
+      "size_bytes": 54129,
+      "sha256": "c8d9b91a523f17b2ee6df7bd9a7968cbc4fb4e60ec6678bfad58c83348648d6d"
+    },
+    {
+      "path": "visible-schema-pairs/data/earlier_repair.jsonl",
+      "size_bytes": 1683769,
+      "sha256": "8299289329a441800ce11a045d42058bbd9fda6af5079319ea1f10945902d1b9"
+    },
+    {
+      "path": "visible-schema-pairs/data/earlier_repair_schemas.jsonl",
+      "size_bytes": 1344518,
+      "sha256": "783d587a9eb50a4f4288c3eba0395ed30d74da2a21c428f6a9cf41623f68d13a"
+    },
+    {
+      "path": "visible-schema-pairs/data/evidence_per_question.csv",
+      "size_bytes": 55784,
+      "sha256": "bfd7813de5bd00eeceba3e973211c4d5058dc3a70edb71a03e4b0fadd2c208a8"
+    },
+    {
+      "path": "visible-schema-pairs/data/extra_panels_per_question.csv",
+      "size_bytes": 721886,
+      "sha256": "a28d46620579fd15556c1057d7417334dd961e43baaf5d51660bd9ae244d9044"
+    },
+    {
+      "path": "visible-schema-pairs/data/fixed_cap_records.jsonl",
+      "size_bytes": 6399404,
+      "sha256": "11a909560929b3d655da5a474905d98028d50e0d1bd6c2c0a292257e6e5d52bc"
+    },
+    {
+      "path": "visible-schema-pairs/data/flash_bird_per_question.csv",
+      "size_bytes": 161041,
+      "sha256": "3f07cd0a8bc7bc2ed34c54e7c83ab60d6a2d597dcd99450f6fc55225181abd8b"
+    },
+    {
+      "path": "visible-schema-pairs/data/flash_or_local_panels_per_question.csv",
+      "size_bytes": 467607,
+      "sha256": "7271d750ac4dad8851f73a17faf2288e82c72188ad638f28bac7f6f3edc27a09"
+    },
+    {
+      "path": "visible-schema-pairs/data/flash_spider_per_question.csv",
+      "size_bytes": 158768,
+      "sha256": "dbda091e86427170e8180e413c8e428f07fa8ddd0e5db6e6ae727007f352674f"
+    },
+    {
+      "path": "visible-schema-pairs/data/matched_gaps.csv",
+      "size_bytes": 453,
+      "sha256": "333aea1642e7e14512c561f6e51087312bab8f2f49727fa4aa0b2eca3a6fc0f1"
+    },
+    {
+      "path": "visible-schema-pairs/data/matched_scope_pairs.jsonl",
+      "size_bytes": 392221,
+      "sha256": "0da87fd411cc148f2eb7f505da721368784c1e9153556268a987b1ef0ac7df5e"
+    },
+    {
+      "path": "visible-schema-pairs/data/multiset_results.jsonl",
+      "size_bytes": 32758,
+      "sha256": "ac9cf73f2e224a6e346ec23c350dcf37b85a85650a2f270abd08212e4bad4de6"
+    },
+    {
+      "path": "visible-schema-pairs/data/new_missing_per_question.csv",
+      "size_bytes": 39335,
+      "sha256": "8a738bc21363a021e344494753e87b4a0dd5556ff12eb8a05d48008e2cd2a2fa"
+    },
+    {
+      "path": "visible-schema-pairs/data/policy_result.json",
+      "size_bytes": 2794,
+      "sha256": "224aee17c946b96ff5e4052cdff024602360d272f6ec96f237618d28437b383f"
+    },
+    {
+      "path": "visible-schema-pairs/data/reference_values.json",
+      "size_bytes": 14154,
+      "sha256": "74c3dc1e5793d206aab564d6d6f8b21b0abb39210ef8a9b432ad88a3e1b4e818"
+    },
+    {
+      "path": "visible-schema-pairs/data/repair_records.jsonl",
+      "size_bytes": 797294,
+      "sha256": "413c234493dd6be308164baa1c897b1d255cf47f429af28b8cb779531077d52e"
+    },
+    {
+      "path": "visible-schema-pairs/data/retrieval_records.jsonl",
+      "size_bytes": 15832495,
+      "sha256": "c52be8ea1bec14c4c5e778cfceaf029e214b4be80683f6eb709db3428f4a9181"
+    },
+    {
+      "path": "visible-schema-pairs/data/review_numbers.json",
+      "size_bytes": 1093,
+      "sha256": "af1b78b9782351cda65ccff3adbe077796756f9bfc2e65c7075e89734a1068eb"
+    },
+    {
+      "path": "visible-schema-pairs/data/scale_hidden_reads.csv",
+      "size_bytes": 20315,
+      "sha256": "333c29c6115703cc7533c515ccc25ce5929afdfa56c95273a5e099afd83acdb3"
+    },
+    {
+      "path": "visible-schema-pairs/data/scored_A.jsonl",
+      "size_bytes": 2425111,
+      "sha256": "5d97b143ba6a6cec0a4227b193dbb70a5292812c30731e7523ecc8213cb060f8"
+    },
+    {
+      "path": "visible-schema-pairs/data/scored_B.jsonl",
+      "size_bytes": 2237502,
+      "sha256": "3b002c4b107c40955bef5cace4f204949d3b26df629198d6ee5463d6e2386d22"
+    },
+    {
+      "path": "visible-schema-pairs/data/selection_locked_A.json",
+      "size_bytes": 925,
+      "sha256": "71624aa72f9664bda9c76c1d39ffd93c9319a2213a09264cbf1cc5cbc0e4119b"
+    },
+    {
+      "path": "visible-schema-pairs/data/slice_metadata.csv",
+      "size_bytes": 40048,
+      "sha256": "23fccba21c5c9d8abd19ba32f83258911991e5a1b91cc994e8ac5a4296733336"
+    },
+    {
+      "path": "visible-schema-pairs/data/spider_hard_per_question.csv",
+      "size_bytes": 109889,
+      "sha256": "e19494f87fa3d26f8c5c4180dc5584d318aff471cd43eb2be12386f31a50a60b"
+    },
+    {
+      "path": "visible-schema-pairs/reproduce.py",
+      "size_bytes": 13950,
+      "sha256": "501a389b03335725641668928f01ab3c48425d0c5da744a23cb264d68ee1805f"
     }
   ]
 }

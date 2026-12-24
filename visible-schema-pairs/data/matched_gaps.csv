@@ -1,0 +1,10 @@
+model,condition,n,exclusions,pp,lo,hi
+qwen3_0_6b,retr,761,13,1.708,0.74,2.9
+qwen3_0_6b,stress,761,60,7.884,4.56,11.16
+qwen3_0_6b,difference,761,47,6.176,3.04,9.35
+qwen2_5_coder_1_5b,retr,761,16,2.102,0.48,3.89
+qwen2_5_coder_1_5b,stress,761,177,23.259,16.26,29.45
+qwen2_5_coder_1_5b,difference,761,161,21.156,15.27,26.17
+llama3_2_3b,retr,761,4,0.526,0.0,1.05
+llama3_2_3b,stress,761,129,16.951,11.95,21.48
+llama3_2_3b,difference,761,125,16.426,11.8,20.53

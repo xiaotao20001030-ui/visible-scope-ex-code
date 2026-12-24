@@ -10,3 +10,6 @@ data/spider_databases/
 models/
 derived/*.tmp
 
+
+visible-schema-pairs/results/
+visible-schema-pairs/toy/

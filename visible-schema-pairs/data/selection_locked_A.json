@@ -1,0 +1,49 @@
+{
+  "split": "A",
+  "questions": 767,
+  "fixed_order": [
+    "grast",
+    "bge",
+    "bm25"
+  ],
+  "selections": [
+    {
+      "cap": 128,
+      "selection_A": {
+        "grast": {
+          "ordinary_ex": 360,
+          "visible_scope_ex": 316
+        },
+        "bge": {
+          "ordinary_ex": 243,
+          "visible_scope_ex": 153
+        },
+        "bm25": {
+          "ordinary_ex": 214,
+          "visible_scope_ex": 133
+        }
+      },
+      "selected_EX": "grast",
+      "selected_VS_EX": "grast"
+    },
+    {
+      "cap": 256,
+      "selection_A": {
+        "grast": {
+          "ordinary_ex": 380,
+          "visible_scope_ex": 362
+        },
+        "bge": {
+          "ordinary_ex": 296,
+          "visible_scope_ex": 224
+        },
+        "bm25": {
+          "ordinary_ex": 255,
+          "visible_scope_ex": 182
+        }
+      },
+      "selected_EX": "grast",
+      "selected_VS_EX": "grast"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ def sha256(path: Path) -> str:
 def records() -> list[dict]:
     output = []
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or path.name in EXCLUDED or any(part in IGNORED_PARTS for part in path.parts):
+        if not path.is_file() or (path.parent == ROOT and path.name in EXCLUDED) or path.is_relative_to(ROOT / "visible-schema-pairs/results") or path.is_relative_to(ROOT / "visible-schema-pairs/toy") or any(part in IGNORED_PARTS for part in path.parts):
             continue
         relative = path.relative_to(ROOT).as_posix()
         output.append({"path": relative, "size_bytes": path.stat().st_size, "sha256": sha256(path)})
@@ -59,7 +59,7 @@ def verify() -> int:
 def build() -> int:
     items = records()
     manifest = {
-        "artifact": "Asymmetric schema-selection error costs reproducibility package",
+        "artifact": "VisibleSchema Pairs and historical experiment archive",
         "manifest_version": 1,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "file_count": len(items),

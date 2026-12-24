@@ -1,6 +1,17 @@
-# CCF 论文实验可复现包
+# VisibleSchema Pairs 复现实验
 
-本目录是论文《小型语言模型 Text-to-SQL 任务中模式选择的非对称错误成本分析》的**内部完整归档**。它把之前分散在服务器和本地的冻结协议、干预输入、模型预测、官方执行评分、统计脚本和论文快照放到了一起。
+在仓库根目录执行
+
+    python3 -I visible-schema-pairs/reproduce.py
+
+使用 Python 3.10 及以上版本和标准库 sqlite3。脚本在 CPU 上校验文件哈希，运行审计器测试，按照逐题评分复算 21 张数值表，核对表 3 和表 12 的案例。结果写入 visible-schema-pairs/results/。原始数据库仅在重放 SQL 时需要。
+
+[复算说明](visible-schema-pairs/README.md) · [数据说明](visible-schema-pairs/DATA.md) · [许可与署名](visible-schema-pairs/RIGHTS.md)
+
+## 早期实验归档
+
+
+本目录是论文《小型语言模型 Text-to-SQL 任务中模式选择的非对称错误成本分析》的早期实验归档。它把之前分散在服务器和本地的冻结协议、干预输入、模型预测、官方执行评分、统计脚本和论文快照放到了一起。
 
 三模型精确剂量补实验、近等长逐题案例和主图复现命令见 [本轮复现说明](docs/EXACT_DOSE_FOLLOWUP.md)。
 

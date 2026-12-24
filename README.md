@@ -1,15 +1,27 @@
-# Reproducibility Package: Asymmetric Schema-Selection Error Costs
+# VisibleSchema Pairs
 
-This is the public-release candidate for the paper tentatively titled **“Asymmetric Error Costs of Schema Selection for Small Language Models in Text-to-SQL.”** It consolidates frozen protocols, intervention inputs, model predictions, official execution scores, and analysis code.
+This repository contains the evaluation artifact for **VisibleSchema Pairs**. It pairs displayed database fields with question-level outcomes to compare ordinary execution accuracy (EX) with visible-scope execution accuracy (VS-EX). The [current evaluation](visible-schema-pairs/) includes frozen scores, column lists, Qwen predictions and records for the 88 disagreements.
 
-The artifact follows common CCF/DB/NLP reproducibility practice: frozen inputs and seeds, question-level outputs, paired uncertainty estimates, official scorer snapshots, exact environment notes, checksums, and an explicit separation between completed evidence and planned work. CCF does not prescribe one universal repository layout; this package is therefore organized for reviewer audit and independent reruns.
+## Reproduce the paper tables on CPU
 
-For the exact-dose follow-up, matched-length SQL examples, and a rebuild of the main paper figure from per-question scores, see [the follow-up reproduction guide](docs/EXACT_DOSE_FOLLOWUP.md).
+From the repository root, with Python 3.10+ and its standard sqlite3 module, run
 
-[Fixed-budget swap follow-up](experiments/08_Fixed_Budget_Swap/README.md) extends the analyses to one-slot replacements on retrieved GRAST schemas.
+    python3 -I visible-schema-pairs/reproduce.py
 
+The command checks file hashes, runs the auditor's synthetic tests, recomputes 21 numerical tables and verifies the examples in Tables 3 and 12. Results appear in visible-schema-pairs/results/. No external packages, GPU, model downloads or database downloads are required for this check.
 
-## Quick start
+- [Reproduction guide and optional SQLite replay](visible-schema-pairs/README.md)
+- [Record layout, splits and bootstrap settings](visible-schema-pairs/DATA.md)
+- [Licenses, attribution and model notices](visible-schema-pairs/RIGHTS.md)
+- [中文说明](README_CN.md)
+
+The CPU command uses recorded scores. Re-executing SQL requires corresponding upstream databases. Original code is licensed under Apache-2.0. The question-aligned data are released under CC BY-SA 4.0 to the extent of the authors' rights. See the scoped notice for the distinction.
+
+## Earlier experimental archive
+
+The original experiments, protocols, scripts and historical validation records remain in the repository for provenance. Their earlier commands and directory structure are documented below.
+
+## Historical quick start
 
 ```bash
 python3 scripts/verify_artifact.py
