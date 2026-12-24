@@ -16,9 +16,9 @@ The reference is the signed VisibleSchema Pairs manuscript. The numerical checks
 
 To re-execute the 88 disagreements, supply the original BIRD dev database directory with DB_ID/DB_ID.sqlite files. Each used database is hash-checked and opened read-only. Use an isolated environment when executing untrusted SQL.
 
-    python3 -I code/replay_multiset.py --db-root /path/to/dev_databases --cases data/cases_replayed.jsonl --db-manifest data/database_manifest.json --out results/replayed.jsonl --summary results/replay_summary.json
+    python3 -I reproduce.py --db-root /path/to/dev_databases
 
-Compare replayed.jsonl against data/multiset_results.jsonl by case. This optional path checks output sets, bags and order. The main command uses recorded scores and replay outcomes. It does not rerun inference or execute the benchmark SQL. Full raw databases and weights are obtained separately.
+The script compares replayed.jsonl against data/multiset_results.jsonl by case. This optional path checks output sets, bags and order. The main command uses recorded scores and replay outcomes. It does not rerun inference or execute the benchmark SQL. Full raw databases and weights are obtained separately.
 
 ## Scope audit example
 

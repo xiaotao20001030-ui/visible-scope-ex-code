@@ -1,6 +1,6 @@
 # VisibleSchema Pairs
 
-This repository contains the evaluation artifact for **VisibleSchema Pairs**. It pairs displayed database fields with question-level outcomes to compare ordinary execution accuracy (EX) with visible-scope execution accuracy (VS-EX). The [current evaluation](visible-schema-pairs/) includes frozen scores, column lists, Qwen predictions and records for the 88 disagreements.
+This repository contains the evaluation artifact for **VisibleSchema Pairs**. It pairs displayed database fields with question-level outcomes to compare ordinary execution accuracy (EX) with visible-scope execution accuracy (VS-EX). The [current evaluation](visible-schema-pairs/) includes frozen scores, column lists, model-generated SQL predictions and records for the 88 disagreements.
 
 The [BIRD B rerun](visible-schema-pairs/DATA.md) compares original and repeated scores in Table 27. The [checkpoint manifest](visible-schema-pairs/data/pinned_B_provenance.json) records the eight weight-file hashes.
 
@@ -18,6 +18,14 @@ The command checks file hashes, runs the auditor's synthetic tests, recomputes 2
 - [中文说明](README_CN.md)
 
 The CPU command uses recorded scores. Re-executing SQL requires corresponding upstream databases. Original code is licensed under Apache-2.0. The question-aligned data are released under CC BY-SA 4.0 to the extent of the authors' rights. See the scoped notice for the distinction.
+
+## Verify the 88 SQL disagreements
+
+With the original BIRD development databases in DB_ID/DB_ID.sqlite layout, run
+
+    python3 -I visible-schema-pairs/reproduce.py --db-root /path/to/dev_databases
+
+This additionally checks snapshot hashes, replays the 88 prediction/reference pairs on read-only databases and compares every result with the archived records. Model-generated SQL includes incorrect answers and is provided for evaluation.
 
 ## Earlier experimental archive
 

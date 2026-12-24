@@ -296,13 +296,53 @@ def pinned_comparison(tables):
     print(f'PASS: {len(cohort)*len(groups):,} paired scores; {changed} changed labels.')
 
 
+def check_predictions():
+    total = 0
+    for path in sorted(DATA.glob('*_records.jsonl')):
+        keys = set()
+        for row in records(path.name):
+            key = row.get('dataset','BIRD'), row['model'], row['variant_id']
+            assert key not in keys
+            keys.add(key)
+            assert isinstance(row['schema_columns'], list)
+            assert 'predicted_sql' in row and (row['predicted_sql'] is None or isinstance(row['predicted_sql'], str))
+        total += len(keys)
+    rerun = {(r['model'], r['family'], r['question_id'], r['db_id'])
+             for r in records('pinned_B_per_question.csv')}
+    assert len(rerun) == 6088
+    for r in records('pinned_B_predictions.jsonl'):
+        rerun.remove((r['model'], r['arm'], r['question_id'], r['db_id']))
+        assert 'predicted_sql' in r and isinstance(r['schema_columns'], list)
+        total += 1
+    assert not rerun
+    print(f'PASS: {total:,} prediction and displayed-column records, including 6,088 rerun records.')
+
+
+def replay_cases(root, out):
+    result = out / 'replayed.jsonl'
+    subprocess.run([sys.executable, '-I', str(CODE/'replay_multiset.py'),
+                    '--db-root', str(root), '--cases', str(DATA/'cases_replayed.jsonl'),
+                    '--db-manifest', str(DATA/'database_manifest.json'),
+                    '--out', str(result), '--summary', str(out/'replay_summary.json')], check=True)
+    expected = {r['case']: r for r in records('multiset_results.jsonl')}
+    assert len(expected) == 88
+    with result.open() as stream:
+        for row in map(json.loads, stream):
+            assert expected.pop(row['case']) == row
+    assert not expected
+    print('PASS: 88 SQLite replays match the archived set, bag and sequence records.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/'results')
-    out = parser.parse_args().output.resolve()
+    parser.add_argument('--db-root', type=Path, help='Optional BIRD dev_databases directory for the 88-case replay')
+    args = parser.parse_args()
+    out = args.output.resolve()
     if not __debug__:
         raise SystemExit('Run Python without -O or -OO to retain integrity checks.')
     verify()
+    check_predictions()
     out.mkdir(parents=True,exist_ok=True)
     for file in ('rebuild_review.py','thawed_cases_check.py','rebuild_policy.py'):
         command = [sys.executable,'-I',str(CODE/file)]
@@ -329,6 +369,8 @@ def main():
             raise ValueError(f'Table {number} mismatch: {values} vs {ref}')
         print(f'Table {number} PASS {len(values)} rows')
     print(f'PASS: {len(expected)} tables from frozen outcomes.')
+    if args.db_root is not None:
+        replay_cases(args.db_root, out)
 
 if __name__=='__main__':
     main()

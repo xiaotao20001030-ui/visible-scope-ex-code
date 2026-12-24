@@ -10,6 +10,10 @@
 
 表 27 并排报告 BIRD B 的原始和复跑结果。四模型各有 1,522 条评分，权重哈希见[运行清单](visible-schema-pairs/data/pinned_B_provenance.json)。
 
+逐题记录包含 Qwen、Llama 和 DeepSeek 生成的 SQL，包括错误答案。提供 BIRD 原始数据库目录后，可验证 88 条分歧的集合、重复行和排序结果。
+
+    python3 -I visible-schema-pairs/reproduce.py --db-root /path/to/dev_databases
+
 ## 早期实验归档
 
 
