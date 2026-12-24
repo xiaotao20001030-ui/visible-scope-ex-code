@@ -244,6 +244,58 @@ def additional(tables):
         shift = sum(d[q][0]-d[q][1]-h[q][0]+h[q][1] for q in h)
         tables['19'].append([name,pair(h.values()),pair(d.values()),pp(shift,958)])
 
+def pinned_comparison(tables):
+    """Compare the two frozen BIRD B runs on exactly the same model, arm and item."""
+    manifest = json.loads((DATA / 'pinned_B_provenance.json').read_text())
+    scores = DATA / 'pinned_B_per_question.csv'
+    assert hashlib.sha256(scores.read_bytes()).hexdigest() == manifest['score_sha256']
+    assert set(manifest['models']) == set(MODELS)
+    inputs = set()
+    for model, count in zip(MODELS, (1, 1, 2, 4)):
+        entry = manifest['models'][model]
+        inputs.add(entry['settings']['input_sha256'])
+        assert len(entry['weight_files']) == count
+        for digest in entry['weight_files'].values():
+            assert len(digest) == 64 and bytes.fromhex(digest).hex() == digest
+    assert len(inputs) == 1
+    arms = {'hardadd5': 'B_H5', 'drop1': 'B_D1'}
+    original = {}
+    for row in records('dose_B_records.jsonl'):
+        if row['dataset'] != 'BIRD' or row['arm'] not in arms:
+            continue
+        key = row['model'], row['arm'], row['question_id'], row['db_id']
+        assert key not in original
+        original[key] = row['scores']['bird']
+    groups = defaultdict(dict)
+    for row in records(scores.name):
+        model, arm = row['model'], row['family']
+        assert row['panel'] == arms[arm]
+        item = row['question_id'], row['db_id']
+        old = original.pop((model, arm, *item))
+        new = [int(row['ordinary_ex']), int(row['visible_ex'])]
+        assert 0 <= new[1] <= new[0] <= 1
+        assert item not in groups[model, arm]
+        groups[model, arm][item] = old, new
+    assert not original and len(groups) == 8
+    cohort = groups[MODELS[0], 'hardadd5'].keys()
+    assert len(cohort) == 761
+    for model, name in zip(MODELS, NAMES):
+        pairs = [groups[model, arm] for arm in arms]
+        assert all(g.keys() == cohort for g in pairs)
+        cells = [name]
+        gaps = [0, 0]
+        changed = 0
+        for sign, group in zip((-1, 1), pairs):
+            for run in (0, 1):
+                values = [v[run] for v in group.values()]
+                cells.append(pair(values))
+                gaps[run] += sign * sum(ex-vs for ex, vs in values)
+            changed += sum(old != new for old, new in group.values())
+        tables['27'].append([*cells, pp(gaps[0], 761), pp(gaps[1], 761), changed])
+    changed = sum(row[-1] for row in tables['27'])
+    print(f'PASS: {len(cohort)*len(groups):,} paired scores; {changed} changed labels.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/'results')
@@ -262,6 +314,7 @@ def main():
     tables = defaultdict(list)
     for task in (fixed,cases,dose,cutoff,repairs,additional):
         task(tables)
+    pinned_comparison(tables)
     appendix_checks.run(tables, records, MODELS, NAMES, pair, pp)
     expected = json.loads((DATA/'reference_values.json').read_text())
     for number in ('3','12'):

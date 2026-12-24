@@ -4,9 +4,11 @@
 
     python3 -I visible-schema-pairs/reproduce.py
 
-使用 Python 3.10 及以上版本和标准库 sqlite3。脚本在 CPU 上校验文件哈希，运行审计器测试，按照逐题评分复算 21 张数值表，核对表 3 和表 12 的案例。结果写入 visible-schema-pairs/results/。原始数据库仅在重放 SQL 时需要。
+使用 Python 3.10 及以上版本和标准库 sqlite3。脚本在 CPU 上校验文件哈希，运行审计器测试，按照逐题评分复算 22 张数值表，核对表 3 和表 12 的案例。结果写入 visible-schema-pairs/results/。原始数据库仅在重放 SQL 时需要。
 
 [复算说明](visible-schema-pairs/README.md) · [数据说明](visible-schema-pairs/DATA.md) · [许可与署名](visible-schema-pairs/RIGHTS.md)
+
+表 27 并排报告 BIRD B 的原始和复跑结果。四模型各有 1,522 条评分，权重哈希见[运行清单](visible-schema-pairs/data/pinned_B_provenance.json)。
 
 ## 早期实验归档
 

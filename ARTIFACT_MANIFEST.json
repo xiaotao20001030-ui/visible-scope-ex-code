@@ -1,9 +1,9 @@
 {
   "artifact": "VisibleSchema Pairs and historical experiment archive",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-24T13:17:45.829167+00:00",
-  "file_count": 1886,
-  "total_size_bytes": 580556137,
+  "generated_at_utc": "2026-12-24T13:26:00.132228+00:00",
+  "file_count": 1889,
+  "total_size_bytes": 580879547,
   "files": [
     {
       "path": ".gitignore",
@@ -32,13 +32,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 5034,
-      "sha256": "96c8e87b320d2e09d606cc29af0623172cf884aa393280c2ae5a6e8a6fd946d4"
+      "size_bytes": 5251,
+      "sha256": "93a1de0a604a39c7793c267f0d85a2306dbeac0d46c157ede6658aeaef03b716"
     },
     {
       "path": "README_CN.md",
-      "size_bytes": 3073,
-      "sha256": "26a5f83e2984e489e719eab3d31bca964e7509f78395cd729f3ad5e88b425910"
+      "size_bytes": 3247,
+      "sha256": "c25edff68f1df9a01af13235d9de7b6580046298793c405b3d56631145c849df"
     },
     {
       "path": "RELEASE_ACCEPTANCE.md",
@@ -9176,9 +9176,14 @@
       "sha256": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2"
     },
     {
+      "path": "visible-schema-pairs/.gitattributes",
+      "size_bytes": 58,
+      "sha256": "15e43bd0b20a3706fb4ce389f3f0b3613b366350a1cad9b95e0510fbc086e5fc"
+    },
+    {
       "path": "visible-schema-pairs/DATA.md",
-      "size_bytes": 3804,
-      "sha256": "cd6d89f5c2b5ada163a4e49667fa5d6f3a8159c9994e128177a8deaa6e8b0bd8"
+      "size_bytes": 4914,
+      "sha256": "111241652dd53813bf4e95f076b6d1822f9dda2d758d3ddeb9665a20bf864b51"
     },
     {
       "path": "visible-schema-pairs/LICENSE",
@@ -9188,7 +9193,7 @@
     {
       "path": "visible-schema-pairs/README.md",
       "size_bytes": 2458,
-      "sha256": "a42ed22462f8405212c71ff5b9e37972339a2a37796c16a58937c1b93eb502b5"
+      "sha256": "0bcd0ca2cd78ce72e55672467a635cf6d59edad3a7c1c1a2f7fd893e54a2ce82"
     },
     {
       "path": "visible-schema-pairs/RIGHTS.md",
@@ -9197,8 +9202,8 @@
     },
     {
       "path": "visible-schema-pairs/SHA256SUMS.txt",
-      "size_bytes": 4655,
-      "sha256": "3e5beeccfd1cb7525c915ae78433a00540bdacbeb528dc7302bfbd015c0ffcb1"
+      "size_bytes": 4929,
+      "sha256": "5a6f6e9a35a71510883ada78a35b5ff6aed0294224ef1e2951c386a9ff6f1d6c"
     },
     {
       "path": "visible-schema-pairs/code/appendix_checks.py",
@@ -9376,14 +9381,24 @@
       "sha256": "8a738bc21363a021e344494753e87b4a0dd5556ff12eb8a05d48008e2cd2a2fa"
     },
     {
+      "path": "visible-schema-pairs/data/pinned_B_per_question.csv",
+      "size_bytes": 312887,
+      "sha256": "4347182094aa0922a23059b9d6ecf2cb7fc0eb5cb8b30c6a99cd6e238fd33235"
+    },
+    {
+      "path": "visible-schema-pairs/data/pinned_B_provenance.json",
+      "size_bytes": 5655,
+      "sha256": "c6a6ea12269e48e8b263de008cfb5cd076dd712ec1229bc19d1295a206c75c28"
+    },
+    {
       "path": "visible-schema-pairs/data/policy_result.json",
       "size_bytes": 2794,
       "sha256": "224aee17c946b96ff5e4052cdff024602360d272f6ec96f237618d28437b383f"
     },
     {
       "path": "visible-schema-pairs/data/reference_values.json",
-      "size_bytes": 14154,
-      "sha256": "74c3dc1e5793d206aab564d6d6f8b21b0abb39210ef8a9b432ad88a3e1b4e818"
+      "size_bytes": 14718,
+      "sha256": "671493139326824ba281344f5c12af9308e3c0feed4d31168cc5b3420c262688"
     },
     {
       "path": "visible-schema-pairs/data/repair_records.jsonl",
@@ -9432,8 +9447,8 @@
     },
     {
       "path": "visible-schema-pairs/reproduce.py",
-      "size_bytes": 13950,
-      "sha256": "501a389b03335725641668928f01ab3c48425d0c5da744a23cb264d68ee1805f"
+      "size_bytes": 16421,
+      "sha256": "fc7c7f93336df7b2939826ccc6ea596e225f0c89df2d64227350d11b6b9d8464"
     }
   ]
 }
