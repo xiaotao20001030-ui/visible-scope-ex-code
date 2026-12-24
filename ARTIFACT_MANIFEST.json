@@ -1,9 +1,9 @@
 {
   "artifact": "VisibleSchema Pairs and historical experiment archive",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-24T13:16:45.119479+00:00",
+  "generated_at_utc": "2026-12-24T13:17:45.829167+00:00",
   "file_count": 1886,
-  "total_size_bytes": 580556366,
+  "total_size_bytes": 580556137,
   "files": [
     {
       "path": ".gitignore",
@@ -9197,8 +9197,8 @@
     },
     {
       "path": "visible-schema-pairs/SHA256SUMS.txt",
-      "size_bytes": 4884,
-      "sha256": "e327943534ae1951dc3f57e8a12ca1f04d1c7abfef88c764c1aabe338c331e57"
+      "size_bytes": 4655,
+      "sha256": "3e5beeccfd1cb7525c915ae78433a00540bdacbeb528dc7302bfbd015c0ffcb1"
     },
     {
       "path": "visible-schema-pairs/code/appendix_checks.py",
