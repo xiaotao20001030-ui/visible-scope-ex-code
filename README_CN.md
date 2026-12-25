@@ -4,7 +4,7 @@
 
     python3 -I visible-schema-pairs/reproduce.py
 
-使用 Python 3.10 及以上版本和标准库 sqlite3。脚本在 CPU 上校验文件哈希，运行审计器测试，按照逐题评分复算 22 张数值表，核对表 3 和表 12 的案例。结果写入 visible-schema-pairs/results/。原始数据库仅在重放 SQL 时需要。
+使用 Python 3.10 及以上版本和标准库 sqlite3。脚本在 CPU 上校验文件哈希，运行审计器测试，按照逐题评分复算 23 张数值表，核对表 3 和表 12 的案例。结果写入 visible-schema-pairs/results/。原始数据库仅在重放 SQL 时需要。
 
 [复算说明](visible-schema-pairs/README.md) · [数据说明](visible-schema-pairs/DATA.md) · [许可与署名](visible-schema-pairs/RIGHTS.md)
 
@@ -13,6 +13,10 @@
 逐题记录包含 Qwen、Llama 和 DeepSeek 生成的 SQL，包括错误答案。提供 BIRD 原始数据库目录后，可验证 88 条分歧的集合、重复行和排序结果。
 
     python3 -I visible-schema-pairs/reproduce.py --db-root /path/to/dev_databases
+
+表 28 汇总另外 70,674 条复跑记录，按条件拆分的对照表见复算输出 extended_comparison.csv。
+
+复算输出 rerun_decisions.csv 列出开发集选出的 K、留出集已有配置、可配对的胜负数和首轮 SQL 变化数。Qwen3 和 Llama 的留出集缺少 K=24。补列第二轮沿用归档的首轮 SQL 和反馈。
 
 ## 早期实验归档
 

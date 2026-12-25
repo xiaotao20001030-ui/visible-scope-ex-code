@@ -14,6 +14,7 @@ DATA = ROOT / 'data'
 CODE = ROOT / 'code'
 sys.path.insert(0, str(CODE))
 import appendix_checks
+import compare_runs
 from rebuild_policy import load, interval, RANKERS, BUDGETS
 
 MODELS = ['qwen3_0_6b', 'qwen2_5_coder_1_5b', 'llama3_2_3b', 'qwen2_5_coder_7b']
@@ -355,6 +356,7 @@ def main():
     for task in (fixed,cases,dose,cutoff,repairs,additional):
         task(tables)
     pinned_comparison(tables)
+    compare_runs.run(DATA,out,tables)
     appendix_checks.run(tables, records, MODELS, NAMES, pair, pp)
     expected = json.loads((DATA/'reference_values.json').read_text())
     for number in ('3','12'):

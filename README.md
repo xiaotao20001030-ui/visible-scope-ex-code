@@ -4,13 +4,15 @@ This repository contains the evaluation artifact for **VisibleSchema Pairs**. It
 
 The [BIRD B rerun](visible-schema-pairs/DATA.md) compares original and repeated scores in Table 27. The [checkpoint manifest](visible-schema-pairs/data/pinned_B_provenance.json) records the eight weight-file hashes.
 
+The [additional checkpoint comparison](visible-schema-pairs/DATA.md) pairs 70,674 records against the original scores. See Table 28 and the per-condition output extended_comparison.csv.
+
 ## Reproduce the paper tables on CPU
 
 From the repository root, with Python 3.10+ and its standard sqlite3 module, run
 
     python3 -I visible-schema-pairs/reproduce.py
 
-The command checks file hashes, runs the auditor's synthetic tests, recomputes 22 numerical tables and verifies the examples in Tables 3 and 12. Results appear in visible-schema-pairs/results/. No external packages, GPU, model downloads or database downloads are required for this check.
+The command checks file hashes, runs the auditor's synthetic tests, recomputes 23 numerical tables and verifies the examples in Tables 3 and 12. Results appear in visible-schema-pairs/results/. No external packages, GPU, model downloads or database downloads are required for this check.
 
 - [Reproduction guide and optional SQLite replay](visible-schema-pairs/README.md)
 - [Record layout, splits and bootstrap settings](visible-schema-pairs/DATA.md)

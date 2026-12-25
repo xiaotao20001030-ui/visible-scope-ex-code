@@ -1,0 +1,375 @@
+{
+  "runs": [
+    {
+      "model": "qwen3_0_6b",
+      "weight_files": {
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+      },
+      "output": "8a01e1252355731377c9e3b5e46e154faac5a0683866cef305b416a57014d687",
+      "input": "53ba9d9518ddbc18df42438fc4d92a0e53f77e9a481103a051db976e25997d46",
+      "weights": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 10631,
+      "shard": 0,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "qwen3_0_6b",
+      "weight_files": {
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+      },
+      "output": "64b6e1ecaaeae7e2eadf8f4ae58b0d231cc61d49d8efabe5438d75cbf73c8438",
+      "input": "53ba9d9518ddbc18df42438fc4d92a0e53f77e9a481103a051db976e25997d46",
+      "weights": {
+        "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 10564,
+      "shard": 1,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "qwen2_5_coder_1_5b",
+      "weight_files": {
+        "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8"
+      },
+      "output": "cdddc7b36edda840c452551798790c61ccca3a1ba5af3a911b87882dea863918",
+      "input": "0f64377cf9d81202ad7582c61c4772b4a54cbd2f140be6aff4bd237145cd37e0",
+      "weights": {
+        "config.json": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 10628,
+      "shard": 0,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "qwen2_5_coder_1_5b",
+      "weight_files": {
+        "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8"
+      },
+      "output": "b5395daf639ff48fddaee2831d1f2f09c72a3b9cf0ed4c153d56d4f2f8a8872a",
+      "input": "0f64377cf9d81202ad7582c61c4772b4a54cbd2f140be6aff4bd237145cd37e0",
+      "weights": {
+        "config.json": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 10567,
+      "shard": 1,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "llama3_2_3b",
+      "weight_files": {
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+      },
+      "output": "f5cb08104e65f565a638a537f5e3351282cd85b4b0d7afa714234e2878b793bf",
+      "input": "3809b5549fe6120956cbe543edbcfc8b92550fc613f2700c2f4009961c0bb788",
+      "weights": {
+        "LICENSE.txt": "0b4284c1f87029e67654c7953afa16279961632cf73dcfe33374c4c2f298fa35",
+        "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+        "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+        "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+        "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+        "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+      },
+      "count": 9172,
+      "shard": 0,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "llama3_2_3b",
+      "weight_files": {
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+      },
+      "output": "378b1512446097316c45049d904acb845bcfa72d49848f41d0c3fddae5c5f34a",
+      "input": "3809b5549fe6120956cbe543edbcfc8b92550fc613f2700c2f4009961c0bb788",
+      "weights": {
+        "LICENSE.txt": "0b4284c1f87029e67654c7953afa16279961632cf73dcfe33374c4c2f298fa35",
+        "config.json": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+        "model.safetensors.index.json": "0a57c30afc07c81610ae7fe013bea3b9d50365f9a8145ae98e8714220f3d7c7c",
+        "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+        "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+        "tokenizer_config.json": "9823dcfdc1121869029da45192238e85cf44f0b232a6d9dc20e4fe6f4242a14e"
+      },
+      "count": 9187,
+      "shard": 1,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "qwen2_5_coder_7b",
+      "weight_files": {
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+      },
+      "output": "faf1abc72ff8ed43fa1c07eb05bf381736f45fbcf1e76675968d9046179cfdff",
+      "input": "820a96b2fa1209467481edb02bdc7c885be8778f190fe172db862aa5114524e3",
+      "weights": {
+        "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+        "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+        "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 4929,
+      "shard": 0,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    },
+    {
+      "model": "qwen2_5_coder_7b",
+      "weight_files": {
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+      },
+      "output": "46a6d491f8f07f576a1eafe29db25ddc1a410b83e24bd68d48c15412c6d190c5",
+      "input": "820a96b2fa1209467481edb02bdc7c885be8778f190fe172db862aa5114524e3",
+      "weights": {
+        "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+        "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+        "model.safetensors.index.json": "998a078123ffc97763690de7f2a677eb89168af5eaf8a5e12e6bc24d18e25bdb",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "count": 4996,
+      "shard": 1,
+      "parts": 2,
+      "seed": 20261019,
+      "precision": "float16",
+      "temperature": 0,
+      "max_tokens": 1024,
+      "code": {
+        "._common.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._generate_second_pass.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._p3_generate_predictions.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "._score_missing.py": "684b7842a0a206859819c2cc2f7054dc4f2c4fde5d87c89db2ff066f2131a7fe",
+        "common.py": "59e48ab7b448b66a6d4f4c096fe419c65e224df2ca9540f42fa5684aeb7cd260",
+        "generate_missing.py": "4c207796fbb699832df486b56bb75faf36b81f6a99f5523d6252a2bdde8cf3db",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "generate_second_pass.py": "6c8a342c83c88a28b77476092041f86cc3184935e6e1efadd1a10c2dd676ffd8",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "score_missing.py": "5372d806a95a5561f85aebbd4e57b187e4991e4320c6ff4f549a4e1f8f35de0e"
+      },
+      "versions": {
+        "torch": "2.8.0",
+        "vllm": "0.10.2",
+        "transformers": "4.55.4"
+      }
+    }
+  ],
+  "scores_sha256": "ab0f963b8da094d9f909a542ec1304912d8c3252777c15bd52941a0123a5eeec"
+}
