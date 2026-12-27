@@ -1,0 +1,15 @@
+{
+  "seed": 20261019,
+  "precision": "float16",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 1024,
+  "temperature": 0,
+  "versions": {
+    "torch": "2.8.0",
+    "vllm": "0.10.2",
+    "transformers": "4.55.4"
+  },
+  "input_sha256": "d9e5980ee5eb292d47f51178e884196120536fcdf6cbfea9c24c7183807bc8f1",
+  "config_sha256": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}
