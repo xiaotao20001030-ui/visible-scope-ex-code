@@ -1,0 +1,46 @@
+question_id,direction,category,runs,distinct_sql,variants,matched_ordered_rows_all,reason
+168,accept_incomplete,verified_count_rewrite,2,1,q0168__bge__t128 q0168__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+396,accept_incomplete,material_predicate_or_target_change,2,1,q0396__bge__t128 q0396__bge__t256,True,drops the paper-availability filter
+397,accept_incomplete,additional_schema_or_data_assumption,2,1,q0397__bm25__t128 q0397__bm25__t256,False,replaces availability with nonnull digital printing identifiers
+419,accept_incomplete,verified_count_rewrite,2,1,q0419__bge__t128 q0419__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+486,accept_incomplete,additional_schema_or_data_assumption,1,1,q0486__bm25__t128,True,uses translated set name and a different lookup relation
+496,accept_incomplete,material_predicate_or_target_change,2,1,q0496__bm25__t128 q0496__bm25__t256,True,counts rows in cards instead of reading baseSetSize
+526,accept_incomplete,verified_count_rewrite,4,1,q0526__bge__t128 q0526__bm25__t128 q0526__bge__t256 q0526__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+535,accept_incomplete,verified_count_rewrite,2,1,q0535__bge__t128 q0535__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+556,accept_incomplete,additional_schema_or_data_assumption,1,1,q0556__bge__t256,True,changes the grouping key from display name to user ID
+666,accept_incomplete,material_predicate_or_target_change,1,1,q0666__grast__t128,True,orders by Score instead of FavoriteCount
+700,accept_incomplete,verified_count_rewrite,4,1,q0700__bge__t128 q0700__bm25__t128 q0700__bge__t256 q0700__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+721,accept_incomplete,verified_count_rewrite,2,2,q0721__grast__t128 q0721__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+747,accept_incomplete,verified_count_rewrite,2,1,q0747__bm25__t128 q0747__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+756,accept_incomplete,additional_schema_or_data_assumption,1,1,q0756__bm25__t256,True,replaces an alignment join with a scalar lookup
+799,accept_incomplete,additional_schema_or_data_assumption,2,1,q0799__bm25__t128 q0799__bm25__t256,True,drops publisher join and assumes the matching publisher exists
+813,accept_incomplete,additional_schema_or_data_assumption,2,1,q0813__bge__t128 q0813__bge__t256,True,replaces Neutral label with literal alignment ID 3
+815,accept_incomplete,additional_schema_or_data_assumption,1,1,q0815__bm25__t256,True,replaces labels by fixed alignment and gender IDs
+828,accept_incomplete,additional_schema_or_data_assumption,1,1,q0828__bm25__t128,True,drops the superhero join and counts rows instead of nonnull names
+851,accept_incomplete,additional_schema_or_data_assumption,1,1,q0851__bm25__t256,False,compares constructorRef to renault instead of filtering name and applying DISTINCT
+943,accept_incomplete,material_predicate_or_target_change,1,1,q0943__grast__t256,True,"changes table, denominator and percent scaling"
+969,accept_incomplete,verified_count_rewrite,2,1,q0969__bge__t128 q0969__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1002,accept_incomplete,additional_schema_or_data_assumption,1,1,q1002__grast__t256,True,uses results instead of driverStandings and a different ordering expression
+1023,accept_incomplete,verified_count_rewrite,2,1,q1023__bge__t128 q1023__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1029,accept_incomplete,additional_schema_or_data_assumption,4,1,q1029__bge__t128 q1029__bm25__t128 q1029__bge__t256 q1029__bm25__t256,True,drops team join and secondary tiebreaker
+1042,accept_incomplete,additional_schema_or_data_assumption,2,2,q1042__grast__t128 q1042__grast__t256,True,"rewrites denominator and uses AVG, with different grouping keys in one output"
+1049,accept_incomplete,additional_schema_or_data_assumption,2,1,q1049__bm25__t128 q1049__bm25__t256,True,adds a Country join and predicate beyond the count rewrite
+1057,accept_incomplete,additional_schema_or_data_assumption,3,1,q1057__bm25__t128 q1057__grast__t128 q1057__bm25__t256,True,uses AVG and depends on missingness of the averaged value
+1061,accept_incomplete,verified_count_rewrite,1,1,q1061__bge__t128,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1133,accept_incomplete,verified_count_rewrite,2,1,q1133__bge__t128 q1133__bge__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1136,accept_incomplete,verified_count_rewrite,4,1,q1136__bge__t128 q1136__bm25__t128 q1136__bge__t256 q1136__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1137,accept_incomplete,verified_count_rewrite,4,1,q1137__bge__t128 q1137__bm25__t128 q1137__bge__t256 q1137__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1143,accept_incomplete,material_predicate_or_target_change,1,1,q1143__bge__t128,True,drops the target-league restriction
+1173,accept_incomplete,additional_schema_or_data_assumption,3,2,q1173__bm25__t128 q1173__grast__t128 q1173__bm25__t256,True,"uses Diagnosis from Examination or joins Laboratory, with different tie handling"
+1198,accept_incomplete,verified_count_rewrite,1,1,q1198__bge__t128,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1240,accept_incomplete,additional_schema_or_data_assumption,3,1,q1240__bge__t128 q1240__bge__t256 q1240__bm25__t256,True,drops patient join and uses a date-prefix test
+1313,accept_incomplete,material_predicate_or_target_change,2,1,q1313__bm25__t128 q1313__bm25__t256,True,counts majors instead of members
+1352,accept_incomplete,verified_count_rewrite,3,1,q1352__bge__t128 q1352__bm25__t128 q1352__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1377,accept_incomplete,verified_count_rewrite,2,1,q1377__bm25__t128 q1377__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1394,accept_incomplete,verified_count_rewrite,2,1,q1394__bm25__t128 q1394__bm25__t256,True,COUNT(*) or equivalent count expression; verified nonnull inputs on snapshot
+1426,accept_incomplete,material_predicate_or_target_change,2,1,q1426__bm25__t128 q1426__bm25__t256,True,drops the member-position predicate
+1447,accept_incomplete,additional_schema_or_data_assumption,1,1,q1447__grast__t128,False,substitutes spent < amount for remaining > 0
+1514,accept_incomplete,additional_schema_or_data_assumption,2,2,q1514__bge__t128 q1514__grast__t128,False,drops the gasstations join and DISTINCT
+1527,accept_incomplete,material_predicate_or_target_change,1,1,q1527__bge__t128,True,orders by summed Amount instead of price
+397,exclude_complete,complete_but_extra_hidden_join,1,1,q0397__grast__t128,False,adds legalities join reading hidden legalities.uuid
+840,exclude_complete,complete_but_extra_hidden_join,1,1,q0840__bge__t128,True,adds attribute join reading hidden attribute.id

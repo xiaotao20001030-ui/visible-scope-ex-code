@@ -1,0 +1,5 @@
+# Qwen3-14B evaluation records
+
+The software in this supplement is released under [Apache License 2.0](../LICENSE). Our contributions to the paired records, predictions, audit events and labels are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent of our rights. Attribute Tao Xiao, VisibleSchema Pairs, the [Qwen3-14B model](https://huggingface.co/Qwen/Qwen3-14B), [BIRD](https://bird-bench.github.io/) and [Spider](https://yale-lily.github.io/spider) as applicable. See the [base rights notice](../RIGHTS.md) for other models, including the API-B usage restrictions. Existing input records, model outputs and third-party material remain subject to their respective terms. No training rights to third-party material are granted.
+
+Archived predictions are model outputs for evaluation. Some include benchmark literals. Reconstruct them for reproducibility and treat generated SQL as untrusted input. No original SQLite databases, model weights, API credentials or API response envelopes accompany this release.

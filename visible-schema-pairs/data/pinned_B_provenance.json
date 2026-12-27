@@ -1,0 +1,118 @@
+{
+  "scope": "BIRD B / H+5 and D-1 only",
+  "score_sha256": "4347182094aa0922a23059b9d6ecf2cb7fc0eb5cb8b30c6a99cd6e238fd33235",
+  "models": {
+    "llama3_2_3b": {
+      "settings": {
+        "seed": 20261019,
+        "precision": "float16",
+        "model": "Llama-3.2-3B-Instruct",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "versions": {
+          "torch": "2.8.0",
+          "vllm": "0.10.2",
+          "transformers": "4.55.4"
+        },
+        "input_sha256": "f4a5e083a97bc0dd0913baac5e2cd7864a9dfb61c9b305fe22b3af5b505d4922",
+        "config_sha256": "39fb36dc5416f445ebc4e71cb71fbcf6727e80a35836d8ba1a1474c318467b7a",
+        "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+      },
+      "weight_files": {
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+      },
+      "prediction_sha256": "3f4eb6ed05fda93bed10fd1b5099d03feed1cb7c7c850f0ca6159100c145c4ba",
+      "code_sha256": {
+        "generate.py": "7d8444dd82f9bd7b1c2ebd3430fde5915cd7b7b8b903ee7a8568df4c66ecc523",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "pin.py": "80d9c1298817ce380520a59a9af41494d7627ddbdf683e638bf48478e82c8b94"
+      }
+    },
+    "qwen2_5_coder_1_5b": {
+      "settings": {
+        "seed": 20261019,
+        "precision": "float16",
+        "model": "Qwen2.5-Coder-1.5B-Instruct",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "versions": {
+          "torch": "2.8.0",
+          "vllm": "0.10.2",
+          "transformers": "4.55.4"
+        },
+        "input_sha256": "f4a5e083a97bc0dd0913baac5e2cd7864a9dfb61c9b305fe22b3af5b505d4922",
+        "config_sha256": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "weight_files": {
+        "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8"
+      },
+      "prediction_sha256": "53b5c31af666c1aeac7406b2ac4caf198d3c300cbd0c375cd115cb83b4b22c5e",
+      "code_sha256": {
+        "generate.py": "7d8444dd82f9bd7b1c2ebd3430fde5915cd7b7b8b903ee7a8568df4c66ecc523",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "pin.py": "80d9c1298817ce380520a59a9af41494d7627ddbdf683e638bf48478e82c8b94"
+      }
+    },
+    "qwen2_5_coder_7b": {
+      "settings": {
+        "seed": 20261019,
+        "precision": "float16",
+        "model": "Qwen2.5-Coder-7B-Instruct",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "versions": {
+          "torch": "2.8.0",
+          "vllm": "0.10.2",
+          "transformers": "4.55.4"
+        },
+        "input_sha256": "f4a5e083a97bc0dd0913baac5e2cd7864a9dfb61c9b305fe22b3af5b505d4922",
+        "config_sha256": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "weight_files": {
+        "model-00001-of-00004.safetensors": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+        "model-00002-of-00004.safetensors": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+        "model-00003-of-00004.safetensors": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+        "model-00004-of-00004.safetensors": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+      },
+      "prediction_sha256": "a9fca168d8f6bbeba2ed07615247c340948c37564e2d93d718fb4740f730b54e",
+      "code_sha256": {
+        "generate.py": "7d8444dd82f9bd7b1c2ebd3430fde5915cd7b7b8b903ee7a8568df4c66ecc523",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "pin.py": "80d9c1298817ce380520a59a9af41494d7627ddbdf683e638bf48478e82c8b94"
+      }
+    },
+    "qwen3_0_6b": {
+      "settings": {
+        "seed": 20261019,
+        "precision": "float16",
+        "model": "Qwen3-0.6B",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "versions": {
+          "torch": "2.8.0",
+          "vllm": "0.10.2",
+          "transformers": "4.55.4"
+        },
+        "input_sha256": "f4a5e083a97bc0dd0913baac5e2cd7864a9dfb61c9b305fe22b3af5b505d4922",
+        "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+        "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "weight_files": {
+        "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+      },
+      "prediction_sha256": "e454e584b47c8bc48090b76e91ee539716b9f2b561ce6c340472d8798afea100",
+      "code_sha256": {
+        "generate.py": "7d8444dd82f9bd7b1c2ebd3430fde5915cd7b7b8b903ee7a8568df4c66ecc523",
+        "p3_generate_predictions.py": "6dd16a33037bc772245d7f3e9c43050e397ad8e0c2c736950b8e9dfd22ec3ab2",
+        "generate_predictions.py": "3d15b8a7cd96aea6fbe4a239b06ffdc69b06f1b03b2b1b2f5733d7f933ea21b1",
+        "pin.py": "80d9c1298817ce380520a59a9af41494d7627ddbdf683e638bf48478e82c8b94"
+      }
+    }
+  }
+}

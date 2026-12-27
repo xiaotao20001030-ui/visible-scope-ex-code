@@ -1,0 +1,126 @@
+{
+  "questions_A": 767,
+  "questions_B": 767,
+  "fixed_order": [
+    "grast",
+    "bge",
+    "bm25"
+  ],
+  "description": "Rankers selected by score on A at each cap, outcomes evaluated on the distinct existing B questions. Domains overlap; retrospective validation.",
+  "comparisons": [
+    {
+      "cap": 128,
+      "selection_A": {
+        "grast": {
+          "ordinary_ex": 360,
+          "visible_scope_ex": 316
+        },
+        "bge": {
+          "ordinary_ex": 243,
+          "visible_scope_ex": 153
+        },
+        "bm25": {
+          "ordinary_ex": 214,
+          "visible_scope_ex": 133
+        }
+      },
+      "selected_EX": "grast",
+      "selected_VS_EX": "grast",
+      "outcomes_B": {
+        "grast": {
+          "ordinary_ex": 347,
+          "visible_scope_ex": 295,
+          "mean_schema_tokens": 123.09
+        },
+        "bge": {
+          "ordinary_ex": 236,
+          "visible_scope_ex": 143,
+          "mean_schema_tokens": 123.116
+        },
+        "bm25": {
+          "ordinary_ex": 204,
+          "visible_scope_ex": 122,
+          "mean_schema_tokens": 122.961
+        }
+      },
+      "B_paired_change": {
+        "ordinary_ex": {
+          "wins": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "visible_scope_ex": {
+          "wins": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "mean_schema_token_change_B": 0
+    },
+    {
+      "cap": 256,
+      "selection_A": {
+        "grast": {
+          "ordinary_ex": 380,
+          "visible_scope_ex": 362
+        },
+        "bge": {
+          "ordinary_ex": 296,
+          "visible_scope_ex": 224
+        },
+        "bm25": {
+          "ordinary_ex": 255,
+          "visible_scope_ex": 182
+        }
+      },
+      "selected_EX": "grast",
+      "selected_VS_EX": "grast",
+      "outcomes_B": {
+        "grast": {
+          "ordinary_ex": 364,
+          "visible_scope_ex": 339,
+          "mean_schema_tokens": 239.18
+        },
+        "bge": {
+          "ordinary_ex": 274,
+          "visible_scope_ex": 208,
+          "mean_schema_tokens": 239.063
+        },
+        "bm25": {
+          "ordinary_ex": 248,
+          "visible_scope_ex": 164,
+          "mean_schema_tokens": 238.699
+        }
+      },
+      "B_paired_change": {
+        "ordinary_ex": {
+          "wins": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "visible_scope_ex": {
+          "wins": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "mean_schema_token_change_B": 0
+    }
+  ]
+}
