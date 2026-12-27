@@ -1,0 +1,23 @@
+{
+  "title": "VisibleSchema Pairs: Auditing Execution under Budgeted Schema Selection for Text-to-SQL",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Xiao, Tao",
+      "affiliation": "Northeast Normal University"
+    }
+  ],
+  "description": "<p>CPU evaluation software and paired BIRD and Spider records for Text-to-SQL schema selection. This release reconstructs 150 rows across 23 numerical tables, including the Qwen3-14B supplement and hosted model comparisons. The optional SQLite checks require separately obtained database snapshots.</p><p>Apache-2.0 covers original software. CC BY-SA 4.0 covers the authors' data contributions to the extent of their rights. See the included notices for upstream terms and restrictions on hosted predictions.</p>",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "keywords": [
+    "Text-to-SQL",
+    "schema linking",
+    "BIRD",
+    "Spider",
+    "SQL evaluation",
+    "reproducibility"
+  ],
+  "version": "visible-schema-pairs-v1.2",
+  "language": "eng"
+}

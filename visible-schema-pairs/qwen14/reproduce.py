@@ -24,6 +24,7 @@ def main():
         digest, name = line.split('  ',1)
         if hashlib.sha256((HERE/name).read_bytes()).hexdigest() != digest:
             raise ValueError('Supplement checksum mismatch: '+name)
+    subprocess.run([sys.executable, '-I', str(HERE/'verify_predictions.py')], check=True)
     cmd = [sys.executable, '-I', str(ROOT/'reproduce.py'), '--output', str(out)]
     if args.db_root is not None:
         cmd.extend(['--db-root', str(args.db_root.resolve())])
