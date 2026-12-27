@@ -12,6 +12,16 @@ Use CPython 3.10 or newer with the standard sqlite3 module. The local preflight 
 
 The reference is the signed VisibleSchema Pairs manuscript. The numerical checks cover Tables 2, 4–9 and 13–28. Tables 3 and 12 have separate evidence files for example queries and order-sensitive cases. Tables 1, 10 and 11 describe the design, prior work and record fields. The source of the check values is data/reference_values.json, transcribed from the table fragments. The script derives its results independently from item records. The reference is used only for comparison.
 
+## Hosted checks in the standard command
+
+Table 18 contains six rows of paired counts and 95% intervals. The 23 numerical tables now contain 146 rows in total. The same command writes these additional files.
+
+* `hosted_gaps.csv` reports ordinary and scoped gaps, exclusion counts and database-bootstrap intervals in percentage points.
+* `hosted_scope.csv` compares the archived and strict scores for each scorer, with unresolved and unsupported reads kept distinct from known out-of-scope reads. A Spider prediction appears under two scorers.
+* `hosted_events.csv` counts recorded API-B diagnostics by dataset and condition. Flags can overlap.
+
+The [data notes](DATA.md#hosted-comparisons-table-18) explain the API-B alias and limits of the public records. Its SQL is not part of the 88-query replay.
+
 ## Optional SQLite replay
 
 To re-execute the 88 disagreements, supply the original BIRD dev database directory with DB_ID/DB_ID.sqlite files. Each used database is hash-checked and opened read-only. Use an isolated environment when executing untrusted SQL.

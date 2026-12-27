@@ -6,6 +6,12 @@ The [BIRD B rerun](visible-schema-pairs/DATA.md) compares original and repeated 
 
 The [additional checkpoint comparison](visible-schema-pairs/DATA.md) pairs 70,674 records against the original scores. See Table 28 and the per-condition output extended_comparison.csv.
 
+## Hosted comparisons in Table 18
+
+The [paired audit](visible-schema-pairs/DATA.md#hosted-comparisons-table-18) adds 3,438 API-B evaluations alongside the corresponding Flash variants. The CPU command checks 4,128 SQLite compilation records for the 6,876 predictions and reconstructs the strict scope scores. It also retains the earlier labels. Nineteen unresolved row identifiers and three unsupported function calls account for the 22 changes. None changes ordinary execution success.
+
+The BIRD comparison uses five high-ranked additions versus one deletion. Spider uses random additions and the same predictions under two scorers. API-B includes per-item scores, diagnostics and SQL hashes. Its SQL text is held locally. The public check recomputes scope from saved reads and ordinary scores; it cannot independently execute API-B predictions.
+
 ## Reproduce the paper tables on CPU
 
 From the repository root, with Python 3.10+ and its standard sqlite3 module, run

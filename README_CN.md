@@ -8,9 +8,13 @@
 
 [复算说明](visible-schema-pairs/README.md) · [数据说明](visible-schema-pairs/DATA.md) · [许可与署名](visible-schema-pairs/RIGHTS.md)
 
+表 18 新增 API-B 的 3,438 条逐题评分，与 Flash 在相同题目和展示列上配对。BIRD 的 761 题比较高排名干扰列与删列，Spider 的 958 题比较随机干扰列与删列。两种 Spider 评分共用一批预测。代码从 4,128 条编译记录复算严格可见域评分，保留旧标签和 22 条改判的原因。19 条行标识符无法解析，3 条涉及不支持的函数，均未改变普通执行评分。
+
+API-B 公开评分、列清单索引、读列记录、诊断和预测 SQL 哈希，SQL 原文仅在本地保存。公开包可复核表格，无法独立执行该模型的原始 SQL。详见[表 18 说明](visible-schema-pairs/DATA.md#hosted-comparisons-table-18)。
+
 表 27 并排报告 BIRD B 的原始和复跑结果。四模型各有 1,522 条评分，权重哈希见[运行清单](visible-schema-pairs/data/pinned_B_provenance.json)。
 
-逐题记录包含 Qwen、Llama 和 DeepSeek 生成的 SQL，包括错误答案。提供 BIRD 原始数据库目录后，可验证 88 条分歧的集合、重复行和排序结果。
+其他逐题记录包含 Qwen、Llama 和 DeepSeek 生成的 SQL，包括错误答案。提供 BIRD 原始数据库目录后，可验证 88 条分歧的集合、重复行和排序结果。
 
     python3 -I visible-schema-pairs/reproduce.py --db-root /path/to/dev_databases
 

@@ -15,6 +15,7 @@ CODE = ROOT / 'code'
 sys.path.insert(0, str(CODE))
 import appendix_checks
 import compare_runs
+import hosted
 from rebuild_policy import load, interval, RANKERS, BUDGETS
 
 MODELS = ['qwen3_0_6b', 'qwen2_5_coder_1_5b', 'llama3_2_3b', 'qwen2_5_coder_7b']
@@ -228,15 +229,7 @@ def repairs(tables):
         tables['9'].append([label,*[pair(g.values()) for g in groups]])
 
 def additional(tables):
-    bird = list(records('flash_bird_per_question.csv'))
-    spider = list(records('flash_spider_per_question.csv'))
     hard = list(records('spider_hard_per_question.csv'))
-    for arm,label in zip(ARMS,['O','R+5','H+5','D-1']):
-        row = [label]
-        for items,x,y in [(bird,'ordinary_ex','visible_ex'),(spider,'original_ex','original_visible_ex'),(spider,'unified_ex','unified_visible_ex')]:
-            values = [(int(r[x]),int(r[y])) for r in items if r['family']==arm]
-            row.append(pair(values) if values else r'\textemdash')
-        tables['18'].append(row)
     original = list(records('dose_B_records.jsonl'))
     for m,name in zip(MODELS[:3],NAMES):
         h = {r['question_id']:(int(r['original_ex']),int(r['original_visible'])) for r in hard if r['model']==m}
@@ -355,6 +348,7 @@ def main():
     tables = defaultdict(list)
     for task in (fixed,cases,dose,cutoff,repairs,additional):
         task(tables)
+    hosted.run(tables, records, out, DATA)
     pinned_comparison(tables)
     compare_runs.run(DATA,out,tables)
     appendix_checks.run(tables, records, MODELS, NAMES, pair, pp)
