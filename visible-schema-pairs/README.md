@@ -20,7 +20,7 @@ Table 18 contains six rows of paired counts and 95% intervals. The 23 numerical 
 * `hosted_scope.csv` compares the archived and strict scores for each scorer, with unresolved and unsupported reads kept distinct from known out-of-scope reads. A Spider prediction appears under two scorers.
 * `hosted_events.csv` counts recorded API-B diagnostics by dataset and condition. Flags can overlap.
 
-The [data notes](DATA.md#hosted-comparisons-table-18) explain the API-B alias and limits of the public records. Its SQL is not part of the 88-query replay.
+The command verifies all [3,438 AI-generated API-B predictions](data/api_b_predictions.jsonl) against their original hashes. It uses archived EX scores. The separate 88-case replay concerns Coder-7B. To investigate API-B failures, join the prediction file to [scores](data/api_b_scores.csv) by dataset and variant_id, then use the original database and evaluator. Review [data notes](DATA.md#hosted-comparisons-table-18) and [terms](RIGHTS.md) before use.
 
 ## Optional SQLite replay
 

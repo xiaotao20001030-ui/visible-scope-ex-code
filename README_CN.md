@@ -10,7 +10,7 @@
 
 表 18 新增 API-B 的 3,438 条逐题评分，与 Flash 在相同题目和展示列上配对。BIRD 的 761 题比较高排名干扰列与删列，Spider 的 958 题比较随机干扰列与删列。两种 Spider 评分共用一批预测。代码从 4,128 条编译记录复算严格可见域评分，保留旧标签和 22 条改判的原因。19 条行标识符无法解析，3 条涉及不支持的函数，均未改变普通执行评分。
 
-API-B 公开评分、列清单索引、读列记录、诊断和预测 SQL 哈希，SQL 原文仅在本地保存。公开包可复核表格，无法独立执行该模型的原始 SQL。详见[表 18 说明](visible-schema-pairs/DATA.md#hosted-comparisons-table-18)。
+[API-B 的 3,438 条 AI 生成预测](visible-schema-pairs/data/api_b_predictions.jsonl)保留评分时提取的原文，含失败及截断输出。复算脚本通过数据集和变体编号关联[原始哈希与评分](visible-schema-pairs/data/api_b_scores.csv)，逐条验证 SHA-256，再用已有评分和读列记录复算表 18。独立执行预测需另备数据库和相应评测器。详见[使用范围](visible-schema-pairs/RIGHTS.md)。
 
 表 27 并排报告 BIRD B 的原始和复跑结果。四模型各有 1,522 条评分，权重哈希见[运行清单](visible-schema-pairs/data/pinned_B_provenance.json)。
 

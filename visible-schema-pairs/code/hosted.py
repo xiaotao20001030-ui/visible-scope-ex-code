@@ -4,7 +4,6 @@ import gzip
 import hashlib
 from visible_scope import fold
 import json
-import re
 from collections import Counter, defaultdict
 
 from appendix_checks import boot
@@ -113,6 +112,12 @@ def run(tables, records, output, data):
     if flash.keys() != linked.keys():
         raise ValueError('Incomplete Flash score file')
 
+    predictions = {}
+    for row in records('api_b_predictions.jsonl'):
+        key = row['dataset'], row['variant_id']
+        if key in predictions or row.get('ai_generated') is not True:
+            raise ValueError('Invalid API-B prediction key or provenance')
+        predictions[key] = hashlib.sha256(row['predicted_sql'].encode('utf-8')).hexdigest()
     diag = defaultdict(Counter)
     for r in records('api_b_scores.csv'):
         k = (r['dataset'], r['db_id'], r['question_id'], r['family'])
@@ -122,16 +127,17 @@ def run(tables, records, output, data):
         columns = json.dumps(src['schema_columns'], ensure_ascii=False, separators=(',', ':'))
         if hashlib.sha256(columns.encode()).hexdigest() != r['columns_sha256']:
             raise ValueError('Displayed column list mismatch')
-        if not re.fullmatch('[0-9a-f]{64}', r['prediction_sha256']):
-            raise ValueError('Malformed SQL fingerprint')
+        if predictions.pop((r['dataset'], r['variant_id']), None) != r['prediction_sha256']:
+            raise ValueError('Missing or altered API-B prediction')
         events = r['events'].split('|') if r['events'] else []
         if set(events) - FLAGS or len(set(events)) != len(events):
             raise ValueError('Invalid event flags')
         diag[k[0], k[3]].update(events)
         other[k] = r
     expected = {k for k in flash if k[3] in ('drop1', 'hardadd5' if k[0] == 'BIRD' else 'add5')}
-    if other.keys() != expected or len(other) != 3438:
+    if predictions or other.keys() != expected or len(other) != 3438:
         raise ValueError('Missing or extra API-B prediction')
+    print('API-B PASS: 3,438 unique prediction strings match the prior SHA-256 values')
 
     with (output / 'hosted_events.csv').open('w', newline='') as f:
         w = csv.writer(f)

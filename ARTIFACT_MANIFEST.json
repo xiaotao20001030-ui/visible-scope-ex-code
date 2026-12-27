@@ -1,9 +1,9 @@
 {
   "artifact": "VisibleSchema Pairs and historical experiment archive",
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-27T04:41:04.504937+00:00",
-  "file_count": 1896,
-  "total_size_bytes": 627148663,
+  "generated_at_utc": "2026-12-27T08:49:57.688242+00:00",
+  "file_count": 1897,
+  "total_size_bytes": 628081149,
   "files": [
     {
       "path": ".gitignore",
@@ -32,13 +32,13 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6740,
-      "sha256": "97211ab5dfea1f0dc94c8a75f7ee516fb88eeae705836ea85efd3e22ee48e5b4"
+      "size_bytes": 6930,
+      "sha256": "504725db43ba80aafb08a9d50552b445a62a9fc1bafca006fec7b2b132287813"
     },
     {
       "path": "README_CN.md",
-      "size_bytes": 4579,
-      "sha256": "f98137180fb2f33c20166464db2743ed7126a87ed84558a703ca8e464deaaa85"
+      "size_bytes": 4762,
+      "sha256": "02e7faaf86e4307cc6dbaa831c5e54aaa456f532c895b9f7718005b5b615470b"
     },
     {
       "path": "RELEASE_ACCEPTANCE.md",
@@ -9182,8 +9182,8 @@
     },
     {
       "path": "visible-schema-pairs/DATA.md",
-      "size_bytes": 10967,
-      "sha256": "40171c6dbfe8228844b554710e7c20fd84d563b8f332cc7dba17635d080275fc"
+      "size_bytes": 11761,
+      "sha256": "58b6b0bef814c5535610eda1aee2937765667b6bc6b8572c97b6a22124eaa9a9"
     },
     {
       "path": "visible-schema-pairs/LICENSE",
@@ -9192,18 +9192,18 @@
     },
     {
       "path": "visible-schema-pairs/README.md",
-      "size_bytes": 3118,
-      "sha256": "b930b7186718fbae0d0b67233c55484a2dfd643a81bd74a3d9f7539f3747b434"
+      "size_bytes": 3418,
+      "sha256": "1719f13016e5eafbc75f8604c3c79a983502a70126f7580c5ab70e4f6ff72c1d"
     },
     {
       "path": "visible-schema-pairs/RIGHTS.md",
-      "size_bytes": 2180,
-      "sha256": "1a446eb24232c24c1a8e8f6fe59fd19d61f3d142fe79b6045fe6b234b39dd3f9"
+      "size_bytes": 2487,
+      "sha256": "2c9e9843e1318328df0c767b0890404a5f00862a0ff9a58341ecd5cf60cba822"
     },
     {
       "path": "visible-schema-pairs/SHA256SUMS.txt",
-      "size_bytes": 5565,
-      "sha256": "997a60b76c5398341da8dde8be05950c74261d314891d4ee498d6a2b6e789a94"
+      "size_bytes": 5660,
+      "sha256": "81da1d3eedc7ebfbd30644c6babf65202cd8cf1f7ee54687d8a38a565b4b6d39"
     },
     {
       "path": "visible-schema-pairs/code/appendix_checks.py",
@@ -9217,8 +9217,8 @@
     },
     {
       "path": "visible-schema-pairs/code/hosted.py",
-      "size_bytes": 8355,
-      "sha256": "90e404a5093a4a05045676579f7281d39dd09c023a7cedbe61a004156360d73b"
+      "size_bytes": 8839,
+      "sha256": "c4aca4a99a1bc999ab7084c33195e1e12659dd3bf040d12686ab0bb0def34724"
     },
     {
       "path": "visible-schema-pairs/code/rebuild_policy.py",
@@ -9279,6 +9279,11 @@
       "path": "visible-schema-pairs/data/additional_records.jsonl",
       "size_bytes": 12339947,
       "sha256": "eb01c7d79f3a2d3d2de08b0db83f0025239f251dd9e8ef3a24fe76f076c6c05a"
+    },
+    {
+      "path": "visible-schema-pairs/data/api_b_predictions.jsonl",
+      "size_bytes": 930133,
+      "sha256": "bb337717823d19de4ce2c7a91380027800418a89f39d040a08267ee87a0a8327"
     },
     {
       "path": "visible-schema-pairs/data/api_b_scores.csv",
