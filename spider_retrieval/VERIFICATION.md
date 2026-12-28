@@ -8,3 +8,5 @@ An independent Linux host downloaded the supplement at commit `331caf0aacb6d7391
 | `ranker_contrasts.csv` | `62c731a5dfa84d93651e2637ae7b0a566391a366a4327a7247b4ca6c4779aa42` | 4 |
 
 This documentation revision preserves the inputs, released predictions, scores and verification scripts used for that run.
+
+The [complete mapping](README.md#cpu-reproduction) covers v1.2 Tables 2–6 in current order 6, 2, 3, 4, 5. The two verified CSVs supplement the BIRD-only results. The original log and versioned archive retain their historical labels.
