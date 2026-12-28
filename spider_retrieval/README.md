@@ -8,7 +8,14 @@ Extract v1.2 and run from this directory with Python 3.10 or later.
 
     python3 -I reproduce.py /path/to/visible-schema-pairs/data/scored_B.jsonl
 
-The command uses frozen scores to generate fixed_cap_counts.csv and ranker_contrasts.csv. All three columns use the full question count. Coverage EX requires ordinary success and complete reference coverage. The paired differences use 10,000 draws of database clusters with replacement, resampling all configurations together, seed 20261222. The interval endpoints are the 250th and 9750th ordered draws. The two outputs give the numbers in Tables 2 and 5.
+The command uses frozen scores to generate fixed_cap_counts.csv and ranker_contrasts.csv. All three columns use the full question count. Coverage EX requires ordinary success and complete reference coverage. The paired differences use 10,000 draws of database clusters with replacement, resampling all configurations together, seed 20261222. The interval endpoints are the 250th and 9750th ordered draws. Use the CSV filename to match an output to the manuscript.
+
+| CPU output | Contents | Current manuscript | Earlier manuscript at commit 331caf0 |
+|---|---|---|---|
+| `fixed_cap_counts.csv` | Counts of successful predictions at fixed schema budgets | Table 6 | Table 2 |
+| `ranker_contrasts.csv` | Paired differences in retriever leads | Table 4 | Table 5 |
+
+The v1.2 archive retains its original numbering. See [CPU verification and version history](VERIFICATION.md).
 
     python3 -I verify.py
 
