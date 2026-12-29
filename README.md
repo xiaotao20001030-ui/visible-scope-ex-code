@@ -29,6 +29,12 @@ The command checks file hashes, runs the auditor's synthetic tests, recomputes 2
 
 The CPU command uses recorded scores. Re-executing SQL requires corresponding upstream databases. Original code is licensed under Apache-2.0. The question-aligned data are released under CC BY-SA 4.0 to the extent of the authors' rights. See the scoped notice for the distinction.
 
+## Recover displayed table names for Spider D−1
+
+The three small models share the same displayed schema for each Spider deletion input. To reconstruct it from v1.2, select the Spider `drop1` records in [dose_B_records.jsonl](visible-schema-pairs/data/dose_B_records.jsonl). Keep the ordered `schema_columns`. Left-join [read_events.jsonl](visible-schema-pairs/qwen14/read_events.jsonl) on `(dataset, split, question_id, arm)`, treating the question ID as a string. Add the event's `table_declarations` to the set of table names obtained from the qualified column names. Use an empty list when the event or field is absent. This lookup supplies the shared input schema. Each model's SQL and scores come from its own prediction record.
+
+For Spider question **43** (`B`, `drop1`, database `concert_singer`), the displayed columns are `stadium.Capacity` and `stadium.Stadium_ID`. The matching event declares `concert` separately, so the visible tables are `stadium` and `concert`. Qwen3-0.6B generated `SELECT COUNT(*) FROM concert`. It reads the table without naming a column. Pass both table names as `visible_tables` when replaying the scope check. The archived ordinary and visible-scope scores for this prediction are both 1. Across this Spider cohort, 274 of 958 deletion inputs have a standalone table declaration.
+
 ## Verify the 88 SQL disagreements
 
 With the original BIRD development databases in DB_ID/DB_ID.sqlite layout, run
