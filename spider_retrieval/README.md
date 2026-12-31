@@ -8,17 +8,21 @@ Extract v1.2 and run from this directory with Python 3.10 or later.
 
     python3 -I reproduce.py /path/to/visible-schema-pairs/data/scored_B.jsonl
 
-The command uses frozen scores to generate fixed_cap_counts.csv and ranker_contrasts.csv. All three columns use the full question count. Coverage EX requires ordinary success and complete reference coverage. The paired differences use 10,000 draws of database clusters with replacement, resampling all configurations together, seed 20261222. The interval endpoints are the 250th and 9750th ordered draws. The v1.2 command uses the earlier manuscript's numbering. For the current paper, use the two named CSVs below for the combined BIRD and Spider panels. The v1.2 files for those panels cover BIRD only.
+The command uses frozen scores to generate fixed_cap_counts.csv and ranker_contrasts.csv. All three columns use the full question count. Coverage EX requires ordinary success and complete reference coverage. The paired differences use 10,000 draws of database clusters with replacement, resampling all configurations together, seed 20261222. The interval endpoints are the 250th and 9750th ordered draws. For **VisibleSchema Pairs: Benchmarking Text-to-SQL Execution under Budgeted Schema Selection**, use `fixed_cap_counts.csv` for **Table 2** and `ranker_contrasts.csv` for **Table 10**. These two CSVs combine BIRD and Spider. The corresponding v1.2 outputs cover BIRD only.
 
-| v1.2 output | Earlier table | Current table | Content and current source |
-|---|---:|---:|---|
-| `table_2.csv` | 2 | 6 | Fixed-cap counts. Use `fixed_cap_counts.csv` for both datasets. |
-| `table_3_evidence.csv` | 3 | 2 | BIRD 535 and 840 SQL examples. |
-| `table_4.csv` | 4 | 3 | BIRD disagreement categories and replay counts. |
-| `table_5.csv` | 5 | 4 | Ranker leads. Use `ranker_contrasts.csv` for both datasets and both lead differences. |
-| `table_6.csv` | 6 | 5 | D-1 accuracy and exclusion gaps. |
+### Table numbering
 
-Tables 1 and 7–28 keep their numbers. The v1.2 files remain in `visible-schema-pairs/results/`. The two combined CSVs are written here. See [CPU verification and version history](VERIFICATION.md).
+The middle column gives the numbers used in the earlier Spider supplement. The last column gives the numbers in the 18-page manuscript named above.
+
+| v1.2 output | Spider supplement table | Manuscript table |
+|---|---:|---:|
+| `table_2.csv` | 6 | 2 |
+| `table_3_evidence.csv` | 2 | 7 |
+| `table_4.csv` | 3 | 11 |
+| `table_5.csv` | 4 | 10 |
+| `table_6.csv` | 5 | 12 |
+
+The v1.2 files remain in `visible-schema-pairs/results/`. The two combined CSVs are written here. See [CPU verification and version history](VERIFICATION.md).
 
     python3 -I verify.py
 
