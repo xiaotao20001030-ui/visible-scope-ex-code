@@ -12,15 +12,15 @@ The command uses frozen scores to generate fixed_cap_counts.csv and ranker_contr
 
 ### Table numbering
 
-The middle column gives the numbers used in the earlier Spider supplement. The last column gives the numbers in the 18-page manuscript named above.
+The middle column gives the historical Spider supplement numbers. The last column refers to the 18-page manuscript with BIRD 535 and 840 in Figure 1 and RQ1–RQ4 in Sections 4.1–4.4.
 
-| v1.2 output | Spider supplement table | Manuscript table |
-|---|---:|---:|
-| `table_2.csv` | 6 | 2 |
-| `table_3_evidence.csv` | 2 | 7 |
-| `table_4.csv` | 3 | 11 |
-| `table_5.csv` | 4 | 10 |
-| `table_6.csv` | 5 | 12 |
+| v1.2 output | Spider supplement table | Current manuscript |
+|---|---:|---|
+| `table_2.csv` | 6 | Table 2 (fixed-cap retrieval) |
+| `table_3_evidence.csv` | 2 | Figure 7 (BIRD 535 and 840) |
+| `table_4.csv` | 3 | Table 3 (88 disagreements) |
+| `table_5.csv` | 4 | Table 10 (ranker leads) |
+| `table_6.csv` | 5 | Table 11 (D-1 accuracy) |
 
 The v1.2 files remain in `visible-schema-pairs/results/`. The two combined CSVs are written here. See [CPU verification and version history](VERIFICATION.md).
 

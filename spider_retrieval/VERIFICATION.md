@@ -9,4 +9,4 @@ An independent Linux host downloaded the supplement at commit `331caf0aacb6d7391
 
 This documentation revision preserves the inputs, released predictions, scores and verification scripts used for that run.
 
-The [complete mapping](README.md#cpu-reproduction) maps v1.2 outputs 2–6 to manuscript Tables 2, 7, 11, 10 and 12, respectively. The two verified CSVs supplement the BIRD-only results. The original log and versioned archive retain their historical labels.
+The [complete mapping](README.md#table-numbering) links v1.2 outputs 2–6 to Table 2, Figure 7, Table 3, Table 10 and Table 11, respectively. The two verified CSVs supplement the BIRD-only results. The original log and versioned archive retain their historical labels.
